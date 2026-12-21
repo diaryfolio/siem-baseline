@@ -1,0 +1,70 @@
+# Independent synthetic application. No real credentials, identifiers or observations.
+id: synthetic-windows-pilot
+name: Synthetic Windows application
+owner: Application owner
+inventory_complete: false
+evidence_mode: synthetic
+target: {platform: splunk, id: synthetic-windows-siem}
+components:
+  - id: app-host
+    product: microsoft.windows
+    roles: [domain-joined-endpoint]
+    version: "11"
+    owner: Windows log owner
+    attack_context: [{collection: enterprise-attack, platform: Windows}]
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - stream: windows-security
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-windows-security-review
+        quality: {ingestion_lag_seconds: 8, clock_skew_seconds: 1}
+        events:
+          - selector: {EventID: "4624"}
+            observation: present
+            fields: [EventID, TimeCreated, Computer, TargetUserName]
+            checks: {parse: pass}
+          - {selector: {EventID: "4625"}, observation: unknown}
+  - id: external-idp
+    product: null
+    roles: [identity]
+    supplier: demo-provider
+    owner: Identity owner
+    discovery_note: Confirm separate domain controller and identity-provider scope.
+additional_selections:
+  - collection: enterprise-attack
+    kind: strategy
+    id: DET0210
+    scope: {product: microsoft.windows, role: domain-joined-endpoint}
+    tier: 1
+    driver: synthetic-policy-domain-account-audit
+    review: {by: synthetic-security-owner, date: "2026-12-21"}
+scope_decisions:
+  - component: app-host
+    input:
+      collection: enterprise-attack
+      analytic: AN0590
+      data_component: DC0088
+      name: "WinEventLog:Security"
+      channel: "EventCode=4624, 4625, 4768, 4769"
+    selector: {EventID: "4768"}
+    status: not_applicable
+    reason: Microsoft documents 4768 as generated only on domain controllers; this component is an endpoint.
+    review:
+      by: synthetic-app-owner
+      date: "2026-12-21"
+      reference: https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4768
+  - component: app-host
+    input:
+      collection: enterprise-attack
+      analytic: AN0590
+      data_component: DC0088
+      name: "WinEventLog:Security"
+      channel: "EventCode=4624, 4625, 4768, 4769"
+    selector: {EventID: "4769"}
+    status: not_applicable
+    reason: Microsoft documents 4769 as generated only on domain controllers; domain controller coverage remains a discovery gap.
+    review:
+      by: synthetic-app-owner
+      date: "2026-12-21"
+      reference: https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4769

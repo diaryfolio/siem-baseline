@@ -4,26 +4,50 @@ An application-agnostic, SIEM-neutral assessment of required security telemetry 
 
 ![ATT&CK-first logging assessment](docs/diagrams/attack-first-pipeline.svg)
 
-ATT&CK already maintains techniques, detection strategies, analytics, Data Components and log-source references. Use all three pinned collections (Enterprise, Mobile and ICS) to discover telemetry automatically. A small local policy classifies and selects requirements, including any genuine gaps in the upstream knowledge. Compare those requirements with application-specific evidence to identify missing or incomplete collection.
+Use all three pinned collections (Enterprise, Mobile and ICS) to discover detection-oriented telemetry. A small local policy classifies and selects requirements, including genuine upstream gaps. Compare them with application-specific evidence to identify missing or incomplete collection.
+
+## Run locally
+
+Python 3.10+ and PyYAML are the only requirements. Create the ignored local virtual environment and fetch the official pinned files into the external verified cache.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python tools/siem_baseline.py fetch
+python tools/siem_baseline.py stats
+```
+
+The default cache is ~/.cache/siem-baseline/attack (or the equivalent XDG cache). Set SIEM_ATTACK_CACHE or pass --cache-dir before the subcommand to choose another external location. Only fetch requires network access.
+
+```sh
+python tools/siem_baseline.py query --collection enterprise-attack --id DET0210 --related
+python tools/siem_baseline.py query --collection mobile-attack --type x-mitre-analytic --limit 3
+python tools/siem_baseline.py query --collection ics-attack --type x-mitre-asset
+python tools/siem_baseline.py issues
+python tools/siem_baseline.py validate --as-of 2026-12-21
+python tools/siem_baseline.py assess apps/mortgage-app.yaml --as-of 2026-12-21
+python tools/siem_baseline.py assess apps/synthetic-windows-pilot.yaml --as-of 2026-12-21
+python -m unittest discover -s tools -p 'test_*.py' -v
+```
+
+Query returns original STIX records, including historic objects. Use --active for current versions and --related with an ID for one-hop relationship traversal. The full JSON and Markdown assessment for each app are generated under reports/&lt;app&gt;/. The fixed as-of date reproduces the fictional examples. Choose the actual assessment date for current evidence.
 
 ## Minimal repository
 
 | Path | Purpose |
 | --- | --- |
-| attack.lock.yaml | Pinned ATT&CK release and integrity metadata |
-| baseline.yaml | Shared reporting taxonomy, policy, reusable source rules and local additions |
-| apps/&lt;app&gt;.yaml | Inventory, scope decisions and dated collection evidence for any application |
-| tools/ | One acquisition, query and assessment tool |
-| reports/ | Generated requirements, discovery findings and gap report |
-| docs/ | Design and implementation gates |
-
-The YAML files and tool are Phase 2 deliverables. Public STIX bundles and derived indexes live in a verified external cache. Generated reports are ignored by Git.
+| [attack.lock.yaml](attack.lock.yaml) | Pinned ATT&CK release and integrity metadata |
+| [baseline.yaml](baseline.yaml) | Reporting taxonomy, shared policy, reusable source rules and local additions |
+| [apps/](apps/) | Inventory, scope decisions and collection evidence |
+| [tools/siem_baseline.py](tools/siem_baseline.py) | Acquisition, query, validation and assessment command |
+| reports/ | Generated gap reports and full discovery JSON (ignored by Git) |
 
 ## Reporting taxonomy
 
 ![Seven domains, fourteen producing layers and three cross-cutting categories](docs/diagrams/layer-model.svg)
 
-The local taxonomy classifies actual telemetry producers. ATT&CK references and native stream/selectors identify the requirements. The initial example is a fictional mortgage application, and the same inputs support any application.
+The initial examples are a fictional mortgage application and a synthetic Windows application. All evidence and local approvals are illustrative.
 
 ## Design
 
@@ -34,4 +58,4 @@ The local taxonomy classifies actual telemetry producers. ATT&CK references and 
 - [Roadmap, decisions and approval gates](docs/08-roadmap.md)
 - [Security and data handling](SECURITY.md)
 
-Phase 1 is design and scaffolding. Implementation starts upon explicit Phase 2 approval. See [AGENTS.md](AGENTS.md) and [NOTICE](NOTICE).
+Phase 2 is implemented. Review the generated first reports before approving Phase 3 governance controls. See [AGENTS.md](AGENTS.md) and [NOTICE](NOTICE).

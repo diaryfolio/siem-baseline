@@ -1,0 +1,239 @@
+# Fictional assessment; all evidence, suppliers, roles and versions are illustrative.
+id: mortgage-app
+name: Fictional mortgage application
+owner: Application owner
+inventory_complete: false
+evidence_mode: synthetic
+target: {platform: splunk, id: synthetic-siem}
+components:
+  - id: react-frontend
+    product: react.frontend
+    roles: [frontend]
+    owner: Frontend owner
+    audit_component: node-api
+    discovery_note: Browser security decisions should be verified at the trusted backend.
+  - id: node-api
+    product: nodejs.application
+    roles: [api]
+    owner: API owner
+    attack_context:
+      - {collection: enterprise-attack, platform: Containers}
+      - {collection: enterprise-attack, platform: Linux}
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - stream: application-audit
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-node-audit
+        quality: {ingestion_lag_seconds: 12, clock_skew_seconds: 1}
+        events:
+          - {selector: {event: authorization_denied}, observation: present, fields: [timestamp, event, actor, outcome], checks: {parse: pass}}
+          - {selector: {event: authentication_failed}, observation: present, fields: [timestamp, event, actor, outcome], checks: {parse: pass}}
+  - id: java-service
+    product: java.application
+    roles: [business-service]
+    owner: Business service owner
+    attack_context:
+      - {collection: enterprise-attack, platform: Containers}
+      - {collection: enterprise-attack, platform: Linux}
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - stream: application-audit
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-java-audit
+        quality: {ingestion_lag_seconds: 30, clock_skew_seconds: 1}
+        events:
+          - {selector: {event: sensitive_record_access}, observation: present, fields: [timestamp, event, actor, outcome], checks: {parse: pass}}
+          - {selector: {event: authorization_denied}, observation: unknown}
+  - id: tomcat
+    product: apache.tomcat
+    roles: [application-server]
+    version: "11"
+    owner: Middleware owner
+    attack_context:
+      - {collection: enterprise-attack, platform: Linux}
+      - {collection: enterprise-attack, platform: Containers}
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - stream: tomcat-access
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-tomcat-access
+        quality: {ingestion_lag_seconds: 22, clock_skew_seconds: 2}
+        events:
+          - {selector: {http_status: "401"}, observation: present, fields: [timestamp, http_method, http_status, request_path], checks: {parse: pass}}
+          - {selector: {http_status: "403"}, observation: present, fields: [timestamp, http_method, http_status, request_path], checks: {parse: pass}}
+          - {selector: {http_status: "500"}, observation: absent}
+  - id: mongo-db
+    product: mongodb.enterprise
+    roles: [database]
+    version: "8.0"
+    owner: MongoDB owner
+    attack_context: [{collection: enterprise-attack, platform: Linux}]
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - {stream: mongodb-audit, presence: absent, date: "2026-12-21", reference: synthetic-mongo-audit-absence}
+  - id: oracle-db
+    product: oracle.database
+    roles: [unified-audit]
+    version: "19c"
+    owner: Oracle owner
+    attack_context: [{collection: enterprise-attack, platform: Linux}]
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    discovery_note: Confirm enabled unified audit policy and forwarding.
+  - id: kubernetes
+    product: kubernetes.apiserver
+    roles: [orchestration]
+    owner: Platform owner
+    attack_context: [{collection: enterprise-attack, platform: Containers}]
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    control_plane_required: true
+    control_plane: aws-account
+    discovery_note: Assumed managed Kubernetes on AWS for this pilot; verify service and audit policy.
+    evidence:
+      - stream: kubernetes-audit
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-kubernetes-audit
+        quality: {ingestion_lag_seconds: 15, clock_skew_seconds: 2}
+        events:
+          - selector: {verb: create, objectRef.resource: rolebindings}
+            observation: present
+            fields: [auditID, stage, verb, objectRef.resource, user, requestReceivedTimestamp]
+            checks: {parse: pass}
+          - selector: {verb: create, objectRef.resource: clusterrolebindings}
+            observation: present
+            fields: [auditID, stage, verb, objectRef.resource, user, requestReceivedTimestamp]
+            checks: {parse: pass}
+  - id: worker-nodes
+    product: linux.host
+    roles: [worker-node]
+    owner: Compute owner
+    attack_context:
+      - {collection: enterprise-attack, platform: Linux}
+      - {collection: enterprise-attack, platform: Containers}
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    discovery_note: Verify host audit and container runtime producer mappings.
+  - id: aws-account
+    product: aws.cloudtrail
+    roles: [cloud-control]
+    supplier: demo-cloud-provider
+    owner: Cloud owner
+    attack_context: [{collection: enterprise-attack, platform: IaaS}]
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - stream: cloudtrail-management
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-cloudtrail-management
+        quality: {ingestion_lag_seconds: 48, clock_skew_seconds: 2}
+        events:
+          - {selector: {eventName: AttachUserPolicy, eventSource: iam.amazonaws.com}, observation: present, fields: [eventTime, eventName, eventSource, userIdentity], checks: {parse: pass}}
+          - {selector: {eventName: CreatePolicyVersion, eventSource: iam.amazonaws.com}, observation: present, fields: [eventTime, eventName, eventSource, userIdentity], checks: {parse: pass}}
+          - {selector: {eventName: PutRolePolicy, eventSource: iam.amazonaws.com}, observation: present, fields: [eventTime, eventName, eventSource, userIdentity], checks: {parse: pass}}
+          - {selector: {eventName: StopLogging, eventSource: cloudtrail.amazonaws.com}, observation: present, fields: [eventTime, eventName, eventSource, userIdentity], checks: {parse: pass}}
+          - {selector: {eventName: DeleteTrail, eventSource: cloudtrail.amazonaws.com}, observation: unknown}
+          - {selector: {eventName: UpdateTrail, eventSource: cloudtrail.amazonaws.com}, observation: unknown}
+          - {selector: {eventName: DeleteLogGroup, eventSource: logs.amazonaws.com}, observation: absent}
+          - {selector: {eventName: PutRetentionPolicy, eventSource: logs.amazonaws.com}, observation: present, fields: [eventTime, eventName, eventSource, userIdentity], checks: {parse: pass}}
+  - id: cloudwatch
+    product: aws.cloudwatch-logs
+    roles: [log-destination]
+    supplier: demo-cloud-provider
+    owner: Cloud owner
+    audit_component: aws-account
+    discovery_note: CloudWatch management actions are assessed on the linked CloudTrail stream.
+  - id: guardduty
+    product: aws.guardduty
+    roles: [security-finding]
+    supplier: demo-cloud-provider
+    owner: Cloud security owner
+    attack_context: [{collection: enterprise-attack, platform: IaaS}]
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - stream: guardduty-findings
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-guardduty-finding-review
+        quality: {ingestion_lag_seconds: 60, clock_skew_seconds: 2}
+        events:
+          - selector: {type: "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS"}
+            observation: present
+            fields: [id, type, severity, createdAt]
+            checks: {parse: pass}
+  - id: external-identity
+    product: example.saas-idp
+    roles: [identity]
+    supplier: demo-identity-provider
+    owner: Identity owner
+    attack_context:
+      - {collection: enterprise-attack, platform: Identity Provider}
+      - {collection: enterprise-attack, platform: SaaS}
+    review: {by: synthetic-app-owner, date: "2026-12-21"}
+    evidence:
+      - {stream: supplier-audit, presence: absent, date: "2026-12-21", reference: synthetic-supplier-audit-absence}
+  - id: collection-pipeline
+    product: example.siem-collector
+    roles: [collection]
+    owner: SIEM owner
+    evidence:
+      - stream: collector-health
+        presence: present
+        date: "2026-12-21"
+        reference: synthetic-pipeline-health
+        quality: {ingestion_lag_seconds: 320, clock_skew_seconds: 3}
+        events:
+          - {selector: {event: source_lag}, observation: present, fields: [timestamp, event, source, lag_seconds], checks: {parse: pass}}
+  - id: edge-network
+    product: null
+    roles: [edge-network]
+    owner: Network owner
+    discovery_note: Confirm CDN, WAF, API gateway, load balancer and network log producers.
+  - id: optional-broker
+    product: null
+    roles: [broker]
+    owner: Middleware owner
+    discovery_note: Determine whether a broker or cache is deployed and whether it needs a cloud management pair.
+  - id: delivery
+    product: null
+    roles: [delivery]
+    owner: Delivery owner
+    discovery_note: Discover CI/CD, artifact trust, additional suppliers and any applicable AI/MCP producers.
+additional_selections:
+  - collection: enterprise-attack
+    kind: analytic
+    id: AN0220
+    scope: {product: apache.tomcat, role: application-server}
+    tier: 1
+    driver: synthetic-policy-public-application-exploitation
+    review: {by: synthetic-security-owner, date: "2026-12-21"}
+  - collection: enterprise-attack
+    kind: technique
+    id: T1098.003
+    scope: {product: aws.cloudtrail, role: cloud-control}
+    tier: 1
+    driver: synthetic-policy-cloud-privilege
+    review: {by: synthetic-security-owner, date: "2026-12-21"}
+  - collection: enterprise-attack
+    kind: analytic
+    id: AN1636
+    scope: {product: aws.cloudtrail, role: cloud-control}
+    tier: 1
+    driver: synthetic-policy-logging-integrity
+    review: {by: synthetic-security-owner, date: "2026-12-21"}
+  - collection: enterprise-attack
+    kind: technique
+    id: T1098.006
+    scope: {product: kubernetes.apiserver, role: orchestration}
+    tier: 1
+    driver: synthetic-policy-orchestration-rbac
+    review: {by: synthetic-security-owner, date: "2026-12-21"}
+  - collection: enterprise-attack
+    kind: technique
+    id: T1059.004
+    scope: {product: linux.host, role: worker-node}
+    tier: 2
+    driver: synthetic-policy-host-audit
+    review: {by: synthetic-security-owner, date: "2026-12-21"}
+scope_decisions: []

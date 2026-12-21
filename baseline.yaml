@@ -1,0 +1,258 @@
+# Shared pilot policy. Reviews here are synthetic design reviews for the fictional
+# examples; vendor references verify event shapes, not deployment configuration.
+taxonomy:
+  domains:
+    D1: Identity
+    D2: Edge & network
+    D3: App & data
+    D4: Platform & infra
+    D5: Software delivery
+    D6: Supply chain & third parties
+    D7: AI & agentic systems
+  layers:
+    L01: {domain: D1, name: Identity & access}
+    L02: {domain: D2, name: Edge & perimeter}
+    L03: {domain: D2, name: Network}
+    L04: {domain: D3, name: Application}
+    L05: {domain: D3, name: Middleware & runtime}
+    L06: {domain: D3, name: Data}
+    L07: {domain: D4, name: Platform & orchestration}
+    L08: {domain: D4, name: Compute & OS}
+    L09: {domain: D4, name: Cloud control plane}
+    L10: {domain: D5, name: Development & delivery pipeline}
+    L11: {domain: D6, name: Dependencies & artifact integrity}
+    L12: {domain: D6, name: SaaS & third-party services}
+    L13: {domain: D7, name: AI models & inference}
+    L14: {domain: D7, name: Agent orchestration & tool access}
+  cross_cutting: {X1: Time, X2: Health, X3: Tooling}
+
+quality:
+  evidence_max_age_days: 90
+  max_ingestion_lag_seconds: 300
+  max_clock_skew_seconds: 60
+
+# Application-specific ATT&CK selections are in apps/*.yaml. A shared selection
+# can be added here when the same product/role policy applies across apps.
+selections: []
+
+source_rules:
+  - id: windows-security-event-id
+    scope: {collection: enterprise-attack, product: microsoft.windows, platform: Windows, role: domain-joined-endpoint}
+    upstream_name: "WinEventLog:Security"
+    stream: windows-security
+    classification: L08
+    owner: Windows log owner
+    required_fields: [EventID, TimeCreated, Computer, TargetUserName]
+    checks: [parse]
+    extraction:
+      grammar: event-code-list
+      native_field: EventID
+      verified_values: ["4624", "4625"]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      release: "20.1"
+      reference: https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624
+      notes: "Both 4624 and 4625 are verified in Microsoft audit documentation; other values require role-specific decisions."
+
+  - id: cloudtrail-iam-api-name
+    scope: {collection: enterprise-attack, product: aws.cloudtrail, platform: IaaS, role: cloud-control}
+    upstream_name: "AWS:CloudTrail"
+    stream: cloudtrail-management
+    classification: L09
+    owner: Cloud log owner
+    required_fields: [eventTime, eventName, eventSource, userIdentity]
+    checks: [parse]
+    extraction:
+      grammar: bare-list
+      native_field: eventName
+      fixed_fields: {eventSource: iam.amazonaws.com}
+      verified_values: [AttachUserPolicy, CreatePolicyVersion, PutRolePolicy]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      release: "20.1"
+      reference: https://docs.aws.amazon.com/en_en/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html
+
+  - id: cloudtrail-logging-change
+    scope: {collection: enterprise-attack, product: aws.cloudtrail, platform: IaaS, role: cloud-control}
+    upstream_name: "AWS:CloudTrail"
+    data_component: DC0038
+    channel: "StopLogging, DeleteTrail, UpdateTrail: API calls that disable or modify logging services"
+    stream: cloudtrail-management
+    classification: L09
+    owner: Cloud log owner
+    required_fields: [eventTime, eventName, eventSource, userIdentity]
+    checks: [parse]
+    # The exact channel override is explicitly the reviewed interpretation.
+    extraction:
+      grammar: exact
+      selectors: [{eventName: StopLogging, eventSource: cloudtrail.amazonaws.com}, {eventName: DeleteTrail, eventSource: cloudtrail.amazonaws.com}, {eventName: UpdateTrail, eventSource: cloudtrail.amazonaws.com}]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      release: "20.1"
+      reference: https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_UpdateTrail.html
+
+  - id: kubernetes-rbac-audit
+    scope: {collection: enterprise-attack, product: kubernetes.apiserver, platform: Containers, role: orchestration}
+    upstream_name: "kubernetes:audit"
+    data_component: DC0010
+    channel: "create or update events for RoleBinding or ClusterRoleBinding objects"
+    stream: kubernetes-audit
+    classification: L07
+    owner: Kubernetes log owner
+    required_fields: [auditID, stage, verb, objectRef.resource, user, requestReceivedTimestamp]
+    checks: [parse]
+    extraction:
+      grammar: exact
+      selectors:
+        - {verb: create, objectRef.resource: rolebindings}
+        - {verb: update, objectRef.resource: rolebindings}
+        - {verb: create, objectRef.resource: clusterrolebindings}
+        - {verb: update, objectRef.resource: clusterrolebindings}
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      release: "20.1"
+      reference: https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/
+      notes: RBAC objects and producer schema verified in Kubernetes documentation; metadata audit policy required.
+
+supplements:
+  # ATT&CK does not describe the fictional business-specific event contracts.
+  - id: node-application-audit
+    scope: {product: nodejs.application, role: api}
+    stream: application-audit
+    classification: L04
+    owner: Application log owner
+    tier: 1
+    driver: synthetic-policy-application-access
+    selectors: [{event: authorization_denied}, {event: authentication_failed}]
+    required_fields: [timestamp, event, actor, outcome]
+    checks: [parse]
+    review: {by: synthetic-design-reviewer, date: "2026-12-21", reference: fictional-application-audit-contract}
+  - id: java-business-audit
+    scope: {product: java.application, role: business-service}
+    stream: application-audit
+    classification: L04
+    owner: Application log owner
+    tier: 2
+    driver: synthetic-policy-business-audit
+    selectors: [{event: sensitive_record_access}, {event: authorization_denied}]
+    required_fields: [timestamp, event, actor, outcome]
+    checks: [parse]
+    review: {by: synthetic-design-reviewer, date: "2026-12-21", reference: fictional-application-audit-contract}
+
+  # The actual AN0220 WebServer hint lists Apache HTTP Server/nginx paths.
+  # Tomcat has its own configurable Access Log Valve.
+  - id: tomcat-access
+    scope: {product: apache.tomcat, role: application-server}
+    stream: tomcat-access
+    classification: L05
+    owner: Middleware log owner
+    tier: 1
+    driver: synthetic-policy-http-security
+    selectors: [{http_status: "401"}, {http_status: "403"}, {http_status: "500"}]
+    required_fields: [timestamp, http_method, http_status, request_path]
+    checks: [parse]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      reference: https://tomcat.apache.org/tomcat-11.0-doc/config/valve.html
+      notes: "http_status is the reviewed field name for the configured %s access-log value."
+
+  - id: mongodb-enterprise-audit
+    scope: {product: mongodb.enterprise, role: database}
+    stream: mongodb-audit
+    classification: L06
+    owner: Database log owner
+    tier: 1
+    driver: synthetic-policy-database-access
+    selectors: [{atype: authenticate}, {atype: authCheck}]
+    required_fields: [atype, ts, users, result]
+    checks: [parse]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      reference: https://www.mongodb.com/docs/manual/reference/audit-message/mongo/
+      notes: Enterprise audit capability and event types verified; successful authorization audit depends on configuration.
+
+  - id: oracle-unified-audit
+    scope: {product: oracle.database, role: unified-audit}
+    stream: oracle-unified-audit
+    classification: L06
+    owner: Database log owner
+    tier: 1
+    driver: synthetic-policy-database-access
+    selectors: [{ACTION_NAME: LOGON}, {ACTION_NAME: LOGOFF}]
+    required_fields: [EVENT_TIMESTAMP, DBUSERNAME, ACTION_NAME, RETURN_CODE]
+    checks: [parse]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      reference: https://docs.oracle.com/en/database/oracle/oracle-database/19/dbseg/oracle-database-audit-data-management-resolving-common-issues.html
+
+  - id: cloudwatch-log-retention
+    scope: {product: aws.cloudtrail, role: cloud-control}
+    stream: cloudtrail-management
+    classification: L09
+    owner: Cloud log owner
+    tier: 2
+    driver: synthetic-policy-collection-integrity
+    selectors: [{eventName: DeleteLogGroup, eventSource: logs.amazonaws.com}, {eventName: PutRetentionPolicy, eventSource: logs.amazonaws.com}]
+    required_fields: [eventTime, eventName, eventSource, userIdentity]
+    checks: [parse]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      reference: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/logging_cw_api_calls_cwl.html
+
+  - id: guardduty-credential-finding
+    scope: {product: aws.guardduty, role: security-finding}
+    stream: guardduty-findings
+    classification: L09
+    owner: Cloud log owner
+    tier: 1
+    driver: synthetic-policy-cloud-findings
+    selectors: [{type: "UnauthorizedAccess:IAMUser/InstanceCredentialExfiltration.OutsideAWS"}]
+    required_fields: [id, type, severity, createdAt]
+    checks: [parse]
+    review:
+      by: synthetic-design-reviewer
+      date: "2026-12-21"
+      reference: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-iam.html
+
+  - id: supplier-identity-audit
+    scope: {product: example.saas-idp, role: identity}
+    stream: identity-audit
+    classification: L01
+    owner: Identity log owner
+    tier: 1
+    driver: synthetic-policy-external-identity
+    selectors: [{event: login_denied}]
+    required_fields: [timestamp, event, actor, outcome]
+    checks: [parse]
+    review: {by: synthetic-design-reviewer, date: "2026-12-21", reference: fictional-supplier-audit-contract}
+  - id: supplier-assurance-audit
+    scope: {product: example.saas-idp, role: identity}
+    stream: supplier-audit
+    classification: L12
+    owner: Supplier log owner
+    tier: 2
+    driver: synthetic-policy-third-party-assurance
+    selectors: [{event: support_access}]
+    required_fields: [timestamp, event, actor, outcome]
+    checks: [parse]
+    review: {by: synthetic-design-reviewer, date: "2026-12-21", reference: fictional-supplier-audit-contract}
+
+  - id: collector-health
+    scope: {product: example.siem-collector, role: collection}
+    stream: collector-health
+    classification: X2
+    owner: SIEM log owner
+    tier: 1
+    driver: synthetic-policy-collection-health
+    selectors: [{event: source_lag}]
+    required_fields: [timestamp, event, source, lag_seconds]
+    checks: [parse]
+    review: {by: synthetic-design-reviewer, date: "2026-12-21", reference: fictional-collector-audit-contract}

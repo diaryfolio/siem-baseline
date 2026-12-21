@@ -26,4 +26,4 @@ Follow [SECURITY.md](SECURITY.md). Keep all raw captures, credentials, live iden
 
 ## Verification
 
-The ATT&CK fetch/query, schema checks and application assessment commands are pending Phase 2. Record actual commands when implemented. In Phase 1 verify links, diagrams, example YAML, scope and data safety.
+See [README.md](README.md) for the commands. Run the offline validation and assessment with a fixed as-of date, and run the bundled regression checks with python -m unittest discover -s tools -p 'test_*.py' -v. Verify links, diagrams, schema/reference integrity, scope and data safety with changes. Phase 3 starts only after the user reviews the first gap report.

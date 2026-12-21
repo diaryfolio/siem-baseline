@@ -1,6 +1,6 @@
 # Minimal data contracts
 
-Phase 2 requires only three kinds of authored YAML records. ATT&CK objects, candidate rows and compiled baselines are derived directly from the pinned knowledge. The examples below illustrate the contract and contain no approved configuration or real evidence.
+The implementation uses three types of YAML inputs. MITRE ATT&CK® objects, discovery candidates and assessed telemetry rows are derived from the pinned STIX knowledge graph.
 
 ```mermaid
 flowchart LR
@@ -11,142 +11,53 @@ flowchart LR
   Tool --> Report["Generated reports"]
 ```
 
-## 1. ATT&CK lock
+## Knowledge lock
 
-Root file: attack.lock.yaml. Record the release, immutable commit, collection paths, hashes, sizes, licence and approval references. The full verified v20.1 starting values are already recorded in [knowledge base](10-attack-knowledge-base.md#verified-release). Keep the bundle files and any derived indexes in the external verified cache.
+[attack.lock.yaml](../attack.lock.yaml) pins the official release, full commit, three collection paths, sizes, SHA-256 digests and licence. The [knowledge base verification](10-attack-knowledge-base.md#verified-release) records the source evidence. All files are verified before use.
 
-The source reference identity comprises the pinned release, collection, Data Component STIX/external ID, exact name and channel. Analytic occurrence keys retain the analytic ID. Resolve both ATT&CK identifiers through STIX rather than manually defining local copies.
+The upstream reference identity is the pinned release, collection, Data Component STIX ID, exact name and channel. An analytic occurrence also carries the analytic ID. The graph resolves related STIX and external ATT&CK IDs for analytics, strategies and techniques.
 
-## 2. Shared baseline policy
+## Shared policy
 
-Root file: baseline.yaml. Keep four core sections.
+[baseline.yaml](../baseline.yaml) is the complete working example of the shared policy.
 
 | Section | Purpose |
 | --- | --- |
-| taxonomy | The seven local domains, fourteen layers and three cross-cutting categories |
-| selections | Approved ATT&CK technique, strategy or analytic IDs, applicability scope, driver and tier |
-| source_rules | Reusable product/role/platform rules linking upstream source names to native streams and extraction grammar |
-| supplements | Native requirements driven by local policy or upstream gaps |
+| taxonomy | Local domains, layers and cross-cutting classifications |
+| quality | Maximum evidence age and approved ingestion/clock thresholds |
+| selections | Shared approved ATT&CK technique, strategy or analytic selections, scope, driver, reviewer and tier |
+| source_rules | Reusable scoped source-name rules that extract native selectors |
+| supplements | Local requirements for product/application-specific audit or upstream gaps |
 
-Quality defaults and review metadata are shared. A source rule specifies the applicable collection, product and platform/role/version or edition constraints where necessary, source name, native stream, classification, owner, required fields and checks, reviewed parser and evidence of approval. Scope, quality applicability and product capability require review. A tested, source-specific parser can derive canonical native field/value selectors from supported channel syntax. Unsupported forms or unverified event applicability remain unresolved. A narrowly scoped tuple override may handle a special case, and reviewed exclusions may identify unsupported hints or approved alternatives. Require an explicit combination when an input needs multiple streams. Ambiguous overlaps remain findings.
+Each selection uses collection, kind (technique, strategy or analytic), stable ATT&CK ID, tier (1–3), driver, review and optional scope. Scope can match product, collection, platform, role and version. Uncertain scope produces unresolved findings. Technique selections include active sub-techniques and their linked strategies. A known absent product can be declared outside scope using a reviewed complete inventory.
 
-This example shows a partial Windows rule and a policy selection. The taxonomy excerpt refers to the complete [taxonomy table](01-taxonomy.md). Product capabilities, owner, scope, selector subset and approvals are placeholders.
+Source rules include an ID, scope with product and collection, exact upstream source name, native stream, classification, owner, required field names and evidence checks. The reviewer records the release and supporting producer documentation. Rules can be narrowed to an exact channel, Data Component or analytic. The most specific matching rule takes precedence; equally specific overlaps remain unresolved unless the rules share an explicit nonempty combination identifier describing required multiple streams.
 
-```yaml
-taxonomy:
-  domains: {D4: "Platform & infra"}
-  layers:
-    L08: {domain: D4, name: "Compute & OS"}
-  cross_cutting: {}
-quality:
-  evidence_max_age_days: 90
-  max_ingestion_lag_seconds: 300
-  max_clock_skew_seconds: 60
-selections:
-  - collection: enterprise-attack
-    kind: analytic
-    id: AN0590
-    scope: {product: microsoft.windows}
-    tier: 1
-    driver: approved-identity-policy-reference
-    review: {by: synthetic-security-owner, date: "2026-12-21"}
-source_rules:
-  - scope:
-      collection: enterprise-attack
-      product: microsoft.windows
-      platform: Windows
-      role: domain-joined-endpoint
-    upstream_name: "WinEventLog:Security"
-    stream: windows-security
-    classification: L08
-    owner: Windows log owner
-    required_fields: [timestamp, actor, outcome, host]
-    checks: [parse]
-    extraction:
-      grammar: event-code-list
-      native_field: EventCode
-      verified_values: ["4624", "4625"]
-    review:
-      by: synthetic-log-owner
-      date: "2026-12-21"
-      reference: approved-producer-documentation
-      release: "20.1"
-supplements: []
-```
+| Extraction grammar | Behaviour |
+| --- | --- |
+| event-code-list | Parse an exact EventCode integer list into the reviewed native field |
+| bare-list | Parse a comma-separated list of literal operation names |
+| field-list | Parse an exact named-field list into a reviewed native field |
+| exact | Use reviewed native selectors for the exact upstream channel |
 
-The verified ATT&CK analytic references four Security event codes and two other Sysmon inputs. The illustrative rule accepts two codes. Its remaining codes and unmatched Sysmon inputs must appear as unresolved selected requirements. Reuse the rule for other compatible analytic references at the reviewed release. For a wholly verified grammar and scope, the tool can derive applicable selectors without enumerating a separate list of local events. Where product capabilities are uncertain, use a reviewed subset or retain the affected hints as unresolved. Confirm scope, thresholds and rule parser behaviour in Phase 2.
+List grammars optionally have a verified_values subset and fixed_fields to distinguish actual native producers, such as CloudTrail eventSource. Unsupported syntax, ambiguous source rules and values outside the reviewed subset remain unresolved. Selectors consist of native field/value equality predicates using nonempty string values. The tool never executes upstream free text.
 
-If needed, a supplement states product/role scope, native stream and selector, classification, tier, owner, policy driver, required fields or checks, and review evidence. A supplement may share the same stream and selector as an ATT&CK-derived requirement, with both drivers retained. Source identity is the stable product-scoped stream key. Native identity is the canonical field/value selector (or a reviewed structured predicate). Layers are attributes used for grouping, so no centrally assigned source sequence or independent event ID is needed.
+A supplement uses a product/role scope, native stream, list of selectors, classification, tier, owner, policy driver, field/check expectations and review reference. It can add an application-specific audit event where upstream knowledge lacks the necessary product detail. If local and upstream drivers identify the same event, merge the requirements.
 
-## 3. Application inventory and evidence
+## Application inventory and evidence
 
-Path: apps/<app>.yaml. Each safe application alias defines its owner, collection target, components, optional additional ATT&CK selections, documented applicability decisions, and dated evidence. A component carries a stable in-app ID, product, reviewed ATT&CK context, known roles/version, owner and optional supplier alias. Link managed-service components to the responsible control-plane component; the evidence is recorded once on each actual component.
+The [fictional mortgage app](../apps/mortgage-app.yaml) and [independent synthetic Windows app](../apps/synthetic-windows-pilot.yaml) demonstrate the real file format.
 
-Evidence uses the same native stream and canonical selector as the compiled requirement. Record source presence, date, evidence reference, observed events, verified field names and quality results, using safe summaries only. Missing or stale evidence becomes unknown. A source rule may identify a required stream even if the inventory has no corresponding evidence. Report incomplete product context, roles, dependencies and source scope visibly. Add an approved exclusion or alternative only with exact affected selection/input/selector, reason, scope, reviewer, date and any expiry. Unknown applicability stays unresolved.
+An app has an ID, name, owner, collection target, evidence_mode, components, optional additional_selections and scope_decisions. The component records its product, roles, optional version/edition scope, owner, ATT&CK collection/platform context and review. Unresolved inventory can carry null product and a discovery note. The optional inventory_complete flag requires inventory_review when true.
 
-```yaml
-id: synthetic-windows-pilot
-name: Synthetic Windows application
-owner: Application owner
-target: {platform: splunk, id: demo-target}
-components:
-  - id: app-host
-    product: microsoft.windows
-    attack_context:
-      - {collection: enterprise-attack, platform: Windows}
-    roles: [domain-joined-endpoint]
-    version: null
-    owner: Windows log owner
-    review: {by: synthetic-app-owner, date: "2026-12-21"}
-    evidence:
-      - stream: windows-security
-        presence: present
-        date: "2026-12-21"
-        reference: synthetic-review-example
-        quality: {ingestion_lag: pass, clock_skew: pass}
-        events:
-          - selector: {EventCode: "4624"}
-            observation: present
-            fields: [timestamp, actor, outcome, host]
-            checks: {parse: pass}
-          - selector: {EventCode: "4625"}
-            observation: unknown
-  - id: external-idp
-    product: null
-    supplier: demo-provider
-    owner: Identity owner
-additional_selections: []
-scope_decisions: []
-```
+Use supplier aliases for external dependencies, control_plane to link managed-service components and audit_component to link a service to the actual producer of its audit stream. The linked assessments are counted once. If a control-plane link is required but unknown, retain a finding.
 
-The app example uses the shared policy directly. A real app can add approved selection IDs with the same shape as the shared selections. Record supplier relationships and actual source links through component IDs. Keep operational access/query credentials outside these records. Evidence may come from any SIEM or an approved assessment. Splunk is the first target.
+Evidence records the stream, source presence, date, evidence reference, numeric lag/skew measurements or reviewed check outcomes, and the observed native selectors, field names and check results. Record only approved safe metadata. The report checks freshness and thresholds. Stale, contradictory or absent evidence is visible.
+
+An approved scope decision specifies a component and the exact input tuple (collection, analytic, Data Component, name and channel); optionally identify the native selector. Status is not_applicable or alternative. Record reason, reviewer, reference, date and expiry where appropriate. An alternative references a local supplement with replacement telemetry and retains the original lineage. An expired review does not exclude an input. A component's platform scope and the selection determine which cross-platform analytics can apply.
 
 ## Generated assessment
 
-Deduplicate by application, component, native stream, canonical selector and target. A requirement may have numerous DET/AN/DC and policy drivers. Retain all provenance. The report groups native selectors into stream rows and includes evidence status, priority and owner, while showing unresolved selected input keys and unselected discovery candidates alongside coverage.
+The single tool generates a JSON assessment and readable Markdown report under reports/<app>/. Required native selectors are deduplicated by application, component, stream, canonical selector and target. Each required selector includes every policy and ATT&CK driver with review and exact upstream provenance, including STIX and external IDs. Stream rows include status, priority, fields, checks, owner and evidence details.
 
-```yaml
-application: synthetic-windows-pilot
-target: demo-target
-attack_release: "20.1"
-assessments:
-  - component: app-host
-    stream: windows-security
-    classification: L08
-    tier: 1
-    status: partial
-    required:
-      - {EventCode: "4624"}
-      - {EventCode: "4625"}
-    observed:
-      - {EventCode: "4624"}
-    analytics: [AN0590]
-unresolved_selected:
-  - analytic: AN0590
-    source: "WinEventLog:Security"
-    channel: "EventCode=4624, 4625, 4768, 4769"
-    remaining_hints: ["4768", "4769"]
-    reason: Producer role and event applicability require review
-```
-
-The example is abbreviated. The real output contains release/lock and input revisions, complete exact source-reference lineage, evidence dates and checks, every unresolved selected input (including Sysmon) and supplier-linked summaries. Reports are generated under reports/ and ignored by Git.
+The report also includes indexed discovery tuples for relevant application platforms and standalone Data Component permutations, selected unresolved inputs, reviewed scope exclusions, inventory findings, linked supplier and managed-service views, and full knowledge coverage counts. Domain, layer and tier totals are generated from the same stream rows. All output is reproducible from the pinned lock, input hashes, tool hashes and as-of date.

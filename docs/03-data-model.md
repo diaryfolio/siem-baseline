@@ -4,16 +4,36 @@ This is the proposed contract for Phase 2 and later schemas. YAML snippets are f
 
 ## Common rules
 
-Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. The app joins a product ID, source ID and component ID. A source belongs to exactly one producing layer or cross-cutting category.
+Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer IDs registered in the model. Currently L01–L10 are defined. The app joins a product ID, source ID and component ID. A source belongs to exactly one producing layer or cross-cutting category.
 
 Persist only canonical inputs and reviewed evidence summaries. Keep generated reports outside versioned data. Relative paths use forward slashes within the repository, and all referenced artifacts need to exist when the relevant content phase is implemented. IDs in the examples are placeholders for the eventual allocation.
+
+## Entity relationships
+
+```mermaid
+erDiagram
+  DOMAIN ||--|{ LAYER : groups
+  LAYER |o--o{ LOG_SOURCE : classifies
+  CROSS_CUTTING |o--o{ LOG_SOURCE : classifies
+  PRODUCT ||--o{ LOG_SOURCE : declares
+  TIER ||--o{ LOG_SOURCE : prioritises
+  LOG_SOURCE ||--|{ EVENT : requires
+  PRODUCT |o--o{ COMPONENT : identifies
+  APPLICATION ||--|{ COMPONENT : contains
+  COMPONENT ||--o{ EVIDENCE : supplies
+  LOG_SOURCE ||--o{ EVIDENCE : assessed_by
+  LOG_SOURCE ||--o{ SIEM_BINDING : implemented_by
+  EVENT ||--o{ OWN_SAMPLE : represented_by
+```
+
+Each log source is associated with exactly one registered layer or one cross-cutting category. The category relationships show the two available classifications. A component that is still under discovery may lack a product match.
 
 ## Taxonomy and tiers
 
 | File | Required fields per entry |
 | --- | --- |
 | model/domains.yaml | id (D1–D5), name, full_name |
-| model/layers.yaml | id (L1–L10), name, domain (domain ID), description |
+| model/layers.yaml | id (L01–L10), name, domain (domain ID), description |
 | model/crosscutting.yaml | id (X1–X4), name, description |
 | model/tiers.yaml | id (integer 1–3), name, description |
 
@@ -26,7 +46,7 @@ domains:
 
 ```yaml
 layers:
-  - {id: L4, name: Application, domain: D3, description: Application audit and API logs}
+  - {id: L04, name: Application, domain: D3, description: Application audit and API logs}
 ```
 
 ```yaml
@@ -60,14 +80,14 @@ references: ["https://example.com/product-docs"]
 
 Path: `catalog/products/<vendor>/<product>/baseline.yaml`.
 
-Each source is a row with id (source ID), name, layer (L1–L10 or X1–X4), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings.
+Each source is a row with id (source ID), name, layer (L01–L10 or X1–X4), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings.
 
 ```yaml
 product: example.web-api
 sources:
-  - id: L4.03
+  - id: L04.03
     name: API authentication audit
-    layer: L4
+    layer: L04
     tier: 1
     owner: Application log owner
     must_have_events: [login-success, login-failure]
@@ -95,7 +115,7 @@ The top-level product ID is required. Each event has id, source (source ID), nam
 product: example.web-api
 events:
   - id: login-success
-    source: L4.03
+    source: L04.03
     name: Successful authentication
     description: A trusted application records an accepted login
     required_fields:
@@ -105,7 +125,7 @@ events:
       request_id: Correlation identifier
     references: ["https://example.com/product-docs"]
   - id: login-failure
-    source: L4.03
+    source: L04.03
     name: Failed authentication
     description: A trusted application records a rejected login
     required_fields:
@@ -120,12 +140,12 @@ events:
 
 Path: catalog/paired-sources.yaml.
 
-Each entry has data_plane (source ID), control_plane (L9 source ID), service (product ID) and reason. Multiple data-plane IDs may reference a common L9 source. Pairs must be unique, resolve to valid catalog items, and satisfy the management-plane layer constraint. Examples use invented source IDs.
+Each entry has data_plane (source ID), control_plane (L09 source ID), service (product ID) and reason. Multiple data-plane IDs may reference a common L09 source. Pairs must be unique, resolve to valid catalog items, and satisfy the management-plane layer constraint. Examples use invented source IDs.
 
 ```yaml
 pairs:
-  - data_plane: L5.01
-    control_plane: L9.01
+  - data_plane: L05.01
+    control_plane: L09.01
     service: example.managed-broker
     reason: Managed service has a separate management audit stream
 ```
@@ -163,8 +183,8 @@ samples:
     references: ["https://example.com/product-docs"]
     sourcetypes: []
     product: example.web-api
-    layer: L4
-    source: L4.03
+    layer: L04
+    source: L04.03
     event: login-success
     format: json
     provenance:
@@ -208,7 +228,7 @@ mappings:
   - external_id: example-dataset
     external_path: fixtures/example.json
     commit_sha: "<pinned-full-commit-sha>"
-    source: L4.03
+    source: L04.03
     event: login-success
     rationale: Contains application authentication outcome
 ```
@@ -221,7 +241,7 @@ Proposed path: `siem/<platform>/<vendor>/<product>.yaml`. The platform and produ
 platform: splunk
 product: example.web-api
 bindings:
-  - source: L4.03
+  - source: L04.03
     input_selector:
       sourcetype: "example:web:audit"
     parser: example-web-audit
@@ -250,7 +270,7 @@ components:
     product: example.web-api
     owner: Application log owner
     sources:
-      - source: L4.03
+      - source: L04.03
         collection: present
         observed_events: [login-success]
         quality_checks:
@@ -276,7 +296,7 @@ Paths: scenarios/benign/, scenarios/adversarial/ and scenarios/cross-layer/. Req
 id: SCN-EXAMPLE-001
 type: benign
 name: Accepted login
-layers: [L4]
+layers: [L04]
 bindings: {user: demo-user, src_ip: 192.0.2.10}
 steps:
   - t: 0s

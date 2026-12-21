@@ -4,7 +4,7 @@ A baseline is a set of minimum security logging requirements per product. It mus
 
 ## Authoring process
 
-1. Inventory the product's producing streams and identify each applicable layer using the taxonomy. Verify vendor documentation for supported events, versions, editions and required logging configuration. Include a paired L9 management source whenever the product is a managed service.
+1. Inventory the product's producing streams and identify each applicable layer using the taxonomy. Verify vendor documentation for supported events, versions, editions and required logging configuration. Include a paired L09 management source whenever the product is a managed service.
 2. Define the minimum security events for each source, including outcome, actor, target, timestamp and correlation fields where meaningful. Register the events and document enablement and constraints. Select the tier and accountable owner.
 3. Attach a requirement driver to every baseline item. Cite an applicable MITRE ATT&CK data source, PCI-DSS control, CIS recommendation or approved internal policy with a version or date and an explanation of relevance. Treat legal and regulatory applicability as an explicit review item.
 4. Attach the target SIEM binding separately under siem/. Specify source matching, parser, field mapping and validation procedure using the neutral source/event IDs. Multiple SIEMs can implement the same requirement. In Phase 2, capture neutral acceptance criteria and available safe onboarding evidence; new binding files and sample-driven validation are scheduled for Phase 6.
@@ -22,6 +22,8 @@ A baseline is a set of minimum security logging requirements per product. It mus
 Assign a single tier per baseline item and record its driver. Where multiple drivers apply, choose the highest required tier and keep all relevant drivers. The tier indicates priority and purpose, and does not change layer classification. Approval of thresholds, retention and target remediation times belongs to the relevant policy owners.
 
 ## Gap calculation
+
+![Illustrative baseline requirements, collection evidence and partial coverage for a source](diagrams/gap-analysis.svg)
 
 The catalog is the left-hand side (LHS): expected items and event/field requirements. The application mapping is the right-hand side (RHS): inventory, component-to-product linkage, applicable sources and observed collection with evidence. Expand expectations per component and collection target, and join using stable catalog source IDs and component IDs.
 
@@ -49,24 +51,26 @@ The proposed report includes the app and evidence date, instance/source ID, prod
 
 ## Mortgage app worked example
 
+![Illustrative mortgage application stack with the React, Node.js, Java/Tomcat, MongoDB and Oracle components mapped to layers and AWS/Kubernetes foundations](diagrams/mortgage-stack.svg)
+
 The following are proposed baseline requirements for the fictional stack. Statuses illustrate the calculation and are invented for this exercise. Product-version capabilities, applicable standards, owners and collection thresholds need confirmation in Phase 2. The first catalog increment focuses on D3.
 
 | Layer | Component / source candidate | Minimum security events | Tier | Owner role | Proposed driver | Illustrative RHS status |
 | --- | --- | --- | --- | --- | --- | --- |
-| L1 | Identity provider (discovery) | Sign-in success/failure, MFA and privilege change | 1 | Identity | Internal detection policy | unknown |
-| L2 | Ingress/API edge (discovery) | Denied requests, security-rule actions | 1 | Edge | Internal detection policy | unknown |
-| L3 | Cloud/network flows (discovery) | Flow accept/reject and security-rule actions | 2 | Network | Internal investigation policy | unknown |
-| L4 | React frontend business audit via trusted backend | Authentication and significant customer workflow actions, outcome and correlation ID | 1 | Application | Internal audit policy | unknown |
-| L4 | Node.js API access/security audit | Auth failure/success, denied sensitive actions, privilege or workflow changes | 1 | Application | Internal detection policy | partial |
-| L4 | Java service application audit | Access decisions, account and workflow changes | 1 | Application | Internal detection policy | unknown |
-| L5 | Tomcat container access/runtime | Administrative authentication, access errors, deployment changes | 2 | Middleware | Internal investigation policy | missing |
-| L5 | Message broker placeholder (discovery) | Auth failures, access denials, topic/queue operations | 2 | Middleware | Internal investigation policy | unknown |
-| L6 | MongoDB audit | Authentication, authorisation, role changes and sensitive access | 1 | Database | Internal detection policy | missing |
-| L6 | Oracle audit | Login attempts, privilege changes and sensitive data access | 1 | Database | Internal detection policy | partial |
-| L7 | Kubernetes audit | RBAC changes, exec requests and workload mutations | 1 | Platform | Internal detection policy | unknown |
-| L8 | Kubernetes workers/container runtime | Privileged operations, runtime start/stop, host authentication | 1 | Compute | Internal detection policy | unknown |
-| L9 | AWS CloudTrail | IAM and security-sensitive API/control-plane changes | 1 | Cloud | Internal detection policy | unknown |
-| L9 | AWS Config/GuardDuty findings (Config discovery) | Security-relevant changes and findings | 1 | Cloud security | Internal detection policy | unknown |
+| L01 | Identity provider (discovery) | Sign-in success/failure, MFA and privilege change | 1 | Identity | Internal detection policy | unknown |
+| L02 | Ingress/API edge (discovery) | Denied requests, security-rule actions | 1 | Edge | Internal detection policy | unknown |
+| L03 | Cloud/network flows (discovery) | Flow accept/reject and security-rule actions | 2 | Network | Internal investigation policy | unknown |
+| L04 | React frontend business audit via trusted backend | Authentication and significant customer workflow actions, outcome and correlation ID | 1 | Application | Internal audit policy | unknown |
+| L04 | Node.js API access/security audit | Auth failure/success, denied sensitive actions, privilege or workflow changes | 1 | Application | Internal detection policy | partial |
+| L04 | Java service application audit | Access decisions, account and workflow changes | 1 | Application | Internal detection policy | unknown |
+| L05 | Tomcat container access/runtime | Administrative authentication, access errors, deployment changes | 2 | Middleware | Internal investigation policy | missing |
+| L05 | Message broker placeholder (discovery) | Auth failures, access denials, topic/queue operations | 2 | Middleware | Internal investigation policy | unknown |
+| L06 | MongoDB audit | Authentication, authorisation, role changes and sensitive access | 1 | Database | Internal detection policy | missing |
+| L06 | Oracle audit | Login attempts, privilege changes and sensitive data access | 1 | Database | Internal detection policy | partial |
+| L07 | Kubernetes audit | RBAC changes, exec requests and workload mutations | 1 | Platform | Internal detection policy | unknown |
+| L08 | Kubernetes workers/container runtime | Privileged operations, runtime start/stop, host authentication | 1 | Compute | Internal detection policy | unknown |
+| L09 | AWS CloudTrail | IAM and security-sensitive API/control-plane changes | 1 | Cloud | Internal detection policy | unknown |
+| L09 | AWS Config/GuardDuty findings (Config discovery) | Security-relevant changes and findings | 1 | Cloud security | Internal detection policy | unknown |
 | X2 | AWS CloudWatch collection and pipeline health | Delivery failures, source silence, ingestion lag and parser failures | 1 | SIEM platform | Internal collection policy | unknown |
 | L10 | Source control and CI/CD (discovery) | Privilege changes, pipeline changes, deployment approvals | 2 | Engineering | Internal investigation policy | unknown |
 | X1 | Time quality | Clock drift and time-sync failure | 1 | Platform | Internal correlation policy | unknown |

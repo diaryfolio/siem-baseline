@@ -2,19 +2,37 @@
 
 Each phase requires explicit user approval before work on the next phase begins. Track the phase list, verify the deliverable through its normal entry point, reread the relevant docs and ADRs for contradictions and report assumptions and open questions at each gate.
 
+## Delivery sequence
+
+```mermaid
+flowchart TD
+  P1["1 • Documentation and ADRs"] --> G1{"User approval"}
+  G1 --> P2["2 • Model, catalog and gap report"]
+  P2 --> G2{"First gap-report review and approval"}
+  G2 --> P3["3 • Governance guardrails"]
+  P3 --> G3{"User approval"}
+  G3 --> P4["4 • Sanitiser and strict gate"]
+  P4 --> G4{"Red-team validation and user approval"}
+  G4 --> P5["5 • Vendor sync"]
+  Lic["Legal / OSS approval"] --> P5
+  P5 --> G5{"User approval"}
+  G5 --> P6["6 • Own samples, bindings and scenarios"]
+  P6 --> G6{"Review completed validation"}
+```
+
 ## Phase 1 — Documentation and instructions
 
 Status: complete on 2026-12-21; approval pending.
 
 - [x] Write docs/00 through docs/09 in full.
-- [x] Write ADRs 0001 through 0011 and the two Mermaid diagrams.
+- [x] Write ADRs 0001 through 0011 and the linked SVG and Mermaid diagrams.
 - [x] Create AGENTS.md, CLAUDE.md, SECURITY.md, README.md, NOTICE and LICENSES/ placeholder.
 - [x] Establish directory placeholders and .gitignore.
 - [x] Check licence and provider facts against primary sources, with dated findings and explicit UNVERIFIED items where needed.
 - [x] Record unresolved decisions and assumptions.
 - [x] Finish the consistency and deliverable verification.
 
-Verification on 2026-12-21: checked the requested paths and ADR numbering, local Markdown links and fences, YAML example syntax, Git ignore rules and phase scope. Re-read the documentation and ADRs for consistency with the brief.
+Verification on 2026-12-21: checked the requested paths and ADR numbering, local Markdown links and fences, YAML example syntax, Git ignore rules and phase scope. Re-read the documentation and ADRs for consistency with the brief. Verified the padded layer IDs and source prefixes throughout, rendered all 14 Mermaid diagrams, and inspected the three SVG diagrams.
 
 Definition of done: the design, decisions and repository skeleton are ready to review. The phase contains no implemented tooling, CI workflow, catalog records or sample payloads. Gate: explicit user approval to start Phase 2.
 
@@ -23,7 +41,7 @@ Definition of done: the design, decisions and repository skeleton are ready to r
 Status: pending approval.
 
 - [ ] Finalise schemas and model/domains.yaml, layers.yaml, crosscutting.yaml and tiers.yaml.
-- [ ] Start with D3 (L4–L6). Verify product versions, documentation sources, event availability, drivers and owner roles. Author baseline and event registries for Node.js, React/Java service application audit as appropriate, Tomcat, MongoDB and Oracle.
+- [ ] Start with D3 (L04–L06). Verify product versions, documentation sources, event availability, drivers and owner roles. Author baseline and event registries for Node.js, React/Java service application audit as appropriate, Tomcat, MongoDB and Oracle.
 - [ ] Extend the first mortgage catalog increment to Kubernetes audit, AWS CloudTrail, CloudWatch and GuardDuty and the message-broker placeholder, including applicable paired sources. Record unsupported or unresolved sources.
 - [ ] Create apps/mortgage-app.yaml, with evidence or explicit unknown/unmapped statuses for all relevant components.
 - [ ] Implement schema validation and the gap-report tool. Produce the first report in reports/ and validate classification, tier, paired sources and coverage calculations.

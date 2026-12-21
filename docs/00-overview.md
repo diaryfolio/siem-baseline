@@ -44,7 +44,7 @@ The catalog is the left-hand side of the coverage calculation. The right-hand si
 | Term | Meaning |
 | --- | --- |
 | Domain | Management grouping of related layers (D1–D5). |
-| Layer | Technical producing system category (L1–L10). |
+| Layer | Technical producing system category (L01–L10). |
 | Cross-cutting | Independent category applicable across layers (X1–X4). |
 | Log source | A distinct stream or producer-defined family of logs with a stable ID. |
 | Baseline item | Required source with minimum events, tier, accountable owner and requirement driver. |
@@ -59,4 +59,4 @@ The catalog is the left-hand side of the coverage calculation. The right-hand si
 
 ## Design and delivery
 
-Read [taxonomy](01-taxonomy.md), [baseline method](02-baseline-method.md) and [data model](03-data-model.md) for the core design. [Datasets](04-datasets-and-vendoring.md), [sanitisation](05-sanitisation.md) and [scenarios](06-scenarios.md) govern later fixture work. [Governance](07-governance-and-gates.md) establishes repository ownership and required checks. The [roadmap](08-roadmap.md) defines the phase gates, with unresolved decisions in [open questions](09-open-questions.md). See the [architecture decisions](adr/) and [diagrams](diagrams/) for supporting rationale and relationships.
+Read [taxonomy](01-taxonomy.md), [baseline method](02-baseline-method.md) and [data model](03-data-model.md) for the core design. [Datasets](04-datasets-and-vendoring.md), [sanitisation](05-sanitisation.md) and [scenarios](06-scenarios.md) govern later fixture work. [Governance](07-governance-and-gates.md) establishes repository ownership and required checks. The [roadmap](08-roadmap.md) defines the phase gates, with unresolved decisions in [open questions](09-open-questions.md). See the [architecture decisions](adr/) and [diagram library](diagrams/README.md) for supporting rationale and relationships.

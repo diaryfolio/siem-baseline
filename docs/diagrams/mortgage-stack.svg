@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" role="img" aria-labelledby="title desc">
+  <title id="title">Mortgage application reference stack</title>
+  <desc id="desc">Fictional mortgage stack showing React, Node.js and Java services in layer L04; Tomcat in L05; MongoDB and Oracle in L06; Kubernetes, compute and AWS control plane in L07 through L09. Surrounding identity, network, engineering and cross-cutting sources are discovery items.</desc>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect width="1240" height="860" rx="18" fill="#191b20"/>
+    <text x="36" y="48" font-size="34" font-weight="700" fill="#f3f4f7" text-anchor="start">Mortgage application reference stack</text>
+    <text x="36" y="78" font-size="19" font-weight="400" fill="#b6bbc7" text-anchor="start">Illustrative component placement. Deployment and onboarding evidence require confirmation.</text>
+    <text x="36" y="115" font-size="17" font-weight="700" fill="#b6bbc7" text-anchor="start">D3 · APPLICATION AND DATA</text>
+    <rect x="36" y="130" width="814" height="112" rx="10" fill="#23242e" stroke="#494765" stroke-width="1.4"/>
+    <text x="51" y="163" font-size="23" font-weight="700" fill="#ddd9ff" text-anchor="start">L04</text>
+    <text x="51" y="187" font-size="17" font-weight="400" fill="#beb8f2" text-anchor="start">Application</text>
+    <rect x="36" y="258" width="814" height="112" rx="10" fill="#23242e" stroke="#494765" stroke-width="1.4"/>
+    <text x="51" y="291" font-size="23" font-weight="700" fill="#ddd9ff" text-anchor="start">L05</text>
+    <text x="51" y="314" font-size="17" font-weight="400" fill="#beb8f2" text-anchor="start">Middleware</text>
+    <text x="51" y="333" font-size="17" font-weight="400" fill="#beb8f2" text-anchor="start">&amp; runtime</text>
+    <rect x="36" y="386" width="814" height="112" rx="10" fill="#23242e" stroke="#494765" stroke-width="1.4"/>
+    <text x="51" y="419" font-size="23" font-weight="700" fill="#ddd9ff" text-anchor="start">L06</text>
+    <text x="51" y="443" font-size="17" font-weight="400" fill="#beb8f2" text-anchor="start">Data</text>
+    <rect x="195" y="149" width="202" height="76" rx="10" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
+    <text x="210" y="177" font-size="21" font-weight="700" fill="#ddd9ff" text-anchor="start">React</text>
+    <text x="210" y="200" font-size="16" font-weight="400" fill="#beb8f2" text-anchor="start">Frontend</text>
+    <rect x="407" y="149" width="202" height="76" rx="10" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
+    <text x="422" y="177" font-size="21" font-weight="700" fill="#ddd9ff" text-anchor="start">Node.js</text>
+    <text x="422" y="200" font-size="16" font-weight="400" fill="#beb8f2" text-anchor="start">API service</text>
+    <rect x="619" y="149" width="215" height="76" rx="10" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
+    <text x="634" y="177" font-size="21" font-weight="700" fill="#ddd9ff" text-anchor="start">Java</text>
+    <text x="634" y="200" font-size="16" font-weight="400" fill="#beb8f2" text-anchor="start">Application service</text>
+    <rect x="195" y="277" width="309" height="76" rx="10" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
+    <text x="210" y="305" font-size="21" font-weight="700" fill="#ddd9ff" text-anchor="start">Tomcat</text>
+    <text x="210" y="328" font-size="16" font-weight="400" fill="#beb8f2" text-anchor="start">Application server</text>
+    <rect x="514" y="277" width="320" height="76" rx="10" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
+    <text x="529" y="305" font-size="21" font-weight="700" fill="#f1f2f5" text-anchor="start">Message broker</text>
+    <text x="529" y="328" font-size="16" font-weight="400" fill="#c6c9d2" text-anchor="start">Discovery required</text>
+    <rect x="195" y="405" width="309" height="76" rx="10" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
+    <text x="210" y="433" font-size="21" font-weight="700" fill="#ddd9ff" text-anchor="start">MongoDB</text>
+    <text x="210" y="456" font-size="16" font-weight="400" fill="#beb8f2" text-anchor="start">Database audit</text>
+    <rect x="514" y="405" width="320" height="76" rx="10" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
+    <text x="529" y="433" font-size="21" font-weight="700" fill="#ddd9ff" text-anchor="start">Oracle</text>
+    <text x="529" y="456" font-size="16" font-weight="400" fill="#beb8f2" text-anchor="start">Database audit</text>
+    <text x="36" y="527" font-size="17" font-weight="700" fill="#b6bbc7" text-anchor="start">D4 · PLATFORM AND INFRASTRUCTURE</text>
+    <rect x="36" y="543" width="814" height="244" rx="12" fill="#1d2c2b" stroke="#315f58" stroke-width="1.4"/>
+    <rect x="51" y="558" width="783" height="64" rx="10" fill="#123f3b" stroke="#3c9c8d" stroke-width="1.4"/>
+    <text x="66" y="586" font-size="21" font-weight="700" fill="#b2f0dc" text-anchor="start">L07 · Kubernetes</text>
+    <text x="66" y="609" font-size="16" font-weight="400" fill="#8fddc8" text-anchor="start">Control-plane and audit, workload events</text>
+    <rect x="51" y="633" width="783" height="64" rx="10" fill="#123f3b" stroke="#3c9c8d" stroke-width="1.4"/>
+    <text x="66" y="661" font-size="21" font-weight="700" fill="#b2f0dc" text-anchor="start">L08 · Compute and container runtime</text>
+    <text x="66" y="684" font-size="16" font-weight="400" fill="#8fddc8" text-anchor="start">Node, operating system and runtime events</text>
+    <rect x="51" y="708" width="783" height="64" rx="10" fill="#123f3b" stroke="#3c9c8d" stroke-width="1.4"/>
+    <text x="66" y="736" font-size="21" font-weight="700" fill="#b2f0dc" text-anchor="start">L09 · AWS cloud control plane</text>
+    <text x="66" y="759" font-size="16" font-weight="400" fill="#8fddc8" text-anchor="start">CloudTrail, GuardDuty and other applicable sources</text>
+    <rect x="870" y="130" width="334" height="368" rx="12" fill="#24272e" stroke="#444854" stroke-width="1.4"/>
+    <text x="886" y="160" font-size="22" font-weight="700" fill="#f3f4f7" text-anchor="start">Surrounding sources</text>
+    <text x="886" y="185" font-size="17" font-weight="400" fill="#b6bbc7" text-anchor="start">Discovery items</text>
+    <text x="886" y="215" font-size="19" font-weight="700" fill="#f3f4f7" text-anchor="start">L01 · Identity</text>
+    <text x="886" y="238" font-size="16" font-weight="400" fill="#b6bbc7" text-anchor="start">IdP, MFA and privilege events</text>
+    <path d="M886 255 L1188 255" stroke="#444854" stroke-width="1.3" fill="none"/>
+    <text x="886" y="281" font-size="19" font-weight="700" fill="#f3f4f7" text-anchor="start">L02 · Edge</text>
+    <text x="886" y="304" font-size="16" font-weight="400" fill="#b6bbc7" text-anchor="start">WAF, gateway and DNS</text>
+    <path d="M886 321 L1188 321" stroke="#444854" stroke-width="1.3" fill="none"/>
+    <text x="886" y="347" font-size="19" font-weight="700" fill="#f3f4f7" text-anchor="start">L03 · Network</text>
+    <text x="886" y="370" font-size="16" font-weight="400" fill="#b6bbc7" text-anchor="start">Network and flow telemetry</text>
+    <path d="M886 387 L1188 387" stroke="#444854" stroke-width="1.3" fill="none"/>
+    <text x="886" y="413" font-size="19" font-weight="700" fill="#f3f4f7" text-anchor="start">L10 · Engineering</text>
+    <text x="886" y="436" font-size="16" font-weight="400" fill="#b6bbc7" text-anchor="start">Source control and CI/CD</text>
+    <rect x="870" y="543" width="334" height="244" rx="12" fill="#22242a" stroke="#444854" stroke-width="1.4" stroke-dasharray="7 6"/>
+    <text x="886" y="574" font-size="22" font-weight="700" fill="#f3f4f7" text-anchor="start">Cross-cutting band</text>
+    <text x="886" y="610" font-size="18" font-weight="700" fill="#f3f4f7" text-anchor="start">X1 Time</text>
+    <text x="1004" y="610" font-size="15" font-weight="400" fill="#b6bbc7" text-anchor="start">Clock quality</text>
+    <text x="886" y="653" font-size="18" font-weight="700" fill="#f3f4f7" text-anchor="start">X2 Health</text>
+    <text x="1004" y="653" font-size="15" font-weight="400" fill="#b6bbc7" text-anchor="start">CloudWatch / pipeline health</text>
+    <text x="886" y="696" font-size="18" font-weight="700" fill="#f3f4f7" text-anchor="start">X3 Tooling</text>
+    <text x="1004" y="696" font-size="15" font-weight="400" fill="#b6bbc7" text-anchor="start">EDR, vuln, CSPM</text>
+    <text x="886" y="739" font-size="18" font-weight="700" fill="#f3f4f7" text-anchor="start">X4 External</text>
+    <text x="1004" y="739" font-size="15" font-weight="400" fill="#b6bbc7" text-anchor="start">Third parties</text>
+    <text x="36" y="827" font-size="21" font-weight="400" fill="#b6bbc7" text-anchor="start">Start the catalog with D3 (L04–L06), then assess the platform and surrounding sources.</text>
+  </g>
+</svg>

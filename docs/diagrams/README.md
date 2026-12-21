@@ -1,0 +1,21 @@
+# Diagram library
+
+These diagrams describe the planned model and workflows. Illustrative stack and evidence examples are synthetic design sketches.
+
+| Diagram | Purpose | Location |
+| --- | --- | --- |
+| Layer model (SVG and Mermaid) | Domains, L01–L10 and the cross-cutting band | [Layer model](layer-model.md) |
+| Mortgage application stack (SVG) | Reference components and producing layers | [Baseline method](../02-baseline-method.md#mortgage-app-worked-example) |
+| Gap analysis (SVG) | Compare required events with verified observations | [Baseline method](../02-baseline-method.md#gap-calculation) |
+| Project overview (Mermaid) | Catalog, application mapping and validation | [Overview](../00-overview.md#how-the-pieces-fit) |
+| Managed and self-hosted brokers (Mermaid) | Data/control-plane sources and producer classification | [Taxonomy](../01-taxonomy.md#kafka-event-hubs-and-sqs-worked-example) |
+| Gap-report calculation (Mermaid) | Required versus observed coverage and rollups | [Baseline method](../02-baseline-method.md#gap-calculation) |
+| Entity relationships (Mermaid) | Taxonomy, sources, events, application evidence and samples | [Data model](../03-data-model.md#entity-relationships) |
+| Repository and data flow (Mermaid) | Repository zones, inputs and outputs | [Repository and data flow](repo-data-flow.md) |
+| Sample provenance and vendor sync (Mermaid) | Traceable imports, derived samples and human review | [Datasets](../04-datasets-and-vendoring.md#sample-provenance-flow) |
+| Sanitisation and correlation (Mermaid) | External working zone, deterministic checks and preserved relationships | [Sanitisation](../05-sanitisation.md#pseudonymisation) |
+| Windows and cross-layer scenarios (Mermaid) | Event sequence, timings and expected correlation | [Scenarios](../06-scenarios.md) |
+| Review and merge (Mermaid) | Blocking PR checks, advisory findings and approvals | [Governance](../07-governance-and-gates.md#review-and-merge-flow) |
+| Delivery sequence (Mermaid) | Six-phase roadmap and approval gates | [Roadmap](../08-roadmap.md#delivery-sequence) |
+
+SVGs are standalone text-based diagrams embedded with relative paths. Mermaid definitions live in the relevant design pages so changes to the design and diagram can be reviewed together.

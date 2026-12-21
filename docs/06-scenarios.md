@@ -66,14 +66,14 @@ The following YAML blocks are design illustrations. Provenance, sanitisation and
 
 ## Windows example — failed logons to persistence
 
-A Windows logon attempt burst precedes a network logon, special privileges and account creation. The following is the requested design sketch with the verified Atomic test GUID. L8 reflects the Windows OS log producer, while L1 reflects the identity context of the narrative. A separate identity provider source, if observed, would be independently classified under L1.
+A Windows logon attempt burst precedes a network logon, special privileges and account creation. The following is the requested design sketch with the verified Atomic test GUID. L08 reflects the Windows OS log producer, while L01 reflects the identity context of the narrative. A separate identity provider source, if observed, would be independently classified under L01.
 
 ```yaml
 id: SCN-WIN-002
 type: adversarial
 name: Brute force to privileged logon to persistence
 attack: [T1110, T1078, T1136.001]
-layers: [L8, L1]
+layers: [L08, L01]
 bindings:
   user: svc-backup
   src_ip: 203.0.113.10
@@ -109,6 +109,22 @@ sanitised: true
 licence: pending-review
 ```
 
+```mermaid
+sequenceDiagram
+  participant Runner as Scenario runner
+  participant Windows as Windows validation target
+  participant SIEM as SIEM observations
+  Note over Runner,SIEM: Offsets from scenario start
+  loop 12 attempts every 2s, 0–22s
+    Runner->>SIEM: Replay event 4625
+  end
+  Runner->>SIEM: +30s • event 4624 (network)
+  Runner->>SIEM: +31s • event 4672 (privileges)
+  Runner->>Windows: +90s • emulation step
+  Windows->>SIEM: Expected event 4720
+  Note over SIEM: Verify event counts, fields, correlation and detections
+```
+
 The illustrative sequence spans failed-logon events at 0–22 seconds; success at 30; privileges at 31; and account creation at 90. The network logon variant should select the network logon type. The new account is a separate target identity and the account-creation evidence must identify the intended actor/target and host. A mixed replay/emulate run must establish that the emulation executes in the corresponding authorised lab context before claiming correlation. Exact audit configuration and event-to-field mappings, thresholds and executable test outcomes require validation when implemented.
 
 The host label is a fictional placeholder from the requested sketch; actual persisted samples/scenarios must pass the approved synthetic hostname and identifier policies. The sample IDs are design illustrations and will only become executable references when Phase 6 creates and validates them.
@@ -122,7 +138,7 @@ id: SCN-MORTGAGE-001
 type: cross-layer
 name: Cloud credential misuse to Kubernetes exec to database access
 attack: [T1078, T1609]
-layers: [L9, L7, L6]
+layers: [L09, L07, L06]
 bindings:
   user: demo-cloud-actor
   src_ip: 198.51.100.24
@@ -153,6 +169,20 @@ provenance:
   sanitised_on: "2026-12-21"
 sanitised: true
 licence: pending-review
+```
+
+```mermaid
+sequenceDiagram
+  participant Cloud as L09 • CloudTrail
+  participant K8s as L07 • Kubernetes audit
+  participant DB as L06 • MongoDB audit
+  participant Test as Scenario assertions
+  Cloud->>Test: 0s • unusual role use
+  K8s->>Test: +30s • workload exec
+  DB->>Test: +60s • sensitive read
+  Note over Cloud,K8s: Correlate actor / session where supported
+  Note over K8s,DB: Correlate workload linkage where supported
+  Test->>Test: Check expected events, fields and detections
 ```
 
 Names and IDs here are proposed logical events, not claims about the native product event vocabulary. In an actual deployment, map session/workload linkage through available identity, application and platform evidence. A database actor may differ from the cloud principal. Use validated normalized linkage or explicit correlation evidence and investigate gaps where a producer lacks the required field. Do not fabricate matching fields in validation. Select corresponding provider sources and a reviewed owned sample only after the baseline and events registry are approved.

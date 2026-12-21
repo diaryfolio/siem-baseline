@@ -53,6 +53,29 @@ flowchart LR
   Own --> CI["Strict CI and human review"]
 ```
 
+## Correlation across sanitised events
+
+```mermaid
+flowchart LR
+  subgraph Raw["Approved external workspace"]
+    direction TB
+    A["Event A • original actor"]
+    B["Event B • same original actor"]
+  end
+  Map["Protected typed mapping"]
+  A --> Map
+  B --> Map
+  Map --> SafeA["Event A • demo-user-01"]
+  Map --> SafeB["Event B • demo-user-01"]
+  SafeA --> Assert["Verify same actor and valid field format"]
+  SafeB --> Assert
+  Assert --> Scan{"Deterministic checks pass?"}
+  Scan -->|Yes| Own["Reviewed owned samples"]
+  Scan -->|No or error| Reject["Keep outside checkout"]
+```
+
+The two events retain their common actor without carrying the original identifier into Git.
+
 ## Exceptions and incident handling
 
 An exception is narrow, documented and time-limited. It can address a demonstrated synthetic false positive or parsing ambiguity. It cannot authorise real secrets, customer data or other prohibited real identifiers. The submitter proposes the precise rule, file/field scope, reason, compensating checks, reviewer and expiry. Security approves in advance, and a reviewed change to exceptions.yaml records the approver and rationale. Exceptions must be machine-validated, reported and rescanned at expiry. Broad patterns, expired exceptions or missing approvals fail closed.

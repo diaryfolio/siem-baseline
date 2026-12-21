@@ -27,11 +27,11 @@ Add curated atomic logs and correlated scenarios in later approved phases.
 
 ## Conventions
 
-- Domain IDs D1–D5, layer IDs L1–L10, cross-cutting IDs X1–X4; source IDs such as L4.03 and X2.01.
+- Domain IDs D1–D5, cross-cutting IDs X1–X4. Layer IDs use a fixed two-digit number (L01–L10 today, L11 onward in sequence). Source IDs inherit the padded layer prefix, for example L04.03 or X2.01. Preserve published IDs and sort by layer ID.
 - Source IDs identify one producing layer or one cross-cutting category. Derive the domain from the layer. Use the paired-source rule in [ADR 0002](docs/adr/0002-classification-and-paired-sources.md).
 - Sample ID: `<vendor>.<product>.<log-type>.<event>.<format>[.<variant>]`. Use lowercase slugs. Treat published IDs as stable.
 - Use YAML with two-space indentation, UTF-8, explicit keys, quoted date strings, no duplicate keys or aliases, and stable ordering where order has no semantic meaning.
-- Use sentence case and avoid emoji in documentation. Prefer clear descriptions and repository-relative links.
+- Use sentence case and avoid emoji in documentation. Prefer clear descriptions and repository-relative links. Use SVG or Mermaid diagrams for taxonomy, workflows, relationships and examples where they aid understanding; keep diagram labels consistent with the catalog and design docs.
 
 ## Zones
 

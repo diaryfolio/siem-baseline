@@ -1,5 +1,7 @@
 # Layer model
 
+![Layered security logging taxonomy with the domain and cross-cutting band](layer-model.svg)
+
 Domains group layers for management reporting. Producers are assigned a source ID under the producing layer, while cross-cutting categories receive their own source IDs and their own reporting band.
 
 ```mermaid
@@ -14,15 +16,15 @@ flowchart LR
   end
   subgraph L["Layers"]
     direction TB
-    L1["L1 Identity & access"]
-    L2["L2 Edge & perimeter"]
-    L3["L3 Network"]
-    L4["L4 Application"]
-    L5["L5 Middleware & runtime"]
-    L6["L6 Data"]
-    L7["L7 Platform & orchestration"]
-    L8["L8 Compute & OS"]
-    L9["L9 Cloud control plane"]
+    L01["L01 Identity & access"]
+    L02["L02 Edge & perimeter"]
+    L03["L03 Network"]
+    L04["L04 Application"]
+    L05["L05 Middleware & runtime"]
+    L06["L06 Data"]
+    L07["L07 Platform & orchestration"]
+    L08["L08 Compute & OS"]
+    L09["L09 Cloud control plane"]
     L10["L10 DevSecOps & supply chain"]
   end
   subgraph X["Cross-cutting band · all layers"]
@@ -32,18 +34,18 @@ flowchart LR
     X3["X3 Tooling"]
     X4["X4 External"]
   end
-  D1 --> L1
-  D2 --> L2
-  D2 --> L3
-  D3 --> L4
-  D3 --> L5
-  D3 --> L6
-  D4 --> L7
-  D4 --> L8
-  D4 --> L9
+  D1 --> L01
+  D2 --> L02
+  D2 --> L03
+  D3 --> L04
+  D3 --> L05
+  D3 --> L06
+  D4 --> L07
+  D4 --> L08
+  D4 --> L09
   D5 --> L10
   L ~~~ X
   style X fill:#e9f3fa,stroke:#43749c
 ```
 
-Source IDs are prefixed by their layer or cross-cutting category (e.g., L4.03, X2.01). The independent cross-cutting band spans all layers. The invisible Mermaid ordering edge keeps the band on the right. See [taxonomy](../01-taxonomy.md).
+Source IDs are prefixed by their layer or cross-cutting category (e.g., L04.03, X2.01). The independent cross-cutting band spans all layers. The invisible Mermaid ordering edge keeps the band on the right. See [taxonomy](../01-taxonomy.md).

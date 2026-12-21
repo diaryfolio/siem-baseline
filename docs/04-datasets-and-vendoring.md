@@ -15,6 +15,23 @@ The baseline drives selection of fixture material. Focus on the mortgage stack a
 
 Vendor immutable whole files in an approved subset. If an upstream file contains multiple events, select a complete small input file as the verbatim snapshot when safe and justified. Extracted or altered records become derived samples in data/own/ with recorded source revision, hash, selection and sanitiser provenance. Oversized files or files with unsafe content are excluded from the vendor zone. A vetted reference and approved off-repository processing may support permitted derivatives. Review licences for both copied files and derivatives.
 
+## Sample provenance flow
+
+```mermaid
+flowchart LR
+  Upstream["Upstream artifact at pinned revision"] --> Screen["Licence and safety review"]
+  Screen -->|approved exact bytes| Vendor["data/vendor"]
+  Screen -->|approved reference only| Ref["Pinned reference"]
+  Vendor --> Transform["Local atomic extraction and sanitisation"]
+  Ref --> Transform
+  Transform --> Own["data/own atomic sample"]
+  Vendor --> Lock["Vendor lock and digest"]
+  Own --> Manifest["Owned manifest and derivation provenance"]
+  Own --> Scenario["Scenario uses own sample ID"]
+```
+
+The path from a reviewed upstream artifact to an owned sample preserves the original revision and hash in provenance. A reference-only provider permits derived content only under the reviewed licence and safety conditions.
+
 ## Licensing
 
 Primary-source licence files and repository metadata were read on **2026-12-21**. The links below pin the observed upstream commit. The summaries describe the published terms for review and do not provide legal advice or approval of candidate fixture files. In particular, a repository's source-code licence does not by itself establish the licence for every log record or third-party contribution.

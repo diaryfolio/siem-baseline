@@ -32,6 +32,23 @@ Enforce checks when their phase delivers the corresponding control (schema and s
 
 Review adverse examples that exercise each gate. AI/Copilot review remains advisory.
 
+## Review and merge flow
+
+```mermaid
+flowchart TD
+  PR["Proposed PR"] --> Zone["Identify changed zones and required reviewers"]
+  Zone --> Checks{"All active blocking checks pass?"}
+  Checks -->|No or error| Fix["Address findings and re-run"]
+  Fix --> Checks
+  Checks -->|Yes| Review{"Required human approvals?"}
+  PR -.-> Fresh["Freshness warning and advisory AI review"]
+  Fresh -.-> Review
+  Review -->|Pending or rejected| Fix
+  Review -->|Approved| Merge["Merge through protected main"]
+```
+
+The blocking checks expand as their phases are implemented. Freshness and AI findings inform the human review.
+
 ## Main branch protection
 
 Phase 3 will set branch protection or equivalent required rules for main. Require pull requests with CODEOWNERS review, required blocking checks, security approval for security-controlled zones, and re-review when relevant content changes. Disable direct pushes and force pushes to main, prevent deletion, require checks for the reviewed revision and disallow administrative bypass. Validate and document the GitHub plan, permissions and protection settings available before relying on them. Confirm that policy-changing PRs cannot weaken the required checks they are being evaluated against.

@@ -4,6 +4,10 @@ A SIEM-neutral security logging baseline and application coverage catalog. For e
 
 The first worked example is a mortgage application using React, Node.js, Java/Tomcat, MongoDB and Oracle on Kubernetes and AWS. Splunk is the first SIEM target. Elastic and Sentinel bindings may follow.
 
+## Security logging taxonomy
+
+![Security logging taxonomy with domains, layers L01–L10 and cross-cutting controls](docs/diagrams/layer-model.svg)
+
 ## Getting started
 
 - [Overview](docs/00-overview.md)
@@ -17,6 +21,7 @@ The first worked example is a mortgage application using React, Node.js, Java/To
 - [Roadmap and phase checklist](docs/08-roadmap.md)
 - [Open questions](docs/09-open-questions.md)
 - [Architecture decisions](docs/adr/)
+- [Diagram library](docs/diagrams/README.md)
 
 Phase 1 is documentation and directory scaffolding only. The model, catalog, app mapping and gap-report tooling will be implemented after explicit Phase 2 approval. See [agent instructions](AGENTS.md) before editing.
 

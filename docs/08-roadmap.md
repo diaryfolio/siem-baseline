@@ -1,98 +1,64 @@
-# Roadmap and approval gates
+# Roadmap and decisions
 
-Work through the phases in order. Each phase requires explicit approval before its successor begins. Maintain a task list, verify the design and deliverables, and record decisions and unresolved findings at each gate.
+The user requested a smaller ATT&CK-first project. The design on test uses the entire canonical KB and three types of authored YAML records. Existing repository history and the user's test2 backup retain the previous detailed plans.
 
 ```mermaid
 flowchart TD
-  P1["1 • ATT&CK-first design"] --> G1{"User approval"}
-  G1 --> KB["2A • Full pinned KB and query index"]
-  KB --> Map["2B • Mappings, scoped policy and compiler"]
-  Map --> Gap["2C • Application evidence and first gap report"]
-  Gap --> G2{"User reviews and approves report"}
-  G2 --> P3["3 • Governance and knowledge update guardrails"]
+  P1["1 · Minimal design"] --> G1{"User approval"}
+  G1 --> P2["2 · Pinned KB and first gap report"]
+  P2 --> G2{"User reviews report"}
+  G2 --> P3["3 · Required governance controls"]
   P3 --> G3{"User approval"}
-  G3 --> P4["4 • Sanitiser and strict gate"]
-  P4 --> G4{"Red-team validation and approval"}
-  G4 --> P5["5 • Approved supplementary fixture sync"]
-  Lic["Fixture licence review"] --> P5
-  P5 --> G5{"User approval"}
-  G5 --> P6["6 • Own samples, SIEM bindings and scenarios"]
-  P6 --> G6{"Review completed validation"}
+  G3 --> Optional["Optional validation using existing tools"]
 ```
 
-## Phase 1 — ATT&CK-first documentation and scaffolding
+## Phase 1 — Design
 
-Status: redesigned 2026-12-21; approval pending.
+- [x] Verify all three v20.1 bundle digests, reference relationships, anomalies and licence.
+- [x] Consolidate documentation, classification, source rules and app evidence into one minimal contract.
+- [x] Remove redundant registries, speculative module scaffolds and duplicated ADRs.
+- [x] Retain the local taxonomy, generic application examples, data-handling rules and approved gates.
+- [x] Verify final documentation, examples, diagrams and scaffolding.
 
-- [x] Establish primary complete-KB architecture and local policy/evidence responsibilities.
-- [x] Verify official ATT&CK release, all three collection digests, actual detection/log-source relationships, upstream anomalies, licensing and available tools.
-- [x] Update documents, schemas in design examples, ADRs, taxonomy and diagrams to the new architecture.
-- [x] Establish knowledge, profile, mapping, compiler and existing directory scaffolds, agent instructions, attribution and ignore rules.
-- [x] Document assumptions and decisions.
-- [ ] Verify the entire revised documentation set, examples, diagrams, links and phase boundaries.
+Verification on 2026-12-21 covered five design documents, 29 local links, three YAML examples, eight rendered Mermaid diagrams, four SVGs and the three placeholder-only working directories. Ignore rules preserve future YAML and ignore local KB cache and generated reports.
 
-Definition of done: a complete design that uses the upstream KB, separates discovery/requirements/evidence and retains the local application-agnostic taxonomy. All model, KB lock, catalog, application, mapping, profile and tooling implementation remains pending. Gate: explicit user approval to begin Phase 2.
+Gate: explicit user approval.
 
-## Phase 2 — Full knowledge base, baseline compiler and gap report
+## Phase 2 — One working assessment
 
-### 2A — Knowledge acquisition and indexing
+- [ ] Confirm the starting release/cache/licence and choose existing STIX tools. Create attack.lock.yaml, retrieve and verify the three complete collections, support offline queries and preserve anomaly diagnostics.
+- [ ] Create baseline.yaml and validate taxonomy, source rules, required selections and local policy. Generate relevant discovery data and native selectors from upstream refs, review only the necessary local producer scope.
+- [ ] Create apps/mortgage-app.yaml starting with the D3 stack, then other applicable components and suppliers. Exercise a second synthetic Windows app. Verify producer capabilities, evidence and exclusions.
+- [ ] Build one tool entry point for acquisition, query, validation and report generation. Produce requirements and a gap report with all upstream lineage, unresolved selected inputs, deduplicated source totals and linked supplier views. Check deterministic/offline operation, integrity failure, partial/unknown gaps and coverage across different applications.
 
-- [ ] Confirm applicable licence handling, safe external cache location and approved ATT&CK release.
-- [ ] Create knowledge/attack.lock.yaml for all Enterprise, Mobile and ICS bundle files and licence evidence at the same version.
-- [ ] Implement verified acquisition, offline reading, full object/relationship indexing and issue diagnostics. Reuse official STIX/data tools where suitable.
-- [ ] Query techniques, strategies, analytics, Data Components, all source-reference permutations and broader threat context. Verify all three bundles, raw object counts, exact mappings and anomaly visibility against the checked release.
-- [ ] Establish explicit current/deprecated/revoked handling and a release-compatible source-reference identity.
+Gate: the user reviews and approves the first gap report.
 
-### 2B — Application-agnostic compiler
+## Phase 3 — Guardrails
 
-- [ ] Create model YAML and schemas for D1–D7, L01–L14 and X1–X3; reserve retired X4.
-- [ ] Implement candidate discovery over the complete active KB, scoped by reviewed product platform/role context. Preserve unmatched, ambiguous, unselected and unavailable inputs.
-- [ ] Start with the D3 products of the fictional mortgage stack. Verify source capabilities and product roles/versions; use upstream input hints to propose native source/event relationships. Review mappings and local supplemental requirements.
-- [ ] Extend the first example to Kubernetes, AWS and other applicable inventory items or discovery findings, including cloud pairs and supplier relationships. Assess AI/MCP producers where an application uses them.
-- [ ] Create reviewed logging profile examples and compile the selected required inputs with local supplemental groups, tier/owner/quality and traceable lineage. No manually duplicated ATT&CK object catalog.
+- [ ] Add required review/CODEOWNERS, PR attestation, main branch protection, schema/semantic integrity and whole-repo secrets checks. Prevent direct pushes and admin bypass, confirm supported GitHub plan controls and owners.
+- [ ] Make knowledge updates reviewable against the last approved release: compare changed/deprecated objects, source-rule and selection impact and report findings. Require owner approval. Surface freshness as a warning; integrity and required policy/secret failures block.
+- [ ] Verify control behaviour, safe evidence and security exception handling.
 
-### 2C — Gap assessment and reporting
+Gate: user approval.
 
-- [ ] Create apps/mortgage-app.yaml as the first worked-example mapping and a second small synthetic application (including a verified ATT&CK reference example such as AN0590) to exercise generic resolution.
-- [ ] Validate schemas and semantic links; model actual evidence or explicit unknown/unmapped scope for all relevant components.
-- [ ] Implement the application gap report: required rows and event/quality statuses, unresolved mandatory inputs and discovery candidates, domain/layer totals, ATT&CK analytic telemetry view and linked D6 supplier view.
-- [ ] Verify deterministic results from the same inputs/as-of date, deduplication across overlapping analytics, partial/missing/unknown handling, applicability and approved exclusions, and failure on integrity/reference errors. Exercise offline mode.
-- [ ] Produce the first report in reports/ and review assumptions and findings.
+## Optional later validation
 
-Definition of done: the complete KB is queryable, the profile compiler derives reviewed baseline requirements from upstream and local policy, and the report resolves different application inventories without duplicating coverage counts. No actual detection result is inferred from log presence. Gate: user reviews and approves the first gap report.
+Reuse pinned external fixtures or executable tests only where the first report establishes a validation need. Splunk attack_data and Elastic integrations are potential fixture sources. Atomic Red Team and Stratus Red Team provide existing execution tests and Attack Flow provides sequence narratives. Links and checked licence sources are in [licence record](../LICENSES/README.md).
 
-## Phase 3 — Governance and knowledge lifecycle
+The core repository requires no fixture library, custom scenario format, runner, replay engine or provider adapters. Before copying fixtures, require explicit approval of the exact path licence/provenance and a separately approved fail-closed sanitisation gate with seeded synthetic tests, consistent pseudonymisation and approved network/entity/org rules. Before running tests, require an approved lab target, pinned test ID/version, prerequisites and cleanup. Use external results as safe evidence. Future additions are scoped and approved separately.
 
-- [ ] Add CODEOWNERS, PR template, main protection and required checks with no admin bypass.
-- [ ] Document and verify secret scanning/push protection, schema/lint and pinned-KB integrity checks.
-- [ ] Implement release comparison and human-reviewed lock-update workflow, including mapping/profile impact, changed/retired objects and unresolved inputs. Keep the last approved release available and avoid auto-merge.
-- [ ] Verify generated baseline lineage and coverage deduplication under protected updates.
+## Decisions and open questions
 
-Definition of done: operational repository guards and reviewable KB release changes. Gate: user approval.
+| Decision or assumption | Confirmation needed |
+| --- | --- |
+| Full upstream knowledge with a pinned external cache and one root lock | Approve v20.1 or verify a newer release, cache location and intended licence handling |
+| One shared policy and one inventory/evidence file per app | Approve schema shape and implementation language/existing STIX library |
+| Derive native requirements by reviewed reusable rules, without allocated source/event IDs | Confirm real product scope, role, version, native syntax, upstream reference anomalies and review owners |
+| D1–D7, L01–L14 and X1–X3 classify telemetry producers | Confirm applicable supplier links and managed-service pairs |
+| Apply approved technique/strategy/analytic selections and local supplements | Confirm initial profile scope, priorities, policy drivers, quality and evidence thresholds (90 days proposed) |
+| Evaluate safe evidence and show unresolved selected inputs distinctly | Confirm target, evidence workflow and report acceptance criteria |
+| Reuse validation tools on demand | Confirm future fixture/test scope and applicable rights when needed |
+| Keep the existing GPL project licence and separate upstream attribution | Complete applicable licence and distribution review |
+| Phase 3 controls and human review | Confirm review owners, incident/security contact and GitHub plan |
 
-## Phase 4 — Sanitiser and strict gate
-
-- [ ] Confirm approved synthetic identifier policy, entity rules, safe evidence, external raw-data/mapping storage and exception owners.
-- [ ] Implement deterministic sanitisation, consistent pseudonymisation, pre-commit and fail-closed required CI controls with redacted findings.
-- [ ] Add policy files and scheduled rescan; test seeded synthetic secrets, personal/tenant identifiers, disallowed network values, unsafe AI/MCP payloads, expired exceptions and scanner failures.
-- [ ] Prove clean samples parse and correlated values remain linked.
-
-Definition of done: strict fail-closed validation operational with successful synthetic red-team coverage. Gate: user approval and red-team review.
-
-## Phase 5 — Supplementary fixture sync
-
-- [ ] Complete legal/OSS and safety review for selected raw fixture files; including licence of derivatives and notices.
-- [ ] Implement Splunk attack_data and Elastic integrations fixture adapters, pin approved Tier 1/2 product inputs, and record fixture lock and mappings independently of ATT&CK.
-- [ ] Verify fixture integrity, provenance, freshness warnings and scheduled human-reviewed diff PRs.
-
-Definition of done: approved immutable fixture subsets, reproducible hashes and controlled changes, driven by actual compiled baseline requirements. Gate: user approval.
-
-## Phase 6 — Own samples, bindings and scenarios
-
-- [ ] Add synthetic/sanitised atomic sample manifests for approved event selectors and Splunk bindings first.
-- [ ] Validate parsers, event/field collection and timing using approved tests.
-- [ ] Implement a thin scenario renderer and owned replay/emulation adapters; select existing executable tests where applicable.
-- [ ] Validate benign, adversarial and cross-layer scenarios against reviewed requirements and relevant ATT&CK analytics. Keep detection outcome evidence separate from log onboarding status.
-- [ ] Review the improved app gap report and separately decide any further SIEM targets, tooling and coverage extensions.
-
-Definition of done: reproducible fixture and validation evidence for representative approved requirements, with independent collection and detection results. Gate: user review and approval of results.
+The upstream facts are recorded in [knowledge base](10-attack-knowledge-base.md). All local examples are fictional or illustrative pending actual review.

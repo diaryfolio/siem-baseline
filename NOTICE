@@ -4,15 +4,10 @@ MITRE ATT&CK® knowledge base
 - Official source: https://github.com/mitre-attack/attack-stix-data
 - Terms and branding: https://attack.mitre.org/resources/legal-and-branding/
 - Selected design reference: ATT&CK v20.1
-- Pinned licence and release evidence are recorded in docs/10-attack-knowledge-base.md.
+- Pinned licence and release evidence: docs/10-attack-knowledge-base.md
 
 Required copyright designation for copies of the reviewed v20.1 upstream material:
 “© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.”
 
 The project is independently developed using public ATT&CK knowledge. It does not imply sponsorship or endorsement by MITRE.
-
-Candidate supplemental fixture providers:
-- Splunk attack_data — https://github.com/splunk/attack_data
-- Elastic integrations — https://github.com/elastic/integrations
-
-Phase 1 contains design references only. Track applicable notices and exact licence texts when using or importing approved third-party material. See docs/04-datasets-and-vendoring.md for fixture licence findings.
+See LICENSES/README.md for the record of optional external validation sources.

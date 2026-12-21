@@ -1,19 +1,10 @@
 # Security and data handling
 
-This repository contains an application-agnostic logging design, reviewed configuration and synthetic or sanitised evidence. Repository access does not authorise sharing production or supplier-confidential information.
+- Keep the complete public ATT&CK bundles in a verified external cache and track their release lock. Check the applicable licence and preserve attribution.
+- Never commit production logs, credentials, API keys, OAuth tokens, private keys, real internal hostnames/IPs/usernames, customer or employee information, confidential supplier/tenant identifiers, raw prompts, model responses, embeddings, retrieved documents or agent tool arguments/results.
+- Application inventory and evidence use synthetic or approved sanitised aliases, dates, counts, field names and check results. Keep any reversible pseudonymisation maps, keys and raw material outside the checkout. Never send unsanitised logs to external tools or AI assistants.
+- Use scoped evidence references and keep report output local unless its inputs and content meet the same safety rules. Keep SIEM credentials outside policy and application files.
+- Before any sample copying or execution work, obtain the applicable licence, safety and target approvals. Strict sanitisation must fail closed on prohibited values, invalid data or scanner errors. Exceptions require reason, limited scope, security approver and expiry, and cannot allow prohibited production data or secrets.
+- Protect main through required review, schema/integrity checks and whole-repository secret scanning, with no direct pushes or admin bypass. These controls are Phase 3 deliverables.
 
-## Data boundaries
-
-- Retrieve official MITRE ATT&CK® STIX material through its pinned release into an approved external knowledge cache. The repository tracks the release lock and attribution references. The full KB may contain public threat intelligence, example URLs or other public identifiers; keep the original bundles outside application evidence and sample zones.
-- Never commit production captures, credentials, API keys, bearer tokens, private keys, live internal addresses/hostnames, real usernames, customer or employee records, confidential supplier relationships, tenant IDs, sensitive prompts, model responses, retrieved content, tool arguments/results, or unsanitised working files.
-- Keep raw captures, secrets, pseudonymisation mappings and keys outside the checkout. Never paste unsanitised logs into external tools or automated AI review.
-- Use synthetic or approved sanitised summary evidence for app mappings and report inputs. Source identifiers, application aliases and supplier aliases must be safe to share. Public product/repository references may be retained in documentation/provenance.
-- Keep any selected upstream fixture snapshot verbatim under data/vendor/ and only after licence/safety review. Derivatives live under data/own/ and pass strict sanitisation. Public ATT&CK knowledge does not establish approval to copy unrelated datasets or execute tests.
-
-## Reporting a problem
-
-If prohibited information reaches Git, logs, reports or another artifact, stop the affected workflow and notify the security owner via the approved incident channel. Redact diagnostic content and provide only location and category. Follow approved incident procedures for credential revocation, access restriction and coordinated removal. For KB integrity or mapping conflicts, retain the last approved snapshot and report the discrepancy without silently rewriting the upstream data.
-
-Security exceptions require a narrow scope, reason, named approver and expiry. They cannot authorise prohibited credentials or production/customer information.
-
-See [sanitisation](docs/05-sanitisation.md), [governance](docs/07-governance-and-gates.md) and [the ATT&CK knowledge base](docs/10-attack-knowledge-base.md). Deterministic checks and branch controls land in approved implementation phases. Incident contacts and tool choices remain in [open questions](docs/09-open-questions.md).
+If sensitive data is exposed, stop the affected workflow, report the location/category without repeating the value, and use the designated security incident process. On an ATT&CK integrity error retain the last approved release and report the failure. Incident contacts and pending controls are tracked in the [roadmap](docs/08-roadmap.md).

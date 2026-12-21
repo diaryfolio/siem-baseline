@@ -1,60 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="605" viewBox="0 0 1240 605" role="img" aria-labelledby="title desc">
-  <title id="title">Gap analysis example</title>
-  <desc id="desc">Required login success and login failure events for source L04.03 compared with evidence of collected login success only. The resulting source is partial and remains open at Tier 1.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="666" viewBox="0 0 1240 666" role="img" aria-labelledby="title desc">
+  <title id="title">From ATT&amp;CK input to application collection gap</title>
+  <desc id="desc">Illustrative AN0590 requires a reviewed Windows Security source subset. Success is evidenced, failure is unverified, and unresolved selected input remains visible as a separate finding.</desc>
   <g font-family="Arial, Helvetica, sans-serif">
-    <rect width="1240" height="605" rx="18" fill="#191b20"/>
-    <text x="36" y="48" font-size="34" font-weight="700" fill="#f3f4f7" text-anchor="start">From baseline to coverage gap</text>
-    <text x="36" y="78" font-size="21" font-weight="400" fill="#b6bbc7" text-anchor="start">Illustrative source L04.03 · API authentication audit · Tier 1</text>
-    <rect x="36" y="110" width="346" height="343" rx="14" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
-    <text x="55" y="148" font-size="25" font-weight="700" fill="#ddd9ff" text-anchor="start">LHS · Baseline</text>
-    <path d="M55 166 L363 166" stroke="#8079d2" stroke-width="1.3" fill="none"/>
-    <rect x="446" y="110" width="346" height="343" rx="14" fill="#123f3b" stroke="#3c9c8d" stroke-width="1.4"/>
-    <text x="465" y="148" font-size="25" font-weight="700" fill="#b2f0dc" text-anchor="start">RHS · App evidence</text>
-    <path d="M465 166 L773 166" stroke="#3c9c8d" stroke-width="1.3" fill="none"/>
-    <rect x="856" y="110" width="348" height="343" rx="14" fill="#443722" stroke="#ad8242" stroke-width="1.4"/>
-    <text x="875" y="148" font-size="25" font-weight="700" fill="#ffdda4" text-anchor="start">Gap report</text>
-    <path d="M875 166 L1185 166" stroke="#ad8242" stroke-width="1.3" fill="none"/>
-    <text x="414" y="279" font-size="32" font-weight="700" fill="#b6bbc7" text-anchor="middle">+</text>
-    <text x="824" y="279" font-size="32" font-weight="700" fill="#b6bbc7" text-anchor="middle">→</text>
-    <text x="55" y="205" font-size="20" font-weight="700" fill="#ddd9ff" text-anchor="start">Required events</text>
-    <rect x="55" y="219" width="308" height="38" rx="7" fill="#2d2b53" stroke="#6e69b0" stroke-width="1.4"/>
-    <text x="68" y="245" font-size="20" font-weight="400" fill="#ddd9ff" text-anchor="start">login-success</text>
-    <rect x="55" y="265" width="308" height="38" rx="7" fill="#2d2b53" stroke="#6e69b0" stroke-width="1.4"/>
-    <text x="68" y="291" font-size="20" font-weight="400" fill="#ddd9ff" text-anchor="start">login-failure</text>
-    <text x="55" y="355" font-size="18" font-weight="700" fill="#ddd9ff" text-anchor="start">Required field and quality checks</text>
-    <text x="55" y="381" font-size="17" font-weight="400" fill="#beb8f2" text-anchor="start">Actor, outcome, time, request ID</text>
-    <text x="55" y="406" font-size="17" font-weight="400" fill="#beb8f2" text-anchor="start">Both event acceptance tests</text>
-    <text x="465" y="205" font-size="20" font-weight="700" fill="#b2f0dc" text-anchor="start">Collection present</text>
-    <rect x="465" y="219" width="308" height="42" rx="7" fill="#173e32" stroke="#438f70" stroke-width="1.4"/>
-    <text x="478" y="245" font-size="19" font-weight="700" fill="#b5edd0" text-anchor="start">login-success</text>
+    <rect width="1240" height="666" rx="18" fill="#191b20"/>
+    <text x="36" y="48" font-size="34" font-weight="700" fill="#f3f4f7" text-anchor="start">From ATT&amp;CK input to coverage gap</text>
+    <text x="36" y="78" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Example: AN0590 · DC0088 · L08 · selected Tier 1 input</text>
+    <rect x="36" y="112" width="346" height="367" rx="14" fill="#39346d" stroke="#8079d2" stroke-width="1.3"/>
+    <text x="55" y="149" font-size="24" font-weight="700" fill="#ddd9ff" text-anchor="start">Reviewed requirement</text>
+    <path d="M56 166 L362 166" stroke="#aeb4c3" stroke-width="2" fill="none"/>
+    <rect x="446" y="112" width="346" height="367" rx="14" fill="#123f3b" stroke="#3c9c8d" stroke-width="1.3"/>
+    <text x="465" y="149" font-size="24" font-weight="700" fill="#b2f0dc" text-anchor="start">Application evidence</text>
+    <path d="M466 166 L772 166" stroke="#aeb4c3" stroke-width="2" fill="none"/>
+    <rect x="856" y="112" width="348" height="367" rx="14" fill="#443722" stroke="#ad8242" stroke-width="1.3"/>
+    <text x="875" y="149" font-size="24" font-weight="700" fill="#ffdda4" text-anchor="start">Gap report</text>
+    <path d="M876 166 L1184 166" stroke="#aeb4c3" stroke-width="2" fill="none"/>
+    <text x="55" y="202" font-size="18" font-weight="700" fill="#ddd9ff" text-anchor="start">Upstream: AN0590 / DC0088</text>
+    <text x="55" y="229" font-size="18" font-weight="400" fill="#beb8f2" text-anchor="start">Stream: windows-security · L08</text>
+    <text x="55" y="263" font-size="19" font-weight="700" fill="#ddd9ff" text-anchor="start">Required native selectors</text>
+    <rect x="55" y="279" width="308" height="38" rx="7" fill="#2d2b53" stroke="#6e69b0" stroke-width="1.3"/>
+    <text x="68" y="305" font-size="19" font-weight="400" fill="#ddd9ff" text-anchor="start">EventCode=4624</text>
+    <rect x="55" y="325" width="308" height="38" rx="7" fill="#2d2b53" stroke="#6e69b0" stroke-width="1.3"/>
+    <text x="68" y="351" font-size="19" font-weight="400" fill="#ddd9ff" text-anchor="start">EventCode=4625</text>
+    <text x="55" y="395" font-size="17" font-weight="400" fill="#beb8f2" text-anchor="start">Policy: Tier 1 selected input</text>
+    <text x="55" y="420" font-size="16" font-weight="400" fill="#beb8f2" text-anchor="start">Other hinted inputs: review pending</text>
+    <text x="414" y="296" font-size="30" font-weight="700" fill="#b6bbc7" text-anchor="middle">+</text>
+    <text x="824" y="296" font-size="30" font-weight="700" fill="#b6bbc7" text-anchor="middle">→</text>
+    <text x="465" y="202" font-size="20" font-weight="700" fill="#b2f0dc" text-anchor="start">Collection present</text>
+    <rect x="465" y="219" width="308" height="42" rx="7" fill="#173e32" stroke="#438f70" stroke-width="1.3"/>
+    <text x="478" y="245" font-size="19" font-weight="700" fill="#b5edd0" text-anchor="start">EventCode=4624</text>
     <text x="761" y="245" font-size="15" font-weight="400" fill="#b5edd0" text-anchor="end">Observed</text>
-    <rect x="465" y="267" width="308" height="42" rx="7" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="478" y="293" font-size="19" font-weight="700" fill="#f1f2f5" text-anchor="start">login-failure</text>
+    <rect x="465" y="267" width="308" height="42" rx="7" fill="#30333a" stroke="#696e79" stroke-width="1.3"/>
+    <text x="478" y="293" font-size="19" font-weight="700" fill="#f1f2f5" text-anchor="start">EventCode=4625</text>
     <text x="761" y="293" font-size="15" font-weight="400" fill="#c6c9d2" text-anchor="end">Unverified</text>
     <text x="465" y="355" font-size="18" font-weight="700" fill="#b2f0dc" text-anchor="start">Acceptance evidence</text>
-    <text x="465" y="381" font-size="17" font-weight="400" fill="#8fddc8" text-anchor="start">Success test passes</text>
-    <text x="465" y="406" font-size="17" font-weight="400" fill="#8fddc8" text-anchor="start">Failure test unverified</text>
-    <rect x="875" y="188" width="310" height="62" rx="9" fill="#5b4725" stroke="#ad8242" stroke-width="1.4"/>
+    <text x="465" y="383" font-size="17" font-weight="400" fill="#8fddc8" text-anchor="start">4624 parse and fields pass</text>
+    <text x="465" y="408" font-size="17" font-weight="400" fill="#8fddc8" text-anchor="start">4625 evidence unverified</text>
+    <rect x="875" y="188" width="310" height="62" rx="9" fill="#5b4725" stroke="#ad8242" stroke-width="1.3"/>
     <text x="1030" y="227" font-size="30" font-weight="700" fill="#ffdda4" text-anchor="middle">PARTIAL</text>
-    <text x="875" y="291" font-size="21" font-weight="700" fill="#ffdda4" text-anchor="start">Open gap · Tier 1</text>
-    <text x="875" y="323" font-size="18" font-weight="400" fill="#edc58c" text-anchor="start">Resolve login-failure evidence</text>
-    <text x="875" y="349" font-size="18" font-weight="400" fill="#edc58c" text-anchor="start">and its acceptance check.</text>
-    <text x="875" y="400" font-size="17" font-weight="700" fill="#ffdda4" text-anchor="start">Owner: application log owner</text>
-    <text x="36" y="494" font-size="20" font-weight="700" fill="#f3f4f7" text-anchor="start">Coverage status legend</text>
-    <rect x="36" y="510" width="228" height="70" rx="9" fill="#173e32" stroke="#438f70" stroke-width="1.4"/>
-    <text x="49" y="538" font-size="19" font-weight="700" fill="#b5edd0" text-anchor="start">Onboarded</text>
-    <text x="49" y="561" font-size="15" font-weight="400" fill="#9ed4bc" text-anchor="start">All checks evidenced</text>
-    <rect x="271" y="510" width="228" height="70" rx="9" fill="#443722" stroke="#ad8242" stroke-width="1.4"/>
-    <text x="284" y="538" font-size="19" font-weight="700" fill="#ffdda4" text-anchor="start">Partial</text>
-    <text x="284" y="561" font-size="15" font-weight="400" fill="#edc58c" text-anchor="start">Some evidence missing</text>
-    <rect x="506" y="510" width="228" height="70" rx="9" fill="#472c31" stroke="#a96770" stroke-width="1.4"/>
-    <text x="519" y="538" font-size="19" font-weight="700" fill="#ffd6db" text-anchor="start">Missing</text>
-    <text x="519" y="561" font-size="15" font-weight="400" fill="#edb4bc" text-anchor="start">Confirmed absence</text>
-    <rect x="741" y="510" width="228" height="70" rx="9" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="754" y="538" font-size="19" font-weight="700" fill="#f1f2f5" text-anchor="start">Unknown</text>
-    <text x="754" y="561" font-size="15" font-weight="400" fill="#c6c9d2" text-anchor="start">Evidence insufficient</text>
-    <rect x="976" y="510" width="228" height="70" rx="9" fill="#2e3139" stroke="#636773" stroke-width="1.4"/>
-    <text x="989" y="538" font-size="19" font-weight="700" fill="#d5d7df" text-anchor="start">Not applicable</text>
-    <text x="989" y="561" font-size="15" font-weight="400" fill="#b8bdc7" text-anchor="start">Approved exclusion</text>
+    <text x="875" y="293" font-size="20" font-weight="700" fill="#ffdda4" text-anchor="start">Open collection gap · Tier 1</text>
+    <text x="875" y="328" font-size="17" font-weight="400" fill="#edc58c" text-anchor="start">Resolve failed-logon evidence.</text>
+    <text x="875" y="362" font-size="17" font-weight="400" fill="#edc58c" text-anchor="start">Other selected inputs unresolved;</text>
+    <text x="875" y="386" font-size="17" font-weight="400" fill="#edc58c" text-anchor="start">retain separate discovery findings.</text>
+    <text x="875" y="438" font-size="17" font-weight="700" fill="#ffdda4" text-anchor="start">Traceable to the ATT&amp;CK input</text>
+    <text x="36" y="523" font-size="20" font-weight="700" fill="#f3f4f7" text-anchor="start">Coverage status legend</text>
+    <rect x="36" y="540" width="228" height="70" rx="9" fill="#173e32" stroke="#438f70" stroke-width="1.3"/>
+    <text x="49" y="568" font-size="19" font-weight="700" fill="#b5edd0" text-anchor="start">Onboarded</text>
+    <text x="49" y="592" font-size="15" font-weight="400" fill="#9ed4bc" text-anchor="start">All checks evidenced</text>
+    <rect x="271" y="540" width="228" height="70" rx="9" fill="#443722" stroke="#ad8242" stroke-width="1.3"/>
+    <text x="284" y="568" font-size="19" font-weight="700" fill="#ffdda4" text-anchor="start">Partial</text>
+    <text x="284" y="592" font-size="15" font-weight="400" fill="#edc58c" text-anchor="start">Some evidence missing</text>
+    <rect x="506" y="540" width="228" height="70" rx="9" fill="#472c31" stroke="#a96770" stroke-width="1.3"/>
+    <text x="519" y="568" font-size="19" font-weight="700" fill="#ffd6db" text-anchor="start">Missing</text>
+    <text x="519" y="592" font-size="15" font-weight="400" fill="#edb4bc" text-anchor="start">Confirmed absence</text>
+    <rect x="741" y="540" width="228" height="70" rx="9" fill="#30333a" stroke="#696e79" stroke-width="1.3"/>
+    <text x="754" y="568" font-size="19" font-weight="700" fill="#f1f2f5" text-anchor="start">Unknown</text>
+    <text x="754" y="592" font-size="15" font-weight="400" fill="#c6c9d2" text-anchor="start">Evidence insufficient</text>
+    <rect x="976" y="540" width="228" height="70" rx="9" fill="#30333a" stroke="#696e79" stroke-width="1.3"/>
+    <text x="989" y="568" font-size="19" font-weight="700" fill="#f1f2f5" text-anchor="start">Not applicable</text>
+    <text x="989" y="592" font-size="15" font-weight="400" fill="#c6c9d2" text-anchor="start">Approved exclusion</text>
+    <text x="36" y="642" font-size="19" font-weight="400" fill="#b6bbc7" text-anchor="start">Illustrative mapping and evidence. An effective detection requires separate test evidence.</text>
   </g>
 </svg>

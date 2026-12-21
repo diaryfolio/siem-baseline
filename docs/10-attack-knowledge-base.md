@@ -4,7 +4,7 @@
 
 Use the complete official ATT&CK knowledge base as the primary upstream source of security telemetry discovery, detection strategy references and threat context. Its analytic log-source references already identify many native telemetry channels and events that would otherwise have to be researched individually.
 
-The full KB is version-pinned, preserved verbatim and indexed locally. The project owns a reviewed mapping from upstream references to its neutral product sources, applicability and requirement decisions, plus application-specific collection evidence. See [ADR 0012](adr/0012-attack-first-knowledge-base.md).
+The full KB is version-pinned, preserved verbatim and indexed locally. The project owns a reviewed mapping from upstream references to its neutral product sources, applicability and requirement decisions, plus application-specific collection evidence. The local policy and application evidence are defined in the [minimal data contracts](03-data-model.md).
 
 ## Verified release
 
@@ -41,7 +41,7 @@ The presence of 74 active analytics without source references and six unmatched 
 
 The [pinned LICENSE.txt](https://github.com/mitre-attack/attack-stix-data/blob/f59b03ecf828579d5f9e93683ce25b7e2e5fd9d7/LICENSE.txt) was read on 2026-12-21. Its terms permit royalty-free use for research, development and commercial purposes, with the MITRE copyright designation and licence reproduced in copies. MITRE also documents how to reference the marks in its [legal and branding guidance](https://attack.mitre.org/resources/legal-and-branding/). This is a source-based terms summary for review, not a legal opinion on distribution or GPL compatibility.
 
-Record the exact licence source, copyright designation and licence digest when installing the cache. Preserve the applicable text alongside the original bundles and in any approved distribution. The root project GPL licence and partner agreements remain separate from MITRE's grant. Legal/OSS approval of the intended handling and any redistribution is a Phase 2 readiness item. Supplemental dataset licences are reviewed independently in [datasets](04-datasets-and-vendoring.md).
+Record the exact licence source, copyright designation and licence digest when installing the cache. Preserve the applicable text alongside the original bundles and in any approved distribution. The root project GPL licence and partner agreements remain separate from MITRE's grant. Confirm intended cache handling and any redistribution during Phase 2. Other dataset licences require independent review before any copying; see the [licence record](../LICENSES/README.md).
 
 ## Full knowledge coverage
 
@@ -49,7 +49,7 @@ Load all original STIX objects, relationships and collection metadata from Enter
 
 | KB content | Project use |
 | --- | --- |
-| Matrices and tactics | Organise discovery and profile selection by behaviour objectives. |
+| Matrices and tactics | Organise discovery and policy selection by behaviour objectives. |
 | Techniques and sub-techniques | Select relevant adversary behaviours and trace detection strategies. |
 | Detection strategies and analytics | Enumerate platform-specific detection guidance and linked telemetry. |
 | Data Components and log-source permutations | Discover candidate producer streams and event/channel hints, including components without active analytic links. |
@@ -93,11 +93,11 @@ This is upstream detection telemetry guidance, available without maintaining a l
 
 ## Acquisition and reproducibility
 
-Track knowledge/attack.lock.yaml after the Phase 2 gate. It records release, commit SHA, all three collection paths, byte counts, SHA-256 digests, recorded licence evidence and review. Retrieve the exact files from that commit rather than a moving default branch. The verified release above is the starting design choice; the approved lock establishes the actual active release.
+Track attack.lock.yaml after the Phase 2 gate. It records release, commit SHA, all three collection paths, byte counts, SHA-256 digests, recorded licence evidence and review. Retrieve the exact files from that commit rather than a moving default branch. The verified release above is the starting design choice; the approved lock establishes the actual active release.
 
-The operator or CI job supplies an approved cache directory outside the checkout. Cache files are atomically installed after digest and structure verification. A cache miss, mismatched hash, unsupported schema or invalid JSON prevents a run from silently using a different release. Offline runs use the lock and verified local files. Keep verbatim bundles and a reproducible derived index, and record the lock hash and compiler version in generated reports.
+The operator or CI job supplies an approved cache directory outside the checkout. Cache files are atomically installed after digest and structure verification. A cache miss, mismatched hash, unsupported schema or invalid JSON prevents a run from silently using a different release. Offline runs use the lock and verified local files. Keep verbatim bundles and a reproducible derived index, and record the lock hash and assessment tool version in generated reports.
 
-Use the official STIX JSON and documented relationships, evaluating MITRE's [access/query tools](https://attack.mitre.org/resources/attack-data-and-tools/) for reusable parsing and querying. The adapter needs a complete type/ID index, detection references, platform context, relationship lookup and anomaly diagnostics. It should preserve all original object data and make it queryable, including objects the current compiler does not traverse. Avoid tying the local schema to brittle web markup or maintaining a second hand-authored ATT&CK database.
+Use the official STIX JSON and documented relationships, evaluating MITRE's [access/query tools](https://attack.mitre.org/resources/attack-data-and-tools/) for reusable parsing and querying. The adapter needs a complete type/ID index, detection references, platform context, relationship lookup and anomaly diagnostics. It should preserve all original object data and make it queryable, including objects the current assessment does not traverse. Avoid tying the local schema to brittle web markup or maintaining a second hand-authored ATT&CK database.
 
 ```mermaid
 flowchart TD
@@ -115,14 +115,14 @@ flowchart TD
 
 For each active analytic, derive its input references and linked detection strategy and techniques. Also enumerate the active Data Component log-source permutations, including those without an analytic link. Deduplicate exact reference keys within a collection according to the model contract while preserving every originating analytic and mapping relation.
 
-Use reviewed product platform and role metadata to find candidate inputs for the app inventory. A platform match determines possible relevance. Exact product/stream mapping, native event applicability, and an approved profile decision determine required telemetry. When a platform or product match is unresolved, retain a discovery finding. When an analytic is selected and a required input lacks a usable reference or mapping, report its unresolved state visibly. Do not drop it by assuming a match or by treating an unmatched tuple as a passed collection requirement.
+Use reviewed application product, platform and role context to find candidate inputs for the app inventory. A platform match determines possible relevance. Reusable source rules resolve native streams and selectors; reviewed event applicability and an approved policy selection determine required telemetry. When a platform or product match is unresolved, retain a discovery finding. When an analytic is selected and a required input lacks a usable reference or mapping, report its unresolved state visibly. Do not drop it by assuming a match or by treating an unmatched tuple as a passed collection requirement.
 
-Context queries support navigation from a group, campaign, software, tactic or technique to the associated techniques/strategies/analytics using published relationships. These can propose profile selections; the owner must approve the resulting requirements. The broad candidate view and the approved required view coexist. The latter provides the collection coverage denominator.
+Context queries support navigation from a group, campaign, software, tactic or technique to the associated techniques/strategies/analytics using published relationships. These can propose policy selections; the owner must approve the resulting requirements. The broad candidate view and the approved required view coexist. The latter provides the collection coverage denominator.
 
 See [baseline method](02-baseline-method.md) and [data model](03-data-model.md).
 
 ## Release updates
 
-Check for new official releases on the approved freshness schedule. A new release produces a reviewable change in the lock and a comparison of active objects, analytics, log references, platform/relationship changes, deprecations and mapping impact. Re-index into a separate candidate cache; the existing approved release remains usable until review and activation.
+Check for new official releases on the approved freshness schedule. A new release produces a reviewable change in the lock and a comparison of active objects, analytics, log references, platform/relationship changes, deprecations and source-rule impact. Re-index into a separate candidate cache; the existing approved release remains usable until review and activation.
 
-Keep mapping and profile decisions scoped to the release or explicitly revalidated for the replacement. New or altered inputs remain candidates until reviewed. Never silently reassign source IDs, mark previously unknown sources as collected, or weaken policy. Generated outputs identify the exact lock and input versions used. No unattended upgrade or auto-merge.
+Keep source rules and policy decisions scoped to the release or explicitly revalidated for the replacement. New or altered inputs remain candidates until reviewed. Preserve stable native stream keys, previously unresolved coverage findings and existing approved policy during upgrades. Generated outputs identify the exact lock and input versions used. No unattended upgrade or auto-merge.

@@ -2,11 +2,13 @@
 
 An application-agnostic, SIEM-neutral security logging baseline and coverage catalog. For any application, establish which security events must be collected, which sources are onboarded with evidence, and where gaps remain.
 
-Reusable product baselines, event definitions and source IDs are shared across application stacks. Each application supplies its own component inventory, applicability decisions and collection evidence.
+Reusable product baselines, event definitions and source IDs are shared across application stacks. Each application supplies its own component inventory, supplier relationships, applicability decisions and collection evidence.
 
 The initial worked example is a fictional mortgage application using React, Node.js, Java/Tomcat, MongoDB and Oracle on Kubernetes and AWS. It demonstrates the generic model. Splunk is the first SIEM target. Elastic and Sentinel bindings may follow.
 
 ## Security logging taxonomy
+
+The current design has six domains, twelve producing layers (L01–L12) and three cross-cutting categories (X1–X3). D6 covers supply chain and third parties, with related functional-layer coverage linked for each SaaS or supplier dependency.
 
 ![Security logging taxonomy with domains, layers L01–L12 and cross-cutting controls](docs/diagrams/layer-model.svg)
 

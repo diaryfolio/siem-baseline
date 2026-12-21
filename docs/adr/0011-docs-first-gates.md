@@ -8,7 +8,7 @@ The baseline model, legal review and sensitive-data controls have dependencies. 
 
 ## Decision
 
-Use explicit phased approval gates and task lists. Phase 1 contains design docs, ADRs, canonical agent instructions and scaffolding only. Agents read relevant design/ADRs before changes, propose design changes for review, and update documentation when decisions change. Finish each phase with a consistency check and report of assumptions and open questions, then wait for user approval.
+Use explicit phased approval gates and task lists. Phase 1 contains design docs, ADRs, canonical agent instructions and scaffolding only. Agents read relevant design/ADRs before changes, propose design changes for review, and update documentation when decisions change. Finish each phase with a consistency check and report of assumptions and open questions, then wait for user approval. When taxonomy decisions change during Phase 1, reconcile the affected schema examples, diagrams, source classifications, reporting rules and later-phase requirements together.
 
 ## Consequences
 

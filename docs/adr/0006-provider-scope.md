@@ -12,7 +12,7 @@ Keep OTRF Mordor / Security-Datasets out of scope. Initially target Splunk attac
 
 ## Consequences
 
-The sync pipeline can add or remove a provider without changing neutral IDs, the baseline or scenario execution model. Provider-specific changes stay confined to adapters. An excluded provider can be reconsidered through an explicit decision and review.
+The sync pipeline can add or remove a provider without changing neutral IDs, the baseline or scenario execution model. Provider-specific changes stay confined to adapters. Dataset providers are upstream fixture sources, distinct from application supplier relationships in the D6 reporting view. An excluded provider can be reconsidered through an explicit decision and review.
 
 ## Alternatives
 

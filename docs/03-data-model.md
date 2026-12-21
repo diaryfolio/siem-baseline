@@ -4,7 +4,7 @@ This is the proposed contract for Phase 2 and later schemas. YAML snippets are f
 
 ## Common rules
 
-Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer IDs registered in the model. Currently L01–L12 are defined. The app joins a product ID, source ID and component ID. A source belongs to exactly one producing layer or cross-cutting category.
+Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer and cross-cutting IDs registered in the model. Currently L01–L12 and X1–X3 are defined; X4 is retired and reserved. Each app assessment resolves its product ID, source ID and component ID and is scoped to its selected collection target. A source belongs to exactly one producing layer or cross-cutting category.
 
 Keep the taxonomy, product and event catalogs, sample manifests, SIEM bindings and validation contracts application-agnostic. Product and source IDs are shared across applications. Each application mapping selects its own components, applicable product sources and collection evidence. Schemas and report tooling accept any valid application mapping and derive results from its registered products and source IDs.
 
@@ -22,13 +22,14 @@ erDiagram
   LOG_SOURCE ||--|{ EVENT : requires
   PRODUCT |o--o{ COMPONENT : identifies
   APPLICATION ||--|{ COMPONENT : contains
+  SUPPLIER |o--o{ COMPONENT : supports
   COMPONENT ||--o{ EVIDENCE : supplies
   LOG_SOURCE ||--o{ EVIDENCE : assessed_by
   LOG_SOURCE ||--o{ SIEM_BINDING : implemented_by
   EVENT ||--o{ OWN_SAMPLE : represented_by
 ```
 
-Each log source is associated with exactly one registered layer or one cross-cutting category. The category relationships show the two available classifications. A component that is still under discovery may lack a product match.
+Each log source is associated with exactly one registered layer or one cross-cutting category. The category relationships show the two available classifications. A component that is still under discovery may lack a product match. SUPPLIER represents the safe supplier identifier stored on an external component in the application mapping; it is an application relationship, independent of the source taxonomy and the vendor dataset lockfile.
 
 ## Taxonomy and tiers
 
@@ -147,7 +148,7 @@ events:
 
 Path: catalog/paired-sources.yaml.
 
-Each entry has data_plane (source ID), control_plane (L09 source ID), service (product ID) and reason. Multiple data-plane IDs may reference a common L09 source. Pairs must be unique, resolve to valid catalog items, and satisfy the management-plane layer constraint. Examples use invented source IDs.
+Each entry has data_plane (source ID), control_plane (L09 source ID), service (product ID) and reason. This cloud-control-plane pairing applies to cloud-managed services. Supplier-specific SaaS audit streams and ordinary SaaS logs follow the producing-layer rule and are associated through the app component. Multiple data-plane IDs may reference a common L09 source. Pairs must be unique, resolve to valid catalog items, and satisfy the management-plane layer constraint. Examples use invented source IDs.
 
 ```yaml
 pairs:
@@ -207,7 +208,7 @@ The sample path, sanitiser version and licence above are illustrative placeholde
 
 ## Vendor lockfile
 
-Path: data/vendor.lock.yaml. Each entry records the provider, upstream repository URL, upstream path, local path, pinned full commit SHA, SHA-256 digest of the exact retained file bytes, licence, pulled date and reviewed date/reviewer. Every copied vendor file must have exactly one entry. Remove empty directory scaffolding as providers are populated; an empty .gitkeep is not an upstream file. Unused entries, LFS pointers in place of intended payload, path traversal and unexpected byte changes fail validation. The lockfile includes all selected upstream files. Phase 5 will establish the per-provider licence records and tool-generated review metadata.
+Path: data/vendor.lock.yaml. Each entry records the provider, upstream repository URL, upstream path, local path, pinned full commit SHA, SHA-256 digest of the exact retained file bytes, licence, pulled date and reviewed date/reviewer. The provider identifies the upstream fixture dataset; application suppliers are recorded separately in apps/. Every copied vendor file must have exactly one entry. Remove empty directory scaffolding as providers are populated; an empty .gitkeep is not an upstream file. Unused entries, LFS pointers in place of intended payload, path traversal and unexpected byte changes fail validation. The lockfile includes all selected upstream files. Phase 5 will establish the per-provider licence records and tool-generated review metadata.
 
 ```yaml
 entries:
@@ -265,7 +266,7 @@ bindings:
 
 ## Application mapping
 
-Path: `apps/<application>.yaml`. Maintain one mapping for each application. Required fields include id, name, owner, components (unique component IDs with product references or explicit discovery placeholders), and target SIEM. Component IDs are scoped to the application; several applications can reference the same neutral product and source IDs. For an externally supplied component, record third_party=true and a safe supplier identifier in supplier (or null while discovery is unresolved). Associate both its applicable functional-layer streams and supplier-specific L12 streams with that component. The D6 reporting view can link to all of its source coverage, while the domain of each source is still derived from its producing layer. For applicable source evidence, record source, observed_events, collection presence, quality_checks results, evidence date/reference and owner. An approved exclusion needs a reviewer and reason. Derive gap status at reporting time. A component with no product match is an unmapped discovery item.
+Path: `apps/<application>.yaml`. Maintain one mapping for each application. Required fields include id, name, owner, components (unique component IDs with product references or explicit discovery placeholders), and target SIEM. Component IDs are scoped to the application; several applications can reference the same neutral product and source IDs. Record third_party as true (externally supplied service), false (internal component) or null (relationship under discovery). This describes the component’s service relationship; software dependencies used by internally operated components remain subject to applicable L11 requirements. For an externally supplied component, record a safe supplier identifier in supplier, or null while the supplier is unresolved. Associate both its applicable functional-layer streams and supplier-specific L12 streams with that component. The D6 view links to existing source assessments by component, source ID and collection target. Its discovery findings and links do not alter the producing-domain classification or duplicate coverage counts. For applicable source evidence, record source, observed_events, collection presence, quality_checks results, evidence date/reference and owner. An approved exclusion needs a reviewer and reason. Derive gap status at reporting time. A component with no product match is an unmapped discovery item.
 
 ```yaml
 id: mortgage-app
@@ -275,6 +276,7 @@ target_siem: splunk
 components:
   - id: api
     product: example.web-api
+    third_party: false
     owner: Application log owner
     sources:
       - source: L04.03
@@ -289,6 +291,7 @@ components:
           reference: synthetic-review-example
   - id: message-broker
     product: null
+    third_party: null
     discovery_required: true
     owner: Middleware owner
 ```
@@ -323,6 +326,7 @@ target_siem: splunk
 components:
   - id: inventory-api
     product: example.web-api
+    third_party: false
     owner: Application log owner
     sources:
       - source: L04.03
@@ -412,4 +416,4 @@ The cadence and thresholds are proposals for owner review. The eventual policy m
 
 Phase 2 introduces versioned JSON Schemas under model/schema/ (proposed JSON Schema Draft 2020-12). Validate taxonomy, tiers, product, baseline, events, pairs and application first; expand schemas as each later-phase type becomes active. Use explicit required keys, enum/range/pattern checks and closed objects where appropriate. Enforce oneOf for step backends. Reject duplicate YAML keys before schema validation. Preserve ordered steps and deterministic output.
 
-JSON Schema verifies document shape; a repository linter verifies references spanning files, ID uniqueness and prefix/layer agreement, source-to-event and product ownership consistency, managed-service pairs, applicable source coverage, SIEM-binding references, own-zone-only scenario sample resolution, stable path constraints and required provenance. Enforce file/schema correspondence, timezone-aware dates, repeat timing and relative paths. Validate lock hashes and security policy through their own deterministic controls. Review schema evolution with existing inputs and require compatibility or a documented migration in the same PR.
+JSON Schema verifies document shape; a repository linter verifies references spanning files, ID uniqueness and prefix/layer agreement, source-to-event and product ownership consistency, cloud-control-plane pairs, applicable source coverage, third-party component metadata and supplier/source linkage, SIEM-binding references, own-zone-only scenario sample resolution, stable path constraints and required provenance. Reject retired category IDs and ensure supplier-view references resolve to existing assessment rows rather than creating duplicate coverage entries. Enforce file/schema correspondence, timezone-aware dates, repeat timing and relative paths. Validate lock hashes and security policy through their own deterministic controls. Review schema evolution with existing inputs and require compatibility or a documented migration in the same PR.

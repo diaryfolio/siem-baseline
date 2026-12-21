@@ -4,7 +4,7 @@ This is a private repository for application-agnostic security logging design an
 
 ## Prohibited content
 
-Never commit or upload production captures, credentials or tokens, private keys, live account identifiers, internal hostnames or addresses, real usernames, customer or employee records, application forms, financial or health records, session IDs or personal information. Keep raw captures, working files containing sensitive information and the pseudonymisation mapping table outside the checkout in approved storage. Never paste unsanitised logs into external tools, including AI review services.
+Never commit or upload production captures, credentials or tokens, private keys, live account identifiers, internal hostnames or addresses, real usernames, customer or employee records, application forms, financial or health records, live supplier tenant or integration identifiers, confidential supplier relationships, session IDs or personal information. Keep raw captures, working files containing sensitive information and the pseudonymisation mapping table outside the checkout in approved storage. Never paste unsanitised logs into external tools, including AI review services.
 
 Public upstream samples require licence, provenance and sensitive-data review before import. Vendor bytes must remain unchanged after a reviewed import. Derivatives live in data/own/ and must pass the same sanitisation requirements as any other owned sample. Reject unsafe upstream files instead of altering them in the vendor zone.
 

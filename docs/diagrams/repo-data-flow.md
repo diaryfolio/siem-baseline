@@ -13,9 +13,9 @@ flowchart TD
   subgraph REPO["siem-baseline"]
     Model["model/ taxonomy and schemas"]
     Catalog["catalog/ requirements and events"]
-    Apps["apps/ inventory and evidence"]
+    Apps["apps/ inventory, supplier relationships and evidence"]
     SIEM["siem/ platform bindings"]
-    Reports["reports/ generated gap reports"]
+    Reports["reports/ gap reports and D6 supplier view"]
     Sync["tools/sync/ + approved import checks"]
     Vendor["data/vendor/ verbatim snapshots"]
     Lock["data/vendor.lock.yaml"]
@@ -48,4 +48,4 @@ flowchart TD
   Scenarios -. "Later validation evidence" .-> Apps
 ```
 
-Candidate upstream bytes that fail safety, provenance, or licence review remain outside the repository. The vendor zone holds exact approved snapshots and the lockfile records their integrity. Sequences resolve owned sample IDs only. The gap report works independently of later fixture tooling. See [datasets](../04-datasets-and-vendoring.md) and [sanitisation](../05-sanitisation.md).
+Candidate upstream bytes that fail safety, provenance, or licence review remain outside the repository. The vendor zone holds exact approved snapshots and the lockfile records their integrity. Sequences resolve owned sample IDs only. The gap report works independently of later fixture tooling. Its D6 supplier view links to existing source coverage derived from the application inventory. See [datasets](../04-datasets-and-vendoring.md) and [sanitisation](../05-sanitisation.md).

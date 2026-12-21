@@ -8,7 +8,7 @@ Collection costs and delivery priorities differ across detection, investigation 
 
 ## Decision
 
-Use Tier 1 for detection-critical, Tier 2 for investigation and Tier 3 for compliance/retention. Every baseline row includes one tier, minimum events, owner and documented driver (ATT&CK data source, PCI-DSS, CIS or internal policy). Choose the highest required tier when drivers overlap.
+Use Tier 1 for detection-critical, Tier 2 for investigation and Tier 3 for compliance/retention. Every baseline row includes one tier, minimum events, owner and documented driver (ATT&CK data source, PCI-DSS, CIS or internal policy). Choose the highest required tier when drivers overlap. Determine priority using the security event and documented driver across all layers, including delivery, artifact integrity and third-party services.
 
 ## Consequences
 

@@ -4,7 +4,7 @@ Status: proposed for Phase 1 approval.
 
 ## Context
 
-Security logs from any application can expose personal or sector-specific confidential information, credentials and internal infrastructure. Manual review can miss sensitive values and scanner errors can create silent gaps.
+Security logs from any application can expose personal or sector-specific confidential information, credentials and internal infrastructure, including package provenance, SaaS tenant metadata and confidential supplier relationships. Manual review can miss sensitive values and scanner errors can create silent gaps.
 
 ## Decision
 

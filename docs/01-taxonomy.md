@@ -42,7 +42,7 @@ A log-source ID uses its full layer or cross-cutting prefix, a dot and a positiv
 ## Classification and paired sources
 
 1. Classify by the producing source and the particular log stream. One source maps to exactly one layer or one cross-cutting category, even when its product spans several layers.
-2. Managed services have a data-plane/broker source plus a cloud management/audit source in L09. Link the two catalog IDs in catalog/paired-sources.yaml; control-plane sources may serve several pairs. The app inventory must assess the applicable pair members individually.
+2. For a cloud-managed service with a separate cloud control plane, assess the data-plane/broker source plus its L09 cloud management/audit source. Link the two catalog IDs in catalog/paired-sources.yaml; control-plane sources may serve several pairs. The app inventory assesses the applicable pair members individually. For SaaS, assess the available service-management and supplier-specific audit streams according to their actual producers and retain their functional or L12 classifications. Record a gap if an expected management source is unavailable or unverified.
 3. A broker used as a durable data store remains L05. Promote the tier of sensitive or detection-critical events through a documented requirement driver.
 4. For self-hosted brokers on Kubernetes, the broker's own logs are L05, orchestration audit and pod lifecycle are L07, and node/OS/container runtime telemetry is L08.
 5. Transport and storage location do not determine classification. A CloudWatch destination carrying a Node.js audit record leaves that producer in L04. A cloud API audit event belongs in L09.
@@ -101,7 +101,7 @@ Record every relevant external service, supplier or SaaS dependency in the appli
 | Hosted package integrity or signature verification service | L11 Dependencies & artifact integrity |
 | Provider-specific vendor support sessions, supplier integration trust decisions or security notifications | L12 SaaS & third-party services |
 
-Map any distinct L12 streams alongside the service's applicable functional-layer sources. The D6 reporting view lists third-party dependencies and links to their functional-layer coverage so the supplier relationship is visible while each source contributes to its own domain's coverage counts exactly once. If supplier-specific logs are unavailable, record the limitation or discovery gap rather than manufacture a dedicated source.
+Map any distinct L12 streams alongside the service's applicable functional-layer sources. The D6 reporting view lists third-party dependencies, their responsible owner, and links to the relevant source coverage rows. Each applicable source assessment for a component and collection target contributes to its producing domain exactly once. If supplier-specific logs are unavailable, record the limitation or discovery gap; if the relationship itself is unresolved, retain that discovery finding as well.
 
 ```mermaid
 flowchart TB

@@ -21,7 +21,7 @@ The catalog covers identity, edge/network, application/data, platform/infrastruc
 
 The catalog describes reusable products, producing sources and security events. Software delivery and supply chain & third parties have independent domains and coverage roll-ups. The latter covers dependency/artifact integrity and supplier-specific SaaS and third-party activity; related functional-layer coverage is linked to each external dependency. Each application has its own mapping and evidence under apps/. An application can select any combination of registered products, versions and applicable layers. The gap-report mechanism evaluates the selected mapping and handles unresolved products or applicability as discovery findings.
 
-The first worked example is a fictional mortgage web application with a React frontend, Node.js and Java/Tomcat services, MongoDB and Oracle databases, hosted on Kubernetes on AWS. Surrounding identity, network, delivery and security tooling are discovery items for this example. Its component choices guide the initial catalog increment; subsequent applications can reuse existing product baselines and extend the catalog with other products.
+The first worked example is a fictional mortgage web application with a React frontend, Node.js and Java/Tomcat services, MongoDB and Oracle databases, hosted on Kubernetes on AWS. Surrounding identity, network, delivery, artifact integrity, SaaS/third-party services and security tooling are discovery items for this example. Its component choices guide the initial catalog increment; subsequent applications can reuse existing product baselines and extend the catalog with other products.
 
 This project does not build a SIEM, detection engine, log shipper, attack-technique-organised dataset collection or general-purpose upstream replay framework. Existing upstream projects supply reusable artifacts and emulation where appropriate.
 
@@ -36,6 +36,7 @@ flowchart LR
   Binding["SIEM bindings"] --> AppA
   Binding --> AppB
   Gap --> Decision["Coverage priorities and owners"]
+  Gap --> Suppliers["D6 supplier dependency view"]
   Catalog --> Curate["Curated samples"]
   Curate --> Scenario["Scenario expectations"]
   Scenario -. "Validation evidence" .-> AppA
@@ -59,7 +60,8 @@ The catalog is the left-hand side of the coverage calculation. The right-hand si
 | Onboarded | Required events are arriving and meet the agreed acceptance checks, supported by dated evidence. |
 | Atomic sample | A small, traceable, sanitised log example representing one event. |
 | Scenario | A time-ordered set of events or emulation actions with expectations and correlated bindings. |
-| Vendor zone | Immutable, reviewed snapshots of selected upstream files. |
+| Supplier relationship | Application-specific linkage to an external service or dependency, including relevant functional-layer and supplier-specific coverage. |
+| Vendor zone | Immutable, reviewed snapshots of selected upstream dataset files. |
 | Own zone | Project-controlled synthetic or sanitised samples with provenance. |
 
 ## Design and delivery

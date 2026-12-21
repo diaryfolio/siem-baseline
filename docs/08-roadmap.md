@@ -32,7 +32,7 @@ Status: complete on 2026-12-21; approval pending.
 - [x] Record unresolved decisions and assumptions.
 - [x] Finish the consistency and deliverable verification.
 
-Verification on 2026-12-21: checked the requested paths and ADR numbering, local Markdown links and fences, YAML example syntax, Git ignore rules and phase scope. Re-read the documentation and ADRs for consistency with the brief. Verified the padded layer IDs and source prefixes throughout, rendered all 16 Mermaid diagrams, and inspected the three SVG diagrams.
+Verification on 2026-12-21: checked the requested paths and ADR numbering, local Markdown links and fences, YAML example syntax, Git ignore rules and phase scope. Re-read the documentation and ADRs for consistency with the brief. Verified the application-agnostic design, D1–D6/L01–L12/X1–X3 identifiers, retired X4 convention, cloud-managed pairing and SaaS supplier classification throughout all ten design docs and eleven ADRs. Checked 98 local links and 24 illustrative YAML blocks, rendered all 16 Mermaid diagrams, and inspected the three SVG diagrams.
 
 Definition of done: the design, decisions and repository skeleton are ready to review. The phase contains no implemented tooling, CI workflow, catalog records or sample payloads. Gate: explicit user approval to start Phase 2.
 
@@ -40,11 +40,11 @@ Definition of done: the design, decisions and repository skeleton are ready to r
 
 Status: pending approval.
 
-- [ ] Finalise schemas and model/domains.yaml, layers.yaml, crosscutting.yaml and tiers.yaml.
+- [ ] Finalise schemas and model/domains.yaml, layers.yaml, crosscutting.yaml and tiers.yaml for D1–D6, L01–L12 and X1–X3. Reserve retired X4 against reuse.
 - [ ] Start with D3 (L04–L06). Verify product versions, documentation sources, event availability, drivers and owner roles. Author reusable product baselines and event registries for Node.js, React/Java service application audit as appropriate, Tomcat, MongoDB and Oracle, using the first worked example to select the initial products.
 - [ ] Extend the initial reusable product catalog to Kubernetes audit, AWS CloudTrail, CloudWatch and GuardDuty and the message-broker placeholder, including applicable paired sources. Record unsupported or unresolved sources.
 - [ ] Create apps/mortgage-app.yaml as the initial worked-example mapping, with evidence or explicit unknown/unmapped statuses for all relevant components. Assess applicable L10 software delivery, L11 artifact-integrity and L12 SaaS/supplier-specific producers independently, recording third-party relationships and discovery gaps where their products or sources are unresolved. Support application-specific mappings under apps/ using the same generic schema.
-- [ ] Implement generic schema validation and the gap-report tool accepting a selected application mapping. Produce the first report in reports/ and validate classification, tier, paired sources and coverage calculations. Exercise the same tooling against a second small synthetic mapping with a different component set to confirm reusable baseline resolution.
+- [ ] Implement generic schema validation and the gap-report tool accepting a selected application mapping. Produce the first report in reports/ and validate classification, tier, paired sources, the D6 supplier view and coverage calculations without duplicate source counts. Exercise the same tooling against a second small synthetic mapping with a different component set to confirm reusable baseline resolution.
 
 Definition of done: the approved taxonomy is machine-readable, reusable baseline events resolve against application-specific evidence, and the same report tool evaluates different valid application mappings. The report surfaces missing, partial, unknown and unresolved applicability with owner and priority. Gate: user reviews and approves the first gap report before Phase 3.
 

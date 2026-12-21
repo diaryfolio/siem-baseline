@@ -16,6 +16,6 @@ Management roll-ups and technical ownership share a common taxonomy. D5 reports 
 
 ## Alternatives
 
-A flat product catalog has weak coverage reporting. Grouping software delivery and software supply chain in a single domain with two layers reduces the number of management categories but combines their distinct coverage responsibilities. Embedding cross-cutting sources within each domain duplicates shared responsibilities. Additional mandatory levels would increase classification overhead.
+A flat product catalog has weak coverage reporting. Grouping software delivery and supply chain in a single domain reduces the number of management categories but combines their distinct coverage responsibilities. Retaining a separate external cross-cutting category would duplicate supplier-specific scope in D6. Embedding cross-cutting sources within each domain duplicates shared responsibilities. Additional mandatory levels would increase classification overhead.
 
 See [taxonomy](../01-taxonomy.md).

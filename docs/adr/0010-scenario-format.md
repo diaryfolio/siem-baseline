@@ -12,7 +12,7 @@ Reuse upstream manifest concepts, use optional MITRE Attack Flow narrative links
 
 ## Consequences
 
-Sequences are portable and can validate parse, collection and detection behaviour. Execution adapters must normalise correlation and record test versions and results. Emulation requires an authorised test environment and cleanup.
+Sequences are portable and can validate parse, collection and detection behaviour across all active layers and cross-cutting categories. Supplier-context scenarios link L12 events to functional-layer evidence while source classification remains independent. Execution adapters must normalise correlation and record test versions and results. Emulation requires an authorised test environment and cleanup.
 
 ## Alternatives
 

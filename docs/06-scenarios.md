@@ -34,7 +34,7 @@ Pin tool releases/revisions and test identifiers during Phase 6, verify prerequi
 | id, name, type | Stable scenario identifier, title and one of benign, adversarial, cross-layer |
 | attack | Optional ATT&CK technique IDs |
 | attack_flow | Optional pinned URL to an Attack Flow narrative |
-| layers | Source layers and relevant security context covered by the narrative. Each actual source retains its single producer-layer classification. |
+| layers | Registered layer or cross-cutting IDs and relevant security context covered by the narrative. Each actual source retains its single producer-layer or cross-cutting classification. L01–L12 and X1–X3 are the active taxonomy identifiers. |
 | bindings | Typed, synthetic variables reused across relevant steps (e.g., user, source IP, host, session ID, target account). |
 | steps | Ordered entries with t (offset from scenario start), exactly one backend, optional repeat and every. |
 | expect | Expected detection labels, absent detections, event identities/counts and required fields; correlation assertions when applicable. |
@@ -186,6 +186,17 @@ sequenceDiagram
 ```
 
 Names and IDs here are proposed logical events, not claims about the native product event vocabulary. In an actual deployment, map session/workload linkage through available identity, application and platform evidence. A database actor may differ from the cloud principal. Use validated normalized linkage or explicit correlation evidence and investigate gaps where a producer lacks the required field. Do not fabricate matching fields in validation. Select corresponding provider sources and a reviewed owned sample only after the baseline and events registry are approved.
+
+## Supply-chain and third-party scenario candidates
+
+The following are prospective, application-agnostic validation examples for the delivery and supply-chain domains. Their event names and source capabilities require product-catalog verification and Phase 6 approval.
+
+| Behaviour to validate | Producing layers and expected evidence |
+| --- | --- |
+| A build workflow rejects an artifact whose signature or provenance fails validation | L11 artifact-integrity verification decision, L10 delivery-pipeline rejection, and X3 finding if a distinct security scanner reports one |
+| Unexpected vendor support access to a SaaS-backed application | L12 supplier-specific access event, relevant L01 authentication or L04 application audit, with shared synthetic supplier/session identifiers where correlation is supported |
+
+A supplier relationship links the application's relevant streams for D6 reporting. Scenario assertions correlate reviewed events using those bindings while coverage results remain attached to their individual catalog source IDs. Use synthetic or approved owned inputs for supplier-specific scenarios; verify actual field availability before asserting linkage.
 
 ## Evaluation and lifecycle
 

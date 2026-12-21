@@ -8,7 +8,7 @@ Upstream fixtures can support parsing and detection checks. Mutable paths and ch
 
 ## Decision
 
-Vendor a curated subset of approved upstream sources from Splunk attack_data and Elastic integrations into data/vendor/ as read-only verbatim files with a commit/hash/licence lockfile. Retain only files supporting Tier 1 or 2 catalog requirements. Select small upstream fixtures where available and derive reviewed atomic samples in data/own/. Scenarios reference own-zone sample IDs only. Use a scheduled diff PR with human review of updates and no auto-merge.
+Vendor a curated subset of approved upstream sources from Splunk attack_data and Elastic integrations into data/vendor/ as read-only verbatim files with a commit/hash/licence lockfile. Retain only files supporting Tier 1 or 2 catalog requirements, including approved D6 product streams where suitable upstream fixtures exist. Upstream fixture provider identity remains provenance metadata; application supplier relationships are modelled in apps/. Select small upstream fixtures where available and derive reviewed atomic samples in data/own/. Scenarios reference own-zone sample IDs only. Use a scheduled diff PR with human review of updates and no auto-merge.
 
 ## Consequences
 

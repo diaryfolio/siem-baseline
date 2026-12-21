@@ -4,12 +4,12 @@ A baseline is a reusable set of minimum security logging requirements per produc
 
 ## Authoring process
 
-1. Inventory the product's producing streams and identify each applicable layer using the taxonomy. Verify vendor documentation for supported events, versions, editions and required logging configuration. Include a paired L09 management source whenever the product is a managed service.
+1. Inventory the product's producing streams and identify each applicable layer using the taxonomy. Verify vendor documentation for supported events, versions, editions and required logging configuration. For a cloud-managed service, assess the applicable paired L09 control-plane source. For SaaS, inventory functional and supplier-specific audit streams separately and verify their availability according to the [classification rules](01-taxonomy.md#classifying-saas-and-third-party-vendors).
 2. Define the minimum security events for each source, including outcome, actor, target, timestamp and correlation fields where meaningful. Register the events and document enablement and constraints. Select the tier and accountable owner.
 3. Attach a requirement driver to every baseline item. Cite an applicable MITRE ATT&CK data source, PCI-DSS control, CIS recommendation or approved internal policy with a version or date and an explanation of relevance. Treat legal and regulatory applicability as an explicit review item.
 4. Attach the target SIEM binding separately under siem/. Specify source matching, parser, field mapping and validation procedure using the neutral source/event IDs. Multiple SIEMs can implement the same requirement. In Phase 2, capture neutral acceptance criteria and available safe onboarding evidence; new binding files and sample-driven validation are scheduled for Phase 6.
 5. Define quality criteria, including freshness, parsing, timestamp consistency, field completeness, event coverage and evidence requirements. Record tests for a positive event and, where appropriate, a failure or missing event. Make thresholds explicit and obtain owner approval. Use sanitised evidence and, in later phases, samples/scenarios.
-6. Review with the security architect and product/log owner. Record unsupported or unverified event capabilities as gaps requiring investigation.
+6. Review with the security architect and product/log owner, including the responsible service owner for an external dependency. Record unsupported or unverified event capabilities as gaps requiring investigation.
 
 ## Tiers
 
@@ -35,6 +35,8 @@ flowchart TD
   Evidence["RHS: collection evidence and acceptance results"] --> Compare
   Compare --> Detail["Gap rows by component, source and tier"]
   Detail --> Rollup["Domain/layer and cross-cutting summaries"]
+  Inventory --> Suppliers["D6 supplier dependency view"]
+  Detail -->|"Linked source coverage"| Suppliers
 ```
 
 | Status | Rule |
@@ -47,7 +49,9 @@ flowchart TD
 
 A source with confirmed absence is missing. List missing events within each source row. Evidence gaps without confirmed absence or partial coverage are unknown. A source accompanied by a management-plane pair can be onboarded independently, with the paired gap still visible. Unknown and partial are open gaps. A component without a catalog product/baseline must produce an unmapped finding, never disappear from the report.
 
-The proposed report includes the app and evidence date, instance/source ID, product, layer or cross-cutting category, derived domain, tier, minimum and observed events, failed checks, status, reason, evidence reference, owner and action. Show counts by domain, layer, tier and status, and a separate cross-cutting band. In D6 include a supplier dependency view with links to the relevant functional-layer coverage rows; count each source only once in the baseline totals. Use onboarded divided by applicable items for evidenced coverage; expose unknown and unmapped items separately so incomplete discovery is visible. Show counts and an undefined percentage when the denominator is zero. Protect stable source IDs and ensure generation is repeatable from the same reviewed inputs.
+The proposed report includes the app and evidence date, instance/source ID, product, layer or cross-cutting category, derived domain, tier, minimum and observed events, failed checks, status, reason, evidence reference, owner and action. Show counts by domain, layer, tier and status, and a separate cross-cutting band. In D6 include a supplier dependency view with the synthetic or sanitised supplier reference, component, service owner, resolved source statuses, and discovery findings. Link to the existing functional-layer and L12 coverage rows using their component, source and collection-target keys. Count an assessed source once per applicable component and collection target in the producing-domain totals. Supplier-view links do not add rows to the coverage denominator. An unresolved supplier relationship or unavailable supplier-specific stream stays visible as a discovery or collection gap. Use onboarded divided by applicable items for evidenced coverage; expose unknown and unmapped items separately so incomplete discovery is visible. Show counts and an undefined percentage when the denominator is zero. Protect stable source IDs and ensure generation is repeatable from the same reviewed inputs.
+
+For example, if a SaaS identity provider has an evidenced L01 authentication source and a required L12 supplier-support audit source with confirmed absence, count one onboarded assessment under D1 and one missing assessment under D6. The supplier dependency view displays both rows, and the overall coverage denominator includes only those two assessments.
 
 ## Mortgage app worked example
 
@@ -71,13 +75,12 @@ This fictional mortgage stack is one example of the application-agnostic model. 
 | L08 | Kubernetes workers/container runtime | Privileged operations, runtime start/stop, host authentication | 1 | Compute | Internal detection policy | unknown |
 | L09 | AWS CloudTrail | IAM and security-sensitive API/control-plane changes | 1 | Cloud | Internal detection policy | unknown |
 | L09 | AWS Config/GuardDuty findings (Config discovery) | Security-relevant changes and findings | 1 | Cloud security | Internal detection policy | unknown |
-| X2 | AWS CloudWatch collection and pipeline health | Delivery failures, source silence, ingestion lag and parser failures | 1 | SIEM platform | Internal collection policy | unknown |
 | L10 | Source control and CI/CD (discovery) | Privilege changes, pipeline changes, build and deployment approvals | 2 | Delivery platform | Internal investigation policy | unknown |
 | L11 | Dependency and artifact integrity services (discovery) | Integrity verification failures, signature and attestation decisions, dependency trust-policy actions | 1 | Software supply-chain owner | Internal detection policy | unknown |
 | L12 | SaaS and third-party services (discovery) | Supplier-specific support access, integration trust changes and provider security notifications | 2 | Service / supplier owner | Internal risk policy | unknown |
 | X1 | Time quality | Clock drift and time-sync failure | 1 | Platform | Internal correlation policy | unknown |
+| X2 | AWS CloudWatch collection and pipeline health | Delivery failures, source silence, ingestion lag and parser failures | 1 | SIEM platform | Internal collection policy | unknown |
 | X3 | Security tooling (discovery) | EDR/vulnerability/CSPM finding and coverage change | 2 | Security tooling | Internal investigation policy | unknown |
-
 
 If a Node.js source has passing authentication events but privilege changes are absent, report partial. If Tomcat has no onboarded access/runtime stream, report missing. With no reliable CloudTrail evidence, report unknown. Resolve unknown discovery items with the application owner before treating the stack as complete.
 

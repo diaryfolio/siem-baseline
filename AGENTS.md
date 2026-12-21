@@ -29,7 +29,7 @@ Add curated atomic logs and correlated scenarios in later approved phases.
 ## Conventions
 
 - Domain IDs D1–D6, cross-cutting IDs X1–X3. Layer IDs use a fixed two-digit number (L01–L12 today, L13 onward in sequence). Source IDs inherit the padded layer prefix, for example L04.03 or X2.01. Preserve published IDs and sort by layer ID.
-- Source IDs identify one producing layer or one cross-cutting category. Derive the domain from the layer. Classify delivery pipeline audit (L10), dependency and artifact-integrity audit (L11), and supplier-specific SaaS/third-party audit (L12) independently. Record the third-party relationship in the app inventory, retain the functional layer of its other streams, and link their coverage in D6. X4 External is retired. Use the producing-stream and paired-source rules in [ADR 0002](docs/adr/0002-classification-and-paired-sources.md).
+- Source IDs identify one producing layer or one cross-cutting category. Derive the domain from the layer. Classify delivery pipeline audit (L10), dependency and artifact-integrity audit (L11), and supplier-specific SaaS/third-party audit (L12) independently. Record the third-party relationship in the app inventory, retain the functional layer of its other streams, and link their coverage in D6 without duplicating source counts. X4 External is retired and reserved against reuse. Use the producing-stream and paired-source rules in [ADR 0002](docs/adr/0002-classification-and-paired-sources.md).
 - Sample ID: `<vendor>.<product>.<log-type>.<event>.<format>[.<variant>]`. Use lowercase slugs. Treat published IDs as stable.
 - Use YAML with two-space indentation, UTF-8, explicit keys, quoted date strings, no duplicate keys or aliases, and stable ordering where order has no semantic meaning.
 - Use sentence case and avoid emoji in documentation. Prefer clear descriptions and repository-relative links. Use SVG or Mermaid diagrams for taxonomy, workflows, relationships and examples where they aid understanding; keep diagram labels consistent with the catalog and design docs.
@@ -40,7 +40,7 @@ Add curated atomic logs and correlated scenarios in later approved phases.
 | --- | --- | --- |
 | docs/, AGENTS.md, CLAUDE.md | Design, decisions and instructions | Contributors, subject to designated owner review |
 | model/, catalog/ | Canonical taxonomy and baseline | Contributors with security architecture review |
-| apps/ | Component inventory and collection evidence | App/log owners with security architecture review |
+| apps/ | Component inventory and collection evidence | App/log owners, including the responsible supplier/service owner where applicable, with security architecture review |
 | data/vendor/, data/vendor.lock.yaml | Pinned upstream snapshots and integrity metadata | Sync tool only, human review required |
 | data/own/, scenarios/ | Sanitised samples and sequences | Contributors with security and CODEOWNERS review |
 | mappings/, siem/ | External IDs and SIEM bindings | Contributors with platform owner review |

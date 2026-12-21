@@ -4,7 +4,7 @@ Status: proposed for Phase 1 approval.
 
 ## Context
 
-Investigation and detection scenarios rely on correlation between events containing shared identifiers, outcomes and timestamps. Removing every such field would damage parsing and sequence meaning.
+Investigation and detection scenarios rely on correlation between events containing shared identifiers, outcomes and timestamps, including shared supplier or integration identifiers across functional and supplier-specific streams. Removing every such field would damage parsing and sequence meaning.
 
 ## Decision
 

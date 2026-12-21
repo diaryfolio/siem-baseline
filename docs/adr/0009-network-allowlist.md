@@ -12,7 +12,7 @@ Allow only documentation IPv4 ranges 192.0.2.0/24, 198.51.100.0/24 and 203.0.113
 
 ## Consequences
 
-This reduces accidental infrastructure exposure and creates well-defined fixture generation rules. IPv6, special-purpose addresses and synthetic single-label hostnames need explicit approved policy where required. Public reference URLs are validated in their provenance/documentation context.
+This reduces accidental infrastructure exposure and creates well-defined fixture generation rules. IPv6, special-purpose addresses and synthetic single-label hostnames need explicit approved policy where required. Public reference URLs are validated in their provenance/documentation context. Apply the synthetic hostname and network-value allowlist to SaaS tenant and external service endpoint identifiers in sample or scenario content.
 
 ## Alternatives
 

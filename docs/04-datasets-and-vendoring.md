@@ -1,8 +1,10 @@
 # Datasets and vendoring
 
-The shared product baseline drives selection of fixture material. Prioritise approved Tier 1 or 2 product requirements lacking validation samples. The initial fixture selection supports products in the first worked example; additional applications can reuse those fixtures and drive approved additions to the shared catalog. Use small upstream inputs and derive atomic, parser-representative events from them. Consider synthetic equivalents where licence, safety, size or relevance rules prevent copying.
+The shared product baseline drives selection of fixture material across all six domains, twelve layers and three active cross-cutting categories in the [taxonomy](01-taxonomy.md). Prioritise approved Tier 1 or 2 product requirements lacking validation samples. For software supply-chain and SaaS events, map upstream fixtures to their actual producing streams, including L11 and L12 where applicable; use synthetic equivalents for sensitive or unavailable supplier telemetry. The initial fixture selection supports products in the first worked example; additional applications can reuse those fixtures and drive approved additions to the shared catalog. Use small upstream inputs and derive atomic, parser-representative events from them. Consider synthetic equivalents where licence, safety, size or relevance rules prevent copying.
 
 ## Data zones
+
+The vendor zone describes upstream fixture ownership and provenance. A dataset provider is distinct from an application supplier relationship, which is recorded in apps/ and shown in the D6 coverage view.
 
 | Zone | Contents and ownership |
 | --- | --- |

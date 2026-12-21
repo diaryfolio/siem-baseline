@@ -1,0 +1,15 @@
+siem-baseline
+
+Third-party attribution register (Phase 1 placeholder)
+
+Candidate providers:
+- Splunk attack_data — https://github.com/splunk/attack_data
+- Elastic integrations — https://github.com/elastic/integrations
+
+No third-party dataset or upstream code is included in Phase 1.
+For each approved import, record the provider, copyright and attribution
+statements, source URL and pinned revision, applicable licence, and changes
+to any derived material. Preserve the required upstream notices and full
+licence text under LICENSES/ after legal/OSS review.
+
+See docs/04-datasets-and-vendoring.md for the dated licence findings.

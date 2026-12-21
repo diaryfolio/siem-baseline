@@ -1,0 +1,61 @@
+# Open questions and assumptions
+
+Phase 1 review record — 2026-12-21. The following questions remain open and are associated with their approval stage. A placeholder or UNVERIFIED item does not establish a fact, requirement capability or completed control.
+
+## Approval and core catalog
+
+| ID | Question | Needed by |
+| --- | --- | --- |
+| Q01 | Approve the Phase 1 documentation, ADRs and proposed schemas/ID allocation conventions. Is the illustrative gap status model adequate for the initial report? | Phase 1 gate |
+| Q02 | Confirm mortgage stack product versions/editions, identity/perimeter/network/security-tooling dependencies, role owners and managed vs self-hosted services. Is a message broker deployed, and which one? | Phase 2 |
+| Q03 | Which React/Node.js/Java business and authentication events exist in trusted producers, and which Tomcat, MongoDB and Oracle audit capabilities/configuration are available? Verify native event names and access/licensing constraints. | Phase 2 |
+| Q04 | Confirm internal requirement drivers and applicable ATT&CK, PCI-DSS, CIS and other control versions; confirm required event fields, evidence windows, ingestion lag and clock drift thresholds, retention obligations and tier escalation. | Phase 2 |
+| Q05 | How will app owners provide sanitised evidence of onboarded sources, quality checks and last verification? Confirm report grouping, target format, and gap remediation owner/priority expectations. | Phase 2 |
+| Q06 | Approve proposed JSON Schema Draft 2020-12, global source ID allocation/retirement, per-product event IDs, application evidence fields and implementation language/tooling. | Phase 2 |
+| Q07 | Confirm which CloudTrail data/control-plane events, CloudWatch health metrics, GuardDuty findings and Kubernetes audit streams are required and available. Which services need paired-source mappings? | Phase 2 |
+
+## Governance and sanitisation
+
+| ID | Question | Needed by |
+| --- | --- | --- |
+| Q08 | Identify actual GitHub teams, CODEOWNERS, branch protection/ruleset permissions and plan support. Confirm security incident reporting contact and approved review path. | Phase 3 |
+| Q09 | Which repository and CI secret scanners and secure configuration mechanisms are approved? Verify deterministic detector coverage and no-bypass branch protections. | Phases 3–4 |
+| Q10 | Approve network values beyond the documentation IPv4 ranges, including any IPv6, synthetic single-label host patterns and reserved domains. Confirm organisation term rules and entity types for mortgage context. | Phase 4 |
+| Q11 | Confirm approved external storage, mapping/key access, correlation scope, retention and incident response for pseudonymisation; confirm timestamp transformation and sanitiser formats. | Phase 4 |
+| Q12 | Name the security exception approver(s) and confirm expiry, compensation and red-team acceptance cases for the fail-closed gate. | Phase 4 |
+
+## Provider verification and licensing
+
+| ID | Question | Needed by |
+| --- | --- | --- |
+| Q13 | UNVERIFIED: selected Splunk data-file licence scope and notices. Legal/OSS must confirm that intended copying, derivatives and distribution align with the existing root GPL v3 project licence. | Phase 5 |
+| Q14 | UNVERIFIED: Elastic integration raw log and expected-output fixture licences, any path-specific notices and third-party rights for the selected sample paths, and compatibility with root GPL v3. Confirm whether to vendor, use approved private internal use with attribution, or use reference-only metadata. | Phase 5 |
+| Q15 | UNVERIFIED: exact mortgage-stack fixture availability, selected payload safety, byte size thresholds and relevance for each provider. Confirm the allowlisted Tier 1/2 subset; verify all candidates at the pinned revision. | Phase 5 |
+| Q16 | UNVERIFIED: independent recency of excluded OTRF Mordor / Security-Datasets and the original date of the user's finding. Out of scope per user brief, recorded on 2026-12-21. Confirm the original date only if needed for future review. | On reconsideration |
+| Q17 | Confirm provider folder names, sync schedule, freshness/evidence thresholds and human reviewer ownership. Reverify upstream heads and manifest variants when the adapters are implemented. | Phase 5 |
+
+## Scenarios and SIEM bindings
+
+| ID | Question | Needed by |
+| --- | --- | --- |
+| Q18 | Confirm approved Splunk test environment, ingestion path and field mappings, expected detection labels, parser acceptance fields and sanitised evidence approach. | Phase 6 |
+| Q19 | Confirm Atomic Red Team and Stratus Red Team pinned release compatibility, permitted lab execution targets and credentials/cleanup, plus actual event outcomes for the Windows and cross-layer examples. No emulation has been executed. | Phase 6 |
+| Q20 | Confirm the timing window, allowable repeat overlap, binding syntax, correlation assertions and own sample ID variants needed for each scenario. Establish which linking fields actually exist in different products. | Phase 6 |
+
+## Recorded assumptions for Phase 1
+
+- The repository is private as described by the user. Settings and named owner/reviewer teams were not verified. The existing root GPL v3 licence is retained, with separate upstream attribution subject to review.
+- The current gate authorises documentation and scaffolding. Machine-readable model/catalog/app/YAML contracts, actual tools, CODEOWNERS, the PR template and workflows will be created in their respective later phases. Workflow directories are reserved for Phase 3.
+- Directory scaffolding is tracked via .gitkeep, with named provider directories proposed as splunk-attack-data and elastic-integrations. A local .gitignore covers common workspace artifacts and generated reports; sensitive working files must reside outside the checkout.
+- The mortgage stack is the fictional architecture from the brief. Additional identity, network, CI/CD, compute, Config, security tooling and SaaS entries are discovery candidates, not statements about the estate. Product logs, standards references, tiers, owner roles, statuses and numeric quality thresholds in example tables/YAML are illustrative and require verification/approval.
+- Catalog source IDs are proposed to be globally unique, fixed-prefix and positive ordinals padded to at least two digits, with no reuse. Event IDs are scoped by product. Published IDs, approved exclusions and pairs require review.
+- Coverage reporting is proposed at component/source/target granularity, with onboarded, partial, missing, unknown and approved not_applicable statuses. Unmapped products and missing/expired evidence remain visible. Proposed coverage uses all applicable catalog rows in the denominator.
+- Proposed contract choices include lowercase slugs, named field/event references, one manifest per format directory with samples entries, Draft 2020-12 schemas, semantic lint, and repository-relative paths. The examples describe design only.
+- Provider snapshots use exact approved whole files; atomic extraction and sanitisation occur in the own zone. The project sample manifest follows the requested names and translates the observed upstream Splunk keys.
+- Proposed timing includes scenario-start-relative offsets, deterministic repeats and named field correlations; illustrative producer capabilities and synthetic hostnames/identities require validation.
+- Monthly provider review and 90-day evidence review targets, plus example lag/clock targets, are provisional. Final thresholds, storage arrangements, reviewer roles, exact scanners and testing tools await owner approval.
+- Licence and provider facts were checked against pinned upstream sources on 2026-12-21. OTRF exclusion is the user's finding. Its original date and independent recency are unverified. No dataset or executable test was imported or executed.
+
+## Review log
+
+- 2026-12-21 — Phase 1 checked both provider default-branch heads, licence files, real Splunk dataset template and manifest, Elastic package/stream manifests and file layouts, and current Attack Flow, Atomic Red Team and Stratus Red Team sources. Findings and pinned references are in [datasets](04-datasets-and-vendoring.md) and [scenarios](06-scenarios.md). Phase 1 documentation and consistency review complete; pending explicit Phase 1 approval.

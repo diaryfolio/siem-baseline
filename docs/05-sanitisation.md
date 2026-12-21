@@ -1,0 +1,66 @@
+# Sanitisation
+
+Sanitisation is a mandatory, fail-closed deterministic gate for sample and scenario content. AI-assisted review may flag suspicious text for humans; its output cannot pass, waive or replace a required control.
+
+## Threat model
+
+Mortgage applications handle identity, contact and financial information. Logs may contain customer names, identifiers, addresses, income or bank details, application/loan IDs, documents, internal account numbers, session or authentication tokens, query text and request payloads. Infrastructure events may expose internal hosts/IPs, namespaces, tenant or cloud account IDs, network topology, certificate details and service usernames. Credential leakage enables unauthorised access, and correlated records may identify individuals even after direct identifiers are removed.
+
+Risk arises during capture, preprocessing, agent review, Git commits, pull requests, CI logs or artifacts, vendoring, generated reports and replay. Git history and copied artifacts can retain material after a file is removed. Production raw logs and reversible maps stay in approved external storage. Source material containing real identifiers never enters the working tree or external AI or scanning services. Public upstream fixtures are also untrusted until reviewed.
+
+## Layered controls
+
+| Stage | Control and failure handling |
+| --- | --- |
+| External workspace | Use approved isolated storage for raw material and mappings. Restrict access to authorised operators. |
+| Local preparation | Run the deterministic sanitiser, review substitutions and test parsing before copying outputs to the repository. Local pre-commit checks mirror required deterministic checks. |
+| Push | Enable GitHub secret scanning and push protection for supported secret patterns and custom patterns; security owns findings and configuration that prevents bypass of the required gates. |
+| Pull request | Require schema/lint, whole-repo secrets, strict sanitisation, integrity, provenance and visible freshness results. Source errors and missing policy fail closed for gated zones. |
+| Merge | Protect main, require CODEOWNERS and appropriate security reviewers, required blocking checks, prohibit direct pushes and admin bypass. |
+| Review | AI/Copilot review is advisory, operates only on eligible sanitised content, and may raise further questions. |
+| Scheduled operation | Rescan all versioned files and reviewed evidence on a schedule, using current rules, with redacted findings and security escalation. |
+
+These are target controls for Phases 3–5. Until the guardrails are in place, sample imports and scenarios remain gated. See [governance](07-governance-and-gates.md).
+
+## Deterministic checks
+
+Apply format-aware parsing and bounded decoding of supported JSON, XML, text/syslog and any declared structured content. Check both values and keys, file names and relevant paths and metadata. Reject malformed or unsupported gated files and scanner errors, timeouts, missing policy files or unapproved binary/archive content. Do not silently skip a file because a detector cannot interpret it.
+
+- Secrets: scan the whole repository for supported formats, high-confidence credential patterns, private-key markers and configured organisation-specific patterns. Run on proposed changes and scheduled full rescans; redact findings.
+- PII and entities: recognise common email, phone, postal, account/loan and national identifier patterns, plus context-specific fields and approved dictionaries. Require schema/entity-specific review of request payloads and free text. Use deterministic rules as the gate, with any model-based entity discovery advisory.
+- Network identifiers: extract IPv4, IPv6, host names, URLs and embedded identifiers from structured and free-text data. Allowed IPs must be in documentation ranges 192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24 or explicitly approved synthetic ranges. Hostnames/domains must match reserved domains (e.g. example.com) or bounded approved synthetic patterns. Handle ports, brackets, IPv4-mapped IPv6, canonicalisation, case and trailing dots before matching. Unknown identifiers fail closed in log/scenario payloads.
+- Organisational terms: normalise case and relevant encodings before matching the denylist in org-terms.yaml and approved external rule inputs. Keep confidential names and patterns outside Git if the policy itself could expose sensitive material.
+- Provenance: require source, version/revision, applicable licence, sanitiser version/date and review evidence as defined by the zone. Own content must have sanitised=true and pass scans. The flag by itself proves nothing.
+- Per-zone policy: apply strict checks to data/own/ and scenarios/, validate vendor path/hash/approval and screen all newly selected upstream material before import. Include manifest metadata and derived records in review. Documentation and provenance may legitimately contain public project URLs or illustrative reserved values; handle these contexts with scoped validation while retaining whole-repo secret and sensitive-data requirements.
+
+Security owns policy/sanitisation/org-terms.yaml, network-allowlist.yaml, entity-rules.yaml and exceptions.yaml. Record rule versions with validation results. Keep diagnostics limited to path, rule, location and category. Avoid printing the matched content or raw file excerpts.
+
+## Pseudonymisation
+
+Use consistent, typed, collision-safe pseudonyms across correlated samples and scenarios. Define a versioned scope such as a scenario or reviewed fixture collection. Canonicalise inputs by entity type before resolving a pseudonym; the same scoped original value maps to the same synthetic value whenever it reappears. Different entities should keep distinct identifiers where equality matters. Format-preserving substitutions are appropriate when parsers depend on shape, while values must remain demonstrably synthetic. Example substitutions include a reserved documentation IP, a controlled synthetic username, and a reserved domain.
+
+Use a deterministic keyed derivation or explicitly maintained lookup with collision checks. The key and mapping table are sensitive assets in approved external storage. Do not use unkeyed hashes of low-entropy identifiers or include reversible material in the manifest. For the transformation, retain the non-sensitive algorithm/rule version and run date alongside the required source provenance. Scope identifiers deliberately to limit linkage across unrelated data sets. Security must approve scope, storage, retention and access management.
+
+Preserve parser-relevant field types, outcome and event semantics. Shift timestamps within a sequence using one offset and preserve relative timing when meaningful; remove unrelated embedded original dates and values safely. Remove sensitive payloads that have no required semantics; preserve correlation using synthetic equivalents where required. Validate that repeated IDs still match across records after transformation, no unsafe content remains, and the sample still parses.
+
+```mermaid
+flowchart LR
+  Raw["Raw input in approved external workspace"] --> Transform["Local typed substitutions"]
+  Map["External protected mapping/key"] <--> Transform
+  Transform --> Checks["Deterministic scan + parser checks"]
+  Checks -->|pass| Own["Reviewed data/own/"]
+  Checks -->|fail or error| Reject["Quarantine outside checkout"]
+  Own --> CI["Strict CI and human review"]
+```
+
+## Exceptions and incident handling
+
+An exception is narrow, documented and time-limited. It can address a demonstrated synthetic false positive or parsing ambiguity. It cannot authorise real secrets, customer data or other prohibited real identifiers. The submitter proposes the precise rule, file/field scope, reason, compensating checks, reviewer and expiry. Security approves in advance, and a reviewed change to exceptions.yaml records the approver and rationale. Exceptions must be machine-validated, reported and rescanned at expiry. Broad patterns, expired exceptions or missing approvals fail closed.
+
+If a prohibited value reaches Git or an artifact, stop the workflow, handle the exposure through the security incident process and coordinate revocation/removal. Keep incident details and affected contents in approved internal systems. See [SECURITY.md](../SECURITY.md).
+
+## Known limits and acceptance
+
+Scanners may miss obfuscation, new credential formats, unstructured entities or logically identifying combinations of otherwise harmless fields. Pseudonyms and timing may still leak relationships. False positives can occur in synthetic data or public metadata. Automated checks supplement human review, synthetic generation and data minimisation.
+
+The Phase 4 gate requires a red-team test using seeded fake credentials and PII, disallowed network identifiers, missing policies, invalid files, expired exceptions and scanner failures. Every prohibited or unprocessable case must block the gate, clean fixtures must pass, and a correlated multi-record fixture must retain intended equivalence and parseability. Do not stage actual production or customer material for testing.

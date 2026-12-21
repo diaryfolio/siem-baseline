@@ -1,0 +1,76 @@
+# Roadmap and approval gates
+
+Each phase requires explicit user approval before work on the next phase begins. Track the phase list, verify the deliverable through its normal entry point, reread the relevant docs and ADRs for contradictions and report assumptions and open questions at each gate.
+
+## Phase 1 — Documentation and instructions
+
+Status: complete on 2026-12-21; approval pending.
+
+- [x] Write docs/00 through docs/09 in full.
+- [x] Write ADRs 0001 through 0011 and the two Mermaid diagrams.
+- [x] Create AGENTS.md, CLAUDE.md, SECURITY.md, README.md, NOTICE and LICENSES/ placeholder.
+- [x] Establish directory placeholders and .gitignore.
+- [x] Check licence and provider facts against primary sources, with dated findings and explicit UNVERIFIED items where needed.
+- [x] Record unresolved decisions and assumptions.
+- [x] Finish the consistency and deliverable verification.
+
+Verification on 2026-12-21: checked the requested paths and ADR numbering, local Markdown links and fences, YAML example syntax, Git ignore rules and phase scope. Re-read the documentation and ADRs for consistency with the brief.
+
+Definition of done: the design, decisions and repository skeleton are ready to review. The phase contains no implemented tooling, CI workflow, catalog records or sample payloads. Gate: explicit user approval to start Phase 2.
+
+## Phase 2 — Model, catalog and gap report
+
+Status: pending approval.
+
+- [ ] Finalise schemas and model/domains.yaml, layers.yaml, crosscutting.yaml and tiers.yaml.
+- [ ] Start with D3 (L4–L6). Verify product versions, documentation sources, event availability, drivers and owner roles. Author baseline and event registries for Node.js, React/Java service application audit as appropriate, Tomcat, MongoDB and Oracle.
+- [ ] Extend the first mortgage catalog increment to Kubernetes audit, AWS CloudTrail, CloudWatch and GuardDuty and the message-broker placeholder, including applicable paired sources. Record unsupported or unresolved sources.
+- [ ] Create apps/mortgage-app.yaml, with evidence or explicit unknown/unmapped statuses for all relevant components.
+- [ ] Implement schema validation and the gap-report tool. Produce the first report in reports/ and validate classification, tier, paired sources and coverage calculations.
+
+Definition of done: the approved taxonomy is machine-readable; required baseline events and app evidence resolve; the gap report surfaces missing, partial, unknown and unresolved applicability with owner and priority. Gate: user reviews and approves the first gap report before Phase 3.
+
+## Phase 3 — Governance guardrails
+
+Status: pending approval.
+
+- [ ] Confirm ownership, GitHub settings availability and security reporting contacts.
+- [ ] Add .github/CODEOWNERS and pull_request_template.md with sanitisation attestation.
+- [ ] Document/configure main branch protection, required reviews/checks and no admin bypass.
+- [ ] Enable secret scanning/push protection and schema/lint CI workflow; document verification commands.
+
+Definition of done: core PR policy and deterministic secret/schema checks work, with branch protections verified and security-owned changes reviewed. Gate: user approval.
+
+## Phase 4 — Sanitiser and strict gate
+
+Status: pending approval.
+
+- [ ] Confirm entity rules, disallowed terms, allowlisted synthetic network ranges/hostnames and external mapping-store policy.
+- [ ] Implement local deterministic sanitiser, consistent pseudonymisation, pre-commit and strict required CI gate.
+- [ ] Add policy/sanitisation files and exceptions workflow, scheduled rescan and redacted diagnostics.
+- [ ] Run red-team tests with seeded synthetic secrets, PII, disallowed identifiers and forced scanner failures; prove clean compatible records and correlated pseudonyms.
+
+Definition of done: fail-closed strict controls are operational and the documented red-team checks pass. Gate: user approval and successful red-team validation.
+
+## Phase 5 — Vendor sync
+
+Status: pending approval and licence review.
+
+- [ ] Obtain legal/OSS approval of pinned licence scope, compatibility and any fallback in docs/04.
+- [ ] Implement provider adapters and approved mortgage-stack allowlist for Tier 1 and 2 items.
+- [ ] Add vendor.lock.yaml, immutable retained upstream bytes, mapped source IDs and attribution/licence files.
+- [ ] Implement scheduled diff PR and reviewed changes, integrity checks, provenance and non-blocking freshness policy.
+
+Definition of done: approved provider files reproduce from pinned revisions, unsafe or unlicensed files are rejected, and the next sync is a human-reviewed diff PR without auto-merge. Gate: user approval.
+
+## Phase 6 — Samples, bindings and scenarios
+
+Status: pending approval.
+
+- [ ] Create reviewed synthetic/sanitised atomic samples and manifests under data/own/.
+- [ ] Create Splunk bindings first, with parser and field acceptance checks.
+- [ ] Implement thin scenario renderer/replay adapters and benign, adversarial and cross-layer scenarios, reusing external tools as appropriate.
+- [ ] Validate sanitisation, own-only sample references, stable correlation, timing and expected outcomes.
+- [ ] Use validated SIEM evidence to update the mortgage app gap report; document findings. Add Elastic or Sentinel bindings only when approved and needed.
+
+Definition of done: representative Tier 1/2 mortgage sources have safe fixture and validation coverage; the team can reproduce parsing, collection and scenario expectations in an authorised test environment. Gate: user reviews the completed validation results and approves any further expansion.

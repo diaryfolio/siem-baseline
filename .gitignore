@@ -1,0 +1,48 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local environments, credentials and private keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.aws/
+.azure/
+.kube/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+node_modules/
+build/
+dist/
+
+# Local scratch space. Sensitive working files belong outside the checkout.
+.local/
+/scratch/
+/tmp/
+/raw/
+/captures/
+/unsanitised/
+/unsanitized/
+pseudonymisation-map*
+pseudonymization-map*
+
+# Sanitised log fixtures are versioned in later phases. Keep log extensions trackable.
+
+# Generated reports (retain the directory placeholder).
+/reports/*
+!/reports/.gitkeep

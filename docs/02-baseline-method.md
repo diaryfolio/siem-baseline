@@ -53,11 +53,24 @@ The proposed report includes the app and evidence date, instance/source ID, prod
 
 For example, if a SaaS identity provider has an evidenced L01 authentication source and a required L12 supplier-support audit source with confirmed absence, count one onboarded assessment under D1 and one missing assessment under D6. The supplier dependency view displays both rows, and the overall coverage denominator includes only those two assessments.
 
+## AI-enabled application examples
+
+For applications that use model inference or AI agents, assess the AI-specific producing streams and their functional dependencies. The examples below are candidate requirements for a separate AI-enabled application, subject to product capabilities and requirement-driver review.
+
+| Layer | Example source candidate | Minimum security-relevant events | Illustrative tier and owner |
+| --- | --- | --- | --- |
+| L13 | Model gateway or inference audit | Invocation outcomes, model-policy/guardrail decisions, security-relevant usage or quota events, model selection or policy changes | Tier 1 · AI platform owner |
+| L14 | Agent runtime or MCP/tool gateway audit | Tool/resource invocation and outcome, delegated actor, authorization and approval/denial, tool configuration/permission changes | Tier 1 · Agent platform owner |
+| L01 | Identity or secrets system supporting the AI service | Credential lifecycle changes and authentication/validation outcomes | Tier 1 · Identity owner |
+| L12 | External AI provider security streams, if supplied | Supplier-specific notification, integration changes and vendor support access | Tier 2 · Service/supplier owner |
+
+Tier values are illustrative and depend on the actual requirement driver. Assess one source per producing stream, record supplier links for externally hosted services, and keep prompts and tool contents out of raw repository data.
+
 ## Mortgage app worked example
 
 ![Illustrative mortgage application stack with the React, Node.js, Java/Tomcat, MongoDB and Oracle components mapped to layers and AWS/Kubernetes foundations](diagrams/mortgage-stack.svg)
 
-This fictional mortgage stack is one example of the application-agnostic model. The following rows demonstrate candidate product requirements and application-specific coverage statuses. Product-version capabilities, applicable standards, owners and collection thresholds need confirmation in Phase 2. The first catalog increment focuses on D3, with reusable product baselines that can support other applications.
+This fictional mortgage stack is one example of the application-agnostic model. The following rows demonstrate candidate product requirements and application-specific coverage statuses. Product-version capabilities, applicable standards, owners and collection thresholds need confirmation in Phase 2. The first catalog increment focuses on D3, with reusable product baselines that can support other applications. This example makes no assumption about deployed AI or MCP components; assess D7 where an application has applicable producers or unresolved AI discovery.
 
 | Layer | Component / source candidate | Minimum security events | Tier | Owner role | Proposed driver | Illustrative RHS status |
 | --- | --- | --- | --- | --- | --- | --- |

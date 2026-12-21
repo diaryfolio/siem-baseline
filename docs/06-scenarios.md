@@ -34,7 +34,7 @@ Pin tool releases/revisions and test identifiers during Phase 6, verify prerequi
 | id, name, type | Stable scenario identifier, title and one of benign, adversarial, cross-layer |
 | attack | Optional ATT&CK technique IDs describing the scenario’s intended behaviour |
 | attack_flow | Optional pinned URL to an Attack Flow narrative |
-| layers | Registered layer or cross-cutting IDs and relevant security context covered by the narrative. Each actual source retains its single producer-layer or cross-cutting classification. L01–L12 and X1–X3 are the active taxonomy identifiers. |
+| layers | Registered layer or cross-cutting IDs and relevant security context covered by the narrative. Each actual source retains its single producer-layer or cross-cutting classification. L01–L14 and X1–X3 are the active taxonomy identifiers. |
 | bindings | Typed, synthetic variables reused across relevant steps (e.g., user, source IP, host, session ID, target account). |
 | steps | Ordered entries with t (offset from scenario start), exactly one backend, optional repeat and every. |
 | expect | Expected detection labels, absent detections, event identities/counts and required fields; correlation assertions when applicable. |
@@ -197,6 +197,18 @@ The following are prospective, application-agnostic validation examples for the 
 | Unexpected vendor support access to a SaaS-backed application | L12 supplier-specific access event, relevant L01 authentication or L04 application audit, with shared synthetic supplier/session identifiers where correlation is supported |
 
 A supplier relationship links the application's relevant streams for D6 reporting. Scenario assertions correlate reviewed events using those bindings while coverage results remain attached to their individual catalog source IDs. Use synthetic or approved owned inputs for supplier-specific scenarios; verify actual field availability before asserting linkage.
+
+## AI and agent/MCP scenario candidates
+
+For applications with AI producers, the following illustrate future validation targets after the required catalog sources and fields have been verified and the scenario phase is approved.
+
+| Behaviour to validate | Producing layers and expected evidence |
+| --- | --- |
+| Unexpected AI inference volume or quota abuse | L13 model invocation and usage/limit decisions with synthetic actor/request correlation and numeric token counts; relevant L01 credential audit where available |
+| Agent attempts a tool action outside its permitted scope | L13 correlated model request, L14 agent/MCP tool authorization or approval denial, and relevant functional-layer evidence where applicable |
+| Third-party AI integration or model trust-policy change | L14 MCP/tool configuration or trust decision, L11 model/artifact integrity event and L12 supplier-specific event only where those independent producers emit relevant observations |
+
+Keep the sample sequence focused on metadata and synthetic policy outcomes. A denied tool call should have an expected denial and no associated successful downstream action within the defined evaluation window; validate the applicable evidence rather than assuming unseen activity was prevented. No raw prompt, actual access token, tool argument or response payload is required for the design illustration.
 
 ## Evaluation and lifecycle
 

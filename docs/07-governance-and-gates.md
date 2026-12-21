@@ -1,6 +1,6 @@
 # Governance and gates
 
-The user approves each phase, and maintainers own repository stewardship. Security architecture owns the logging model and requirements. Security owns sensitive-data controls and their policy files. App and product owners own inventory and evidence, including supplier relationships and the responsible service owner for external dependencies. SIEM platform owners own bindings and collection validation. Named GitHub teams and reviewers will be confirmed before CODEOWNERS is created in Phase 3.
+The user approves each phase, and maintainers own repository stewardship. Security architecture owns the logging model and requirements. Security owns sensitive-data controls and their policy files. App and product owners own inventory and evidence, including supplier relationships and the responsible service owner for external dependencies, and model/agent platform owners for applicable AI components. SIEM platform owners own bindings and collection validation. Named GitHub teams and reviewers will be confirmed before CODEOWNERS is created in Phase 3.
 
 ## Directory zones
 
@@ -30,7 +30,7 @@ Enforce checks when their phase delivers the corresponding control (schema and s
 5. **Provenance.** Require source, licence, sanitiser version and date for owned samples and scenario definitions, including their referenced inputs, plus provider-specific source, revision, hash, licence and review evidence for vendor material. Reject missing required fields.
 6. **Freshness.** Warn on overdue evidence, upstream review or policy dates according to policy/freshness.yaml. This check is informational/non-blocking; expired sanitisation exceptions still fail the strict gate.
 
-Review adverse examples that exercise each gate. Verify that a supplier view links existing source coverage rows without adding duplicate items to the reported domain or overall totals. AI/Copilot review remains advisory.
+Review adverse examples that exercise each gate, including representative credential-bearing and sensitive AI/MCP payloads constructed entirely from synthetic values. Verify that a supplier view links existing source coverage rows without adding duplicate items to the reported domain or overall totals. AI/Copilot review remains advisory.
 
 ## Review and merge flow
 

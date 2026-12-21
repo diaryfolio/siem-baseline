@@ -14,6 +14,7 @@ flowchart LR
     D4["D4 Platform & infra"]
     D5["D5 Software delivery"]
     D6["D6 Supply chain & third parties"]
+    D7["D7 AI & agentic systems"]
   end
   subgraph L["Layers"]
     direction TB
@@ -29,6 +30,8 @@ flowchart LR
     L10["L10 Development & delivery pipeline"]
     L11["L11 Dependencies & artifact integrity"]
     L12["L12 SaaS & third-party services"]
+    L13["L13 AI models & inference"]
+    L14["L14 Agent orchestration & tool access"]
   end
   subgraph X["Cross-cutting band · all layers"]
     direction TB
@@ -48,6 +51,8 @@ flowchart LR
   D5 --> L10
   D6 --> L11
   D6 --> L12
+  D7 --> L13
+  D7 --> L14
   L ~~~ X
   style X fill:#e9f3fa,stroke:#43749c
 ```

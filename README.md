@@ -8,9 +8,9 @@ The initial worked example is a fictional mortgage application using React, Node
 
 ## Security logging taxonomy
 
-The current design has six domains, twelve producing layers (L01–L12) and three cross-cutting categories (X1–X3). D6 covers supply chain and third parties, with related functional-layer coverage linked for each SaaS or supplier dependency.
+The current design has seven domains, fourteen producing layers (L01–L14) and three cross-cutting categories (X1–X3). D6 covers supply chain and third parties, with related functional-layer coverage linked for each SaaS or supplier dependency. D7 covers AI models, inference, agents and tool integrations where applicable.
 
-![Security logging taxonomy with domains, layers L01–L12 and cross-cutting controls](docs/diagrams/layer-model.svg)
+![Security logging taxonomy with domains, layers L01–L14 and cross-cutting controls](docs/diagrams/layer-model.svg)
 
 ## Getting started
 

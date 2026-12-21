@@ -17,9 +17,9 @@ The first deliverable is a baseline catalog, an application mapping and a gap re
 
 ## Scope and non-goals
 
-The catalog covers identity, edge/network, application/data, platform/infrastructure, software delivery and supply chain & third parties domains plus cross-cutting time, health and tooling. Model each deployed component and resolve the sources it produces or relies on. Require minimum event types and evidence of usable collection for each applicable baseline item.
+The catalog covers identity, edge/network, application/data, platform/infrastructure, software delivery, supply chain & third parties, and AI & agentic systems domains plus cross-cutting time, health and tooling. Model each deployed component and resolve the sources it produces or relies on. Require minimum event types and evidence of usable collection for each applicable baseline item.
 
-The catalog describes reusable products, producing sources and security events. Software delivery and supply chain & third parties have independent domains and coverage roll-ups. The latter covers dependency/artifact integrity and supplier-specific SaaS and third-party activity; related functional-layer coverage is linked to each external dependency. Each application has its own mapping and evidence under apps/. An application can select any combination of registered products, versions and applicable layers. The gap-report mechanism evaluates the selected mapping and handles unresolved products or applicability as discovery findings.
+The catalog describes reusable products, producing sources and security events. Software delivery and supply chain & third parties have independent domains and coverage roll-ups. The latter covers dependency/artifact integrity and supplier-specific SaaS and third-party activity; related functional-layer coverage is linked to each external dependency. D7 covers AI-specific model/inference and agent/tool-access audit streams. Conventional authentication, infrastructure, data-access and supplier-specific streams retain their own producing layers. Each application has its own mapping and evidence under apps/. An application can select any combination of registered products, versions and applicable layers. The gap-report mechanism evaluates the selected mapping and handles unresolved products or applicability as discovery findings.
 
 The first worked example is a fictional mortgage web application with a React frontend, Node.js and Java/Tomcat services, MongoDB and Oracle databases, hosted on Kubernetes on AWS. Surrounding identity, network, delivery, artifact integrity, SaaS/third-party services and security tooling are discovery items for this example. Its component choices guide the initial catalog increment; subsequent applications can reuse existing product baselines and extend the catalog with other products.
 
@@ -49,8 +49,8 @@ The catalog is the left-hand side of the coverage calculation. The right-hand si
 
 | Term | Meaning |
 | --- | --- |
-| Domain | Management grouping of related layers (D1–D6). |
-| Layer | Technical producing system category (L01–L12). |
+| Domain | Management grouping of related layers (D1–D7). |
+| Layer | Technical producing system category (L01–L14). |
 | Cross-cutting | Independent category applicable across layers (X1–X3). |
 | Log source | A distinct stream or producer-defined family of logs with a stable ID. |
 | Baseline item | Required source with minimum events, tier, accountable owner and requirement driver. |
@@ -62,6 +62,8 @@ The catalog is the left-hand side of the coverage calculation. The right-hand si
 | Atomic sample | A small, traceable, sanitised log example representing one event. |
 | Scenario | A time-ordered set of events or emulation actions with expectations and correlated bindings. |
 | Supplier relationship | Application-specific linkage to an external service or dependency, including relevant functional-layer and supplier-specific coverage. |
+| MCP | Model Context Protocol, an interface for accessing tools, resources and prompts. Classify dedicated agent/tool audit under L14. |
+| Model tokens | Numeric model input/output usage units. Credential tokens grant access and are confidential secrets; their lifecycle and validation audit belong with the relevant identity producer. |
 | Vendor zone | Immutable, reviewed snapshots of selected upstream dataset files. |
 | Own zone | Project-controlled synthetic or sanitised samples with provenance. |
 

@@ -4,7 +4,7 @@ This is the proposed contract for Phase 2 and later schemas. YAML snippets are f
 
 ## Common rules
 
-Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer and cross-cutting IDs registered in the model. Currently L01–L12 and X1–X3 are defined; X4 is retired and reserved. Each app assessment resolves its product ID, source ID and component ID and is scoped to its selected collection target. A source belongs to exactly one producing layer or cross-cutting category.
+Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer and cross-cutting IDs registered in the model. Currently L01–L14 and X1–X3 are defined; X4 is retired and reserved. Each app assessment resolves its product ID, source ID and component ID and is scoped to its selected collection target. A source belongs to exactly one producing layer or cross-cutting category.
 
 Keep the taxonomy, product and event catalogs, sample manifests, SIEM bindings and validation contracts application-agnostic. Product and source IDs are shared across applications. Each application mapping selects its own components, applicable product sources and collection evidence. Schemas and report tooling accept any valid application mapping and derive results from its registered products and source IDs.
 
@@ -35,8 +35,8 @@ Each log source is associated with exactly one registered layer or one cross-cut
 
 | File | Required fields per entry |
 | --- | --- |
-| model/domains.yaml | id (D1–D6), name, full_name |
-| model/layers.yaml | id (L01–L12), name, domain (domain ID), description |
+| model/domains.yaml | id (D1–D7), name, full_name |
+| model/layers.yaml | id (L01–L14), name, domain (domain ID), description |
 | model/crosscutting.yaml | id (X1–X3), name, description |
 | model/tiers.yaml | id (integer 1–3), name, description |
 
@@ -47,6 +47,7 @@ domains:
   - {id: D3, name: "App & data", full_name: "Application & data"}
   - {id: D5, name: Software delivery, full_name: Software delivery}
   - {id: D6, name: "Supply chain & third parties", full_name: "Supply chain & third parties"}
+  - {id: D7, name: "AI & agentic systems", full_name: "AI & agentic systems"}
 ```
 
 ```yaml
@@ -55,6 +56,8 @@ layers:
   - {id: L10, name: "Development & delivery pipeline", domain: D5, description: Source control and pipeline audit}
   - {id: L11, name: "Dependencies & artifact integrity", domain: D6, description: Dependency provenance and artifact trust audit}
   - {id: L12, name: "SaaS & third-party services", domain: D6, description: Supplier-specific security and integration audit}
+  - {id: L13, name: "AI models & inference", domain: D7, description: Model invocation and inference security audit}
+  - {id: L14, name: "Agent orchestration & tool access", domain: D7, description: Agent and MCP/tool interaction audit}
 ```
 
 ```yaml
@@ -88,7 +91,7 @@ references: ["https://example.com/product-docs"]
 
 Path: `catalog/products/<vendor>/<product>/baseline.yaml`.
 
-Each source is a row with id (source ID), name, layer (L01–L12 or X1–X3), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale and version or review date), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings. MITRE ATT&CK may be one requirement driver (for example a reviewed Data Component ID, technique ID or Detection Strategy ID). The baseline already links to the relevant event registry entries through must_have_events, so it can derive their event-level mappings.
+Each source is a row with id (source ID), name, layer (L01–L14 or X1–X3), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale and version or review date), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings. MITRE ATT&CK may be one requirement driver (for example a reviewed Data Component ID, technique ID or Detection Strategy ID). The baseline already links to the relevant event registry entries through must_have_events, so it can derive their event-level mappings.
 
 ```yaml
 product: example.web-api
@@ -117,7 +120,7 @@ sources:
     applicability: When the application processes authentication
 ```
 
-The numeric thresholds and policy reference are illustrative and require approval before any real catalog entry uses them.
+The numeric thresholds and policy reference are illustrative and require approval before any real catalog entry uses them. AI model and agent/MCP products use the same baseline and event contract. Required fields may include safe model, agent, run, tool and correlation identifiers, policy/approval outcomes and numeric model input/output counts where needed. Credential values and production prompts, completions or tool payloads are prohibited repository content; use reviewed metadata or independently generated synthetic equivalents.
 
 ## Events registry
 
@@ -376,7 +379,7 @@ components:
     owner: Identity owner
 ```
 
-Once resolved, its identity audit belongs in L01 and any independently available supplier-specific security stream belongs in L12. The application mapping connects both to the supplier relationship.
+Once resolved, its identity audit belongs in L01 and any independently available supplier-specific security stream belongs in L12. The application mapping connects both to the supplier relationship. An externally hosted AI service uses the same supplier relationship model and can reference separate L13 inference and L14 agent/tool streams where available.
 
 ### Reuse across applications
 

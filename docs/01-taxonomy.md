@@ -20,6 +20,8 @@ The authoritative taxonomy has three levels, Domain → Layer → Log source, an
 | D5 Software delivery | L10 Development & delivery pipeline | Source control, CI/CD, IaC workflows, release and deployment approvals |
 | D6 Supply chain & third parties | L11 Dependencies & artifact integrity | Dependency and package provenance, SBOM and attestation events, artifact signing and integrity verification |
 | D6 Supply chain & third parties | L12 SaaS & third-party services | Supplier-specific access and integration audit, vendor support activity, provider security notifications and third-party trust decisions |
+| D7 AI & agentic systems | L13 AI models & inference | Model gateways and serving endpoints, inference security audit, model policy decisions and security-relevant usage/quota outcomes |
+| D7 AI & agentic systems | L14 Agent orchestration & tool access | Agent runtimes, tool gateways, MCP hosts/clients/servers, delegated actions, resource access, approvals and tool-policy decisions |
 
 ## Cross-cutting band
 
@@ -35,7 +37,7 @@ See the [layer diagram](diagrams/layer-model.md).
 
 ## Stable source identifiers
 
-Layer IDs use an uppercase L followed by exactly two decimal digits, from L01 to L99. The current layers are L01 through L12, and a future layer is allocated the next ID, such as L13. This preserves ascending order in ordinary text sorting. Current domain IDs are D1–D6, and active cross-cutting IDs are X1–X3. The former X4 External category is retired following the move of supplier-specific telemetry into D6/L12; reserve its identifier against reuse.
+Layer IDs use an uppercase L followed by exactly two decimal digits, from L01 to L99. The current layers are L01 through L14, and a future layer is allocated the next ID, such as L15. This preserves ascending order in ordinary text sorting. Current domain IDs are D1–D7, and active cross-cutting IDs are X1–X3. The former X4 External category is retired following the move of supplier-specific telemetry into D6/L12; reserve its identifier against reuse.
 
 A log-source ID uses its full layer or cross-cutting prefix, a dot and a positive sequence number padded to at least two digits, for example L04.03 or X2.01. Allocate IDs centrally in the catalog, unique across all products. A layer ID determines the domain through the model. Cross-cutting IDs determine their independent category. Never encode vendor, SIEM or tier in the ID, and preserve a retired ID against reuse. Logically identical sources across application instances share their catalog ID. Product variants with different required streams have distinct IDs.
 
@@ -114,6 +116,53 @@ flowchart TB
   L -. "Linked functional coverage" .-> Review
   L12 --> Review
 ```
+
+## AI models, agents and MCP
+
+D7 AI & agentic systems gives management an independent coverage view for AI-specific security decisions and delegated actions. Apply it when the application uses such producers. Conventional application auditing continues to resolve to the existing functional layers. AI-enabled products may emit distinct model, agent, infrastructure, identity and supplier audit streams.
+
+| Layer | Primary question | Candidate security events and fields |
+| --- | --- | --- |
+| L13 AI models & inference | Who accessed which model, what security policy was evaluated, and what was the outcome? | Model invocation allowed/denied, model or endpoint selection, model-policy/guardrail changes and outcomes, prompt-risk or output-policy alerts, unusual usage and quota decisions. Capture safe request/actor correlation, model ID, outcome, policy result, and numeric input/output token counts where relevant and available. |
+| L14 Agent orchestration & tool access | Which agent invoked which tool or resource, under whose authority, and with what effect? | Agent run lifecycle, tool discovery and invocation, MCP resource/prompt retrieval, delegated-action authorization, approval or denial, tool permission/configuration changes and execution outcome. Capture safe agent/run/actor IDs, MCP server/tool identifiers, action class, policy/approval outcome, destination category and correlation IDs. |
+
+These are proposed observables. Verify actual vendor, model gateway, AI runtime, MCP host/server and protocol instrumentation capabilities before authoring product baselines.
+
+### Token terminology and producer boundaries
+
+Credential tokens and API keys grant access. Numeric model token counts measure inference usage. Treat credential values as secrets; collect relevant issuance, rotation, revocation and validation outcomes from their identity or secrets producer, never the actual credential values. Model usage counts and limit decisions from the inference producer belong in L13 when required by a security driver (for example, investigating unexpected use or quota abuse).
+
+MCP defines tool, resource and prompt interactions and an authorization mechanism for supported transports. Collect available protocol/action metadata, tool-policy and approval decisions in L14; identity-token validation events from a distinct authorization producer retain L01. Discover the relevant tool and resource activity by the actual implementation without assuming all protocol implementations expose the same audit logs.
+
+Primary-source protocol terminology was checked on 2026-12-21 against the [MCP 2026-07-28 server overview](https://modelcontextprotocol.io/specification/2026-07-28/server/index), [tools specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) and [authorization specification](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization). As an example of separate model usage metrics, the [OpenAI API reference](https://developers.openai.com/api/reference/python/resources/responses/methods/create) describes numeric input and output token usage. Product-specific log and field availability remains to be verified during catalog authoring.
+
+| Producing stream or relationship | Classification |
+| --- | --- |
+| AI API key/credential issuance, rotation, revocation or MCP OAuth token validation by an identity or secrets system | L01 Identity & access |
+| Generic API gateway access, WAF decisions or transport-level request limits | L02 Edge & perimeter |
+| Application business audit or database/vector-store query/access audit | L04 Application or L06 Data, respectively |
+| Cloud AI resource-management API audit or underlying orchestration/runtime audit | L09 Cloud control plane or L07/L08, by producer |
+| Model artifact signing, verification or provenance audit | L11 Dependencies & artifact integrity |
+| External AI provider relationship and supplier-specific security notification or support-access stream | D6 supplier view; L12 for the distinct supplier-specific stream |
+| Model inference and model-specific policy or security-related usage audit | L13 AI models & inference |
+| Agent action, MCP tool invocation/resource access and tool authorization or approval outcome | L14 Agent orchestration & tool access |
+| Generic ingestion lag, parse errors or security scanner findings | X2 Health or X3 Tooling, by producer |
+
+```mermaid
+flowchart TB
+  Actor["User / service / agent identity"] --> Model["AI model or inference gateway"]
+  Model --> Agent["Agent runtime or tool gateway"]
+  Agent --> MCP["MCP server / tool interface"]
+  MCP --> Data["Application / data service"]
+  Actor -. "Credential lifecycle audit • L01" .-> Coverage["Application coverage report"]
+  Model -. "Inference and usage audit • L13" .-> Coverage
+  Agent -. "Tool decisions and approvals • L14" .-> Coverage
+  MCP -. "MCP action audit • L14" .-> Coverage
+  Data -. "Application or data audit • L04/L06" .-> Coverage
+  Supplier["External AI supplier relationship"] -. "D6 links to existing coverage" .-> Coverage
+```
+
+Store the supplier relationship in application mappings for hosted AI providers. Link the functional AI and other source assessments to D6's supplier view while counting each assessment in its producing domain only once. Keep raw production prompts, completions, retrieved documents, embeddings, credentials, agent memory and tool arguments/results outside the repository. Use approved synthetic or sanitised event metadata and safe correlation identifiers, as specified in [sanitisation](05-sanitisation.md).
 
 ## Kafka, Event Hubs and SQS worked example
 

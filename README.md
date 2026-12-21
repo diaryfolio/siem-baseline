@@ -8,7 +8,7 @@ The initial worked example is a fictional mortgage application using React, Node
 
 ## Security logging taxonomy
 
-![Security logging taxonomy with domains, layers L01–L10 and cross-cutting controls](docs/diagrams/layer-model.svg)
+![Security logging taxonomy with domains, layers L01–L12 and cross-cutting controls](docs/diagrams/layer-model.svg)
 
 ## Getting started
 

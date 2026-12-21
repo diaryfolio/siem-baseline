@@ -17,9 +17,9 @@ The first deliverable is a baseline catalog, an application mapping and a gap re
 
 ## Scope and non-goals
 
-The catalog covers identity, edge/network, application/data, platform/infrastructure and engineering domains plus cross-cutting time, health, tooling and external sources. Model each deployed component and resolve the sources it produces or relies on. Require minimum event types and evidence of usable collection for each applicable baseline item.
+The catalog covers identity, edge/network, application/data, platform/infrastructure, software delivery and supply chain & third parties domains plus cross-cutting time, health and tooling. Model each deployed component and resolve the sources it produces or relies on. Require minimum event types and evidence of usable collection for each applicable baseline item.
 
-The catalog describes reusable products, producing sources and security events. Each application has its own mapping and evidence under apps/. An application can select any combination of registered products, versions and applicable layers. The gap-report mechanism evaluates the selected mapping and handles unresolved products or applicability as discovery findings.
+The catalog describes reusable products, producing sources and security events. Software delivery and supply chain & third parties have independent domains and coverage roll-ups. The latter covers dependency/artifact integrity and supplier-specific SaaS and third-party activity; related functional-layer coverage is linked to each external dependency. Each application has its own mapping and evidence under apps/. An application can select any combination of registered products, versions and applicable layers. The gap-report mechanism evaluates the selected mapping and handles unresolved products or applicability as discovery findings.
 
 The first worked example is a fictional mortgage web application with a React frontend, Node.js and Java/Tomcat services, MongoDB and Oracle databases, hosted on Kubernetes on AWS. Surrounding identity, network, delivery and security tooling are discovery items for this example. Its component choices guide the initial catalog increment; subsequent applications can reuse existing product baselines and extend the catalog with other products.
 
@@ -48,9 +48,9 @@ The catalog is the left-hand side of the coverage calculation. The right-hand si
 
 | Term | Meaning |
 | --- | --- |
-| Domain | Management grouping of related layers (D1–D5). |
-| Layer | Technical producing system category (L01–L10). |
-| Cross-cutting | Independent category applicable across layers (X1–X4). |
+| Domain | Management grouping of related layers (D1–D6). |
+| Layer | Technical producing system category (L01–L12). |
+| Cross-cutting | Independent category applicable across layers (X1–X3). |
 | Log source | A distinct stream or producer-defined family of logs with a stable ID. |
 | Baseline item | Required source with minimum events, tier, accountable owner and requirement driver. |
 | Event registry | Product-specific definitions of security events and required fields. |

@@ -47,7 +47,7 @@ flowchart TD
 
 A source with confirmed absence is missing. List missing events within each source row. Evidence gaps without confirmed absence or partial coverage are unknown. A source accompanied by a management-plane pair can be onboarded independently, with the paired gap still visible. Unknown and partial are open gaps. A component without a catalog product/baseline must produce an unmapped finding, never disappear from the report.
 
-The proposed report includes the app and evidence date, instance/source ID, product, layer or cross-cutting category, derived domain, tier, minimum and observed events, failed checks, status, reason, evidence reference, owner and action. Show counts by domain, layer, tier and status, and a separate cross-cutting band. Use onboarded divided by applicable items for evidenced coverage; expose unknown and unmapped items separately so incomplete discovery is visible. Show counts and an undefined percentage when the denominator is zero. Protect stable source IDs and ensure generation is repeatable from the same reviewed inputs.
+The proposed report includes the app and evidence date, instance/source ID, product, layer or cross-cutting category, derived domain, tier, minimum and observed events, failed checks, status, reason, evidence reference, owner and action. Show counts by domain, layer, tier and status, and a separate cross-cutting band. In D6 include a supplier dependency view with links to the relevant functional-layer coverage rows; count each source only once in the baseline totals. Use onboarded divided by applicable items for evidenced coverage; expose unknown and unmapped items separately so incomplete discovery is visible. Show counts and an undefined percentage when the denominator is zero. Protect stable source IDs and ensure generation is repeatable from the same reviewed inputs.
 
 ## Mortgage app worked example
 
@@ -72,10 +72,12 @@ This fictional mortgage stack is one example of the application-agnostic model. 
 | L09 | AWS CloudTrail | IAM and security-sensitive API/control-plane changes | 1 | Cloud | Internal detection policy | unknown |
 | L09 | AWS Config/GuardDuty findings (Config discovery) | Security-relevant changes and findings | 1 | Cloud security | Internal detection policy | unknown |
 | X2 | AWS CloudWatch collection and pipeline health | Delivery failures, source silence, ingestion lag and parser failures | 1 | SIEM platform | Internal collection policy | unknown |
-| L10 | Source control and CI/CD (discovery) | Privilege changes, pipeline changes, deployment approvals | 2 | Engineering | Internal investigation policy | unknown |
+| L10 | Source control and CI/CD (discovery) | Privilege changes, pipeline changes, build and deployment approvals | 2 | Delivery platform | Internal investigation policy | unknown |
+| L11 | Dependency and artifact integrity services (discovery) | Integrity verification failures, signature and attestation decisions, dependency trust-policy actions | 1 | Software supply-chain owner | Internal detection policy | unknown |
+| L12 | SaaS and third-party services (discovery) | Supplier-specific support access, integration trust changes and provider security notifications | 2 | Service / supplier owner | Internal risk policy | unknown |
 | X1 | Time quality | Clock drift and time-sync failure | 1 | Platform | Internal correlation policy | unknown |
 | X3 | Security tooling (discovery) | EDR/vulnerability/CSPM finding and coverage change | 2 | Security tooling | Internal investigation policy | unknown |
-| X4 | External dependencies (discovery) | Vendor access and significant changes | 2 | Service owner | Internal risk policy | unknown |
+
 
 If a Node.js source has passing authentication events but privilege changes are absent, report partial. If Tomcat has no onboarded access/runtime stream, report missing. With no reliable CloudTrail evidence, report unknown. Resolve unknown discovery items with the application owner before treating the stack as complete.
 

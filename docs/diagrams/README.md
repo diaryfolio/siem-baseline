@@ -4,10 +4,12 @@ These diagrams describe the planned model and workflows. Illustrative stack and 
 
 | Diagram | Purpose | Location |
 | --- | --- | --- |
-| Layer model (SVG and Mermaid) | Domains, L01–L10 and the cross-cutting band | [Layer model](layer-model.md) |
+| Layer model (SVG and Mermaid) | Domains, L01–L12 and the cross-cutting band | [Layer model](layer-model.md) |
 | Mortgage application worked example (SVG) | Example component-to-layer mapping for one application | [Baseline method](../02-baseline-method.md#mortgage-app-worked-example) |
 | Gap analysis (SVG) | Compare required events with verified observations | [Baseline method](../02-baseline-method.md#gap-calculation) |
 | Project overview (Mermaid) | Catalog, application mapping and validation | [Overview](../00-overview.md#how-the-pieces-fit) |
+| Delivery and supply-chain classification (Mermaid) | Pipeline, trust, registry and scanner sources | [Taxonomy](../01-taxonomy.md#distinguish-the-producing-streams) |
+| Third-party dependency classification (Mermaid) | Supplier-specific and functional-layer coverage | [Taxonomy](../01-taxonomy.md#classifying-saas-and-third-party-vendors) |
 | Managed and self-hosted brokers (Mermaid) | Data/control-plane sources and producer classification | [Taxonomy](../01-taxonomy.md#kafka-event-hubs-and-sqs-worked-example) |
 | Gap-report calculation (Mermaid) | Required versus observed coverage and rollups | [Baseline method](../02-baseline-method.md#gap-calculation) |
 | Entity relationships (Mermaid) | Taxonomy, sources, events, application evidence and samples | [Data model](../03-data-model.md#entity-relationships) |

@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1090" viewBox="0 0 1320 1090" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1272" viewBox="0 0 1320 1272" role="img" aria-labelledby="title desc">
   <title id="title">SIEM security logging taxonomy</title>
-  <desc id="desc">Five domain cards on the left align with ten layers, L01 through L10, in the centre. The four cross-cutting categories form an independent column on the right. Purple denotes the request path, teal the hosting foundation and gray shared or governance concerns.</desc>
+  <desc id="desc">Six domain cards on the left align with twelve layers, L01 through L12, in the centre. Three cross-cutting categories form an independent column on the right. Purple denotes the request path, teal the hosting foundation, gray governance and pipeline, and amber supply chain and third parties.</desc>
   <g font-family="Arial, Helvetica, sans-serif">
-    <rect width="1320" height="1090" rx="18" fill="#191b20"/>
+    <rect width="1320" height="1272" rx="18" fill="#191b20"/>
     <text x="36" y="49" font-size="36" font-weight="700" fill="#f3f4f7" text-anchor="start">Security logging taxonomy</text>
-    <text x="36" y="80" font-size="21" font-weight="400" fill="#b6bbc7" text-anchor="start">Five domains · Ten producing layers · Four cross-cutting categories</text>
+    <text x="36" y="80" font-size="21" font-weight="400" fill="#b6bbc7" text-anchor="start">Six domains · Twelve producing layers · Three cross-cutting categories</text>
     <text x="36" y="113" font-size="16" font-weight="700" fill="#b6bbc7" text-anchor="start">DOMAINS</text>
     <text x="354" y="113" font-size="16" font-weight="700" fill="#b6bbc7" text-anchor="start">PRODUCING LAYERS</text>
     <rect x="36" y="132" width="300" height="76" rx="12" fill="#202227" stroke="#444854" stroke-width="1.4"/>
@@ -47,36 +47,44 @@
     <text x="376" y="880" font-size="25" font-weight="700" fill="#b2f0dc" text-anchor="start">L09 Cloud control plane</text>
     <text x="376" y="906" font-size="20" font-weight="400" fill="#8fddc8" text-anchor="start">CloudTrail, Config, IAM, GuardDuty</text>
     <rect x="36" y="946" width="300" height="76" rx="12" fill="#202227" stroke="#444854" stroke-width="1.4"/>
-    <text x="186" y="981.0" font-size="25" font-weight="700" fill="#f3f4f7" text-anchor="middle">D5 Engineering</text>
-    <text x="186" y="1008.0" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="middle">How code got here</text>
+    <text x="186" y="981.0" font-size="25" font-weight="700" fill="#f3f4f7" text-anchor="middle">D5 Software delivery</text>
+    <text x="186" y="1008.0" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="middle">How code is delivered</text>
     <rect x="354" y="946" width="680" height="76" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="376" y="976" font-size="25" font-weight="700" fill="#f1f2f5" text-anchor="start">L10 DevSecOps &amp; supply chain</text>
-    <text x="376" y="1002" font-size="20" font-weight="400" fill="#c6c9d2" text-anchor="start">Source control, CI/CD, IaC, scanners</text>
-    <rect x="1054" y="132" width="230" height="890" rx="18" fill="#202227" stroke="#444854" stroke-width="1.4" stroke-dasharray="7 6"/>
+    <text x="376" y="976" font-size="25" font-weight="700" fill="#f1f2f5" text-anchor="start">L10 Development &amp; delivery pipeline</text>
+    <text x="376" y="1002" font-size="20" font-weight="400" fill="#c6c9d2" text-anchor="start">Source control, CI/CD, IaC, release and deployment</text>
+    <rect x="36" y="1042" width="300" height="162" rx="12" fill="#202227" stroke="#444854" stroke-width="1.4"/>
+    <text x="186" y="1092" font-size="25" font-weight="700" fill="#f3f4f7" text-anchor="middle">D6 Supply chain</text>
+    <text x="186" y="1120" font-size="25" font-weight="700" fill="#f3f4f7" text-anchor="middle">&amp; third parties</text>
+    <text x="186" y="1151" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="middle">Dependencies and suppliers</text>
+    <rect x="354" y="1042" width="680" height="76" rx="12" fill="#443722" stroke="#ad8242" stroke-width="1.4"/>
+    <text x="376" y="1072" font-size="25" font-weight="700" fill="#ffdda4" text-anchor="start">L11 Dependencies &amp; artifact integrity</text>
+    <text x="376" y="1098" font-size="20" font-weight="400" fill="#edc58c" text-anchor="start">SBOM, provenance, signing, integrity verification</text>
+    <rect x="354" y="1128" width="680" height="76" rx="12" fill="#443722" stroke="#ad8242" stroke-width="1.4"/>
+    <text x="376" y="1158" font-size="25" font-weight="700" fill="#ffdda4" text-anchor="start">L12 SaaS &amp; third-party services</text>
+    <text x="376" y="1184" font-size="20" font-weight="400" fill="#edc58c" text-anchor="start">Supplier access, integration trust, provider notifications</text>
+    <rect x="1054" y="132" width="230" height="1072" rx="18" fill="#202227" stroke="#444854" stroke-width="1.4" stroke-dasharray="7 6"/>
     <text x="1169" y="165" font-size="25" font-weight="700" fill="#f3f4f7" text-anchor="middle">Cross-cutting</text>
-    <rect x="1068" y="194" width="202" height="128" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="1169" y="233" font-size="24" font-weight="700" fill="#f1f2f5" text-anchor="middle">X1 Time</text>
-    <text x="1169" y="265" font-size="17" font-weight="400" fill="#c6c9d2" text-anchor="middle">NTP, drift</text>
-    <text x="1169" y="289" font-size="16.5" font-weight="400" fill="#c6c9d2" text-anchor="middle">Timestamp quality</text>
-    <rect x="1068" y="388" width="202" height="128" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="1169" y="427" font-size="24" font-weight="700" fill="#f1f2f5" text-anchor="middle">X2 Health</text>
-    <text x="1169" y="459" font-size="17" font-weight="400" fill="#c6c9d2" text-anchor="middle">Silent sources, lag</text>
-    <text x="1169" y="483" font-size="16.5" font-weight="400" fill="#c6c9d2" text-anchor="middle">Parse failures, transport</text>
-    <rect x="1068" y="582" width="202" height="128" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="1169" y="621" font-size="24" font-weight="700" fill="#f1f2f5" text-anchor="middle">X3 Tooling</text>
-    <text x="1169" y="653" font-size="17" font-weight="400" fill="#c6c9d2" text-anchor="middle">EDR, vulnerability</text>
-    <text x="1169" y="677" font-size="16.5" font-weight="400" fill="#c6c9d2" text-anchor="middle">scanners, CSPM</text>
-    <rect x="1068" y="776" width="202" height="128" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="1169" y="815" font-size="24" font-weight="700" fill="#f1f2f5" text-anchor="middle">X4 External</text>
-    <text x="1169" y="847" font-size="17" font-weight="400" fill="#c6c9d2" text-anchor="middle">SaaS, third parties</text>
-    <text x="1169" y="871" font-size="16.5" font-weight="400" fill="#c6c9d2" text-anchor="middle">Vendors</text>
-    <text x="1169" y="945" font-size="21" font-weight="700" fill="#b6bbc7" text-anchor="middle">Applies to</text>
-    <text x="1169" y="973" font-size="21" font-weight="700" fill="#b6bbc7" text-anchor="middle">every layer</text>
-    <rect x="36" y="1046" width="24" height="24" rx="4" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
-    <text x="72" y="1065" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Request path</text>
-    <rect x="340" y="1046" width="24" height="24" rx="4" fill="#123f3b" stroke="#3c9c8d" stroke-width="1.4"/>
-    <text x="376" y="1065" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Hosting foundation</text>
-    <rect x="710" y="1046" width="24" height="24" rx="4" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
-    <text x="746" y="1065" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Governance, pipeline and shared</text>
+    <rect x="1068" y="231" width="202" height="148" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
+    <text x="1169" y="278" font-size="24" font-weight="700" fill="#f1f2f5" text-anchor="middle">X1 Time</text>
+    <text x="1169" y="312" font-size="17" font-weight="400" fill="#c6c9d2" text-anchor="middle">NTP, drift</text>
+    <text x="1169" y="337" font-size="16.5" font-weight="400" fill="#c6c9d2" text-anchor="middle">Timestamp quality</text>
+    <rect x="1068" y="517" width="202" height="148" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
+    <text x="1169" y="564" font-size="24" font-weight="700" fill="#f1f2f5" text-anchor="middle">X2 Health</text>
+    <text x="1169" y="598" font-size="17" font-weight="400" fill="#c6c9d2" text-anchor="middle">Silent sources, lag</text>
+    <text x="1169" y="623" font-size="16.5" font-weight="400" fill="#c6c9d2" text-anchor="middle">Parse failures, transport</text>
+    <rect x="1068" y="803" width="202" height="148" rx="12" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
+    <text x="1169" y="850" font-size="24" font-weight="700" fill="#f1f2f5" text-anchor="middle">X3 Tooling</text>
+    <text x="1169" y="884" font-size="17" font-weight="400" fill="#c6c9d2" text-anchor="middle">EDR, vulnerability</text>
+    <text x="1169" y="909" font-size="16.5" font-weight="400" fill="#c6c9d2" text-anchor="middle">scanners, CSPM</text>
+    <text x="1169" y="1095" font-size="21" font-weight="700" fill="#b6bbc7" text-anchor="middle">Applies to</text>
+    <text x="1169" y="1123" font-size="21" font-weight="700" fill="#b6bbc7" text-anchor="middle">every layer</text>
+    <rect x="36" y="1228" width="24" height="24" rx="4" fill="#39346d" stroke="#8079d2" stroke-width="1.4"/>
+    <text x="72" y="1247" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Request path</text>
+    <rect x="289" y="1228" width="24" height="24" rx="4" fill="#123f3b" stroke="#3c9c8d" stroke-width="1.4"/>
+    <text x="325" y="1247" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Hosting foundation</text>
+    <rect x="604" y="1228" width="24" height="24" rx="4" fill="#30333a" stroke="#696e79" stroke-width="1.4"/>
+    <text x="640" y="1247" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Governance and delivery</text>
+    <rect x="982" y="1228" width="24" height="24" rx="4" fill="#443722" stroke="#ad8242" stroke-width="1.4"/>
+    <text x="1018" y="1247" font-size="20" font-weight="400" fill="#b6bbc7" text-anchor="start">Supply chain and suppliers</text>
   </g>
 </svg>

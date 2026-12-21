@@ -17,7 +17,9 @@ The authoritative taxonomy has three levels, Domain → Layer → Log source, an
 | D4 Platform & infra (Platform & infrastructure) | L07 Platform & orchestration | Kubernetes control plane and audit, registry, service mesh |
 | D4 Platform & infra | L08 Compute & OS | Hosts, nodes, container runtime |
 | D4 Platform & infra | L09 Cloud control plane | CloudTrail, Config, IAM, GuardDuty and equivalents |
-| D5 Engineering | L10 DevSecOps & supply chain | Source control, CI/CD, IaC, scanners |
+| D5 Software delivery | L10 Development & delivery pipeline | Source control, CI/CD, IaC workflows, release and deployment approvals |
+| D6 Supply chain & third parties | L11 Dependencies & artifact integrity | Dependency and package provenance, SBOM and attestation events, artifact signing and integrity verification |
+| D6 Supply chain & third parties | L12 SaaS & third-party services | Supplier-specific access and integration audit, vendor support activity, provider security notifications and third-party trust decisions |
 
 ## Cross-cutting band
 
@@ -26,7 +28,6 @@ The authoritative taxonomy has three levels, Domain → Layer → Log source, an
 | X1 | Time | NTP synchronisation, clock drift, timestamp quality and consistency |
 | X2 | Health | Silent sources, ingestion lag, parse failures and SIEM transport pipeline health |
 | X3 | Tooling | EDR, vulnerability scans, CSPM |
-| X4 | External | SaaS, third parties, vendors |
 
 Report these separately from domains because they affect multiple layers concurrently. For X2, the telemetry about a Kafka/Event Hubs instance used to transport SIEM data concerns collection health when that telemetry measures the SIEM pipeline itself. The general-purpose broker audit remains L05. Apply the distinct producer/stream rule to avoid duplication.
 
@@ -34,7 +35,7 @@ See the [layer diagram](diagrams/layer-model.md).
 
 ## Stable source identifiers
 
-Layer IDs use an uppercase L followed by exactly two decimal digits, from L01 to L99. The current layers are L01 through L10, and a future layer is allocated the next ID, such as L11. This preserves ascending order in ordinary text sorting. Domain and cross-cutting IDs retain the D1–D5 and X1–X4 forms.
+Layer IDs use an uppercase L followed by exactly two decimal digits, from L01 to L99. The current layers are L01 through L12, and a future layer is allocated the next ID, such as L13. This preserves ascending order in ordinary text sorting. Current domain IDs are D1–D6, and active cross-cutting IDs are X1–X3. The former X4 External category is retired following the move of supplier-specific telemetry into D6/L12; reserve its identifier against reuse.
 
 A log-source ID uses its full layer or cross-cutting prefix, a dot and a positive sequence number padded to at least two digits, for example L04.03 or X2.01. Allocate IDs centrally in the catalog, unique across all products. A layer ID determines the domain through the model. Cross-cutting IDs determine their independent category. Never encode vendor, SIEM or tier in the ID, and preserve a retired ID against reuse. Logically identical sources across application instances share their catalog ID. Product variants with different required streams have distinct IDs.
 
@@ -45,6 +46,74 @@ A log-source ID uses its full layer or cross-cutting prefix, a dot and a positiv
 3. A broker used as a durable data store remains L05. Promote the tier of sensitive or detection-critical events through a documented requirement driver.
 4. For self-hosted brokers on Kubernetes, the broker's own logs are L05, orchestration audit and pod lifecycle are L07, and node/OS/container runtime telemetry is L08.
 5. Transport and storage location do not determine classification. A CloudWatch destination carrying a Node.js audit record leaves that producer in L04. A cloud API audit event belongs in L09.
+
+## Software delivery, supply chain and third parties
+
+D5 Software delivery gives management visibility into who changed, built, approved and deployed software. D6 Supply chain & third parties gives management visibility into the integrity of the components and artifacts an application consumes or releases, and into risks introduced by SaaS providers, external suppliers and integrations.
+
+| Domain and layer | Primary question | Candidate security events |
+| --- | --- | --- |
+| D5 Software delivery / L10 Development & delivery pipeline | Who changed, built, approved and deployed what? | Source-control permission or protected-branch changes, pipeline execution and configuration changes, IaC workflow activity, release approvals and deployment outcomes |
+| D6 Supply chain & third parties / L11 Dependencies & artifact integrity | Can we establish the trust and origin of the dependencies and artifacts? | Dependency resolution or integrity failures, artifact signing and signature verification, creation and validation of software bill of materials (SBOM) or provenance attestations, dependency or artifact trust-policy decisions |
+| D6 Supply chain & third parties / L12 SaaS & third-party services | What third-party access, service integration and supplier security activity can we observe? | Vendor support access, changes to external integrations or trust relationships, provider-specific security notifications and supplier assurance audit events |
+
+A software bill of materials inventories software components. Attestations and SBOM documents may be evidence linked from the application assessment; register the audit events generated by their creation, signing or verification as log sources where available.
+
+### Distinguish the producing streams
+
+The same build workflow can use several services that produce different security telemetry. Classify each distinct source independently.
+
+| Producing stream | Classification | Reason |
+| --- | --- | --- |
+| Source control or CI/CD run audit, including invocation and outcome of a security check | L10 (D5) | Describes development and delivery activity |
+| Dependency-resolution, signing or attestation verification audit and artifact trust-policy decisions | L11 (D6) | Describes software component and artifact provenance or integrity |
+| Registry platform access, administrative changes and lifecycle audit | L07 (D4) | Describes operation of the registry platform |
+| Dependency vulnerability or other security scanner findings | X3 | Describes security-tool findings across the application |
+| Vendor support audit, external integration trust events or other supplier-specific security activity | L12 (D6) | Describes a third-party relationship or supplier-specific control |
+
+When one product emits both registry audit and artifact-verification logs, classify the distinct streams separately. When only one combined log stream is available, retain its single source ID and document which relevant events are covered and which remain unverified. Determine applicable streams and actual event coverage during catalog authoring.
+
+```mermaid
+flowchart TB
+  Release["One software delivery workflow"] --> Pipeline["Source control and pipeline audit"]
+  Release --> Trust["Dependency, signing and provenance audit"]
+  Release --> Registry["Registry platform audit"]
+  Release --> Scanner["Security scanner findings"]
+  Pipeline --> Delivery["D5 / L10 • Software delivery"]
+  Trust --> Supply["D6 / L11 • Dependency and artifact integrity"]
+  Registry --> Platform["D4 / L07 • Platform and orchestration"]
+  Scanner --> Tooling["X3 • Tooling"]
+  Delivery --> Report["Independent source coverage rows"]
+  Supply --> Report
+  Platform --> Report
+  Tooling --> Report
+```
+
+### Classifying SaaS and third-party vendors
+
+Record every relevant external service, supplier or SaaS dependency in the application's inventory, including its supplier relationship and applicable log sources. D6 owns the supplier-specific coverage assessment, and source-level classifications continue to follow the function of the producing stream.
+
+| Example third-party service or stream | Source classification |
+| --- | --- |
+| SaaS identity provider authentication and privilege audit | L01 Identity & access |
+| SaaS business application activity audit | L04 Application |
+| Hosted source-control or CI/CD workflow audit | L10 Development & delivery pipeline |
+| Hosted package integrity or signature verification service | L11 Dependencies & artifact integrity |
+| Provider-specific vendor support sessions, supplier integration trust decisions or security notifications | L12 SaaS & third-party services |
+
+Map any distinct L12 streams alongside the service's applicable functional-layer sources. The D6 reporting view lists third-party dependencies and links to their functional-layer coverage so the supplier relationship is visible while each source contributes to its own domain's coverage counts exactly once. If supplier-specific logs are unavailable, record the limitation or discovery gap rather than manufacture a dedicated source.
+
+```mermaid
+flowchart TB
+  SaaS["Third-party service / SaaS dependency"] --> Function["Ordinary functional audit streams"]
+  SaaS --> Supplier["Distinct supplier-specific security stream"]
+  Function --> L["Functional layer • e.g. L01 or L04"]
+  Supplier --> L12["D6 / L12 • SaaS and third-party services"]
+  SaaS --> Inventory["Application mapping • supplier relationship"]
+  Inventory --> Review["D6 supplier coverage view"]
+  L -. "Linked functional coverage" .-> Review
+  L12 --> Review
+```
 
 ## Kafka, Event Hubs and SQS worked example
 

@@ -8,7 +8,7 @@ A broker, database or managed cloud product may emit authentication, platform, d
 
 ## Decision
 
-Classify each source by the producer and log stream, assigning exactly one layer or cross-cutting category. For managed services record both the data-plane/broker source and L09 control-plane source, linked in catalog/paired-sources.yaml. Kafka remains L05 even as a data store; sensitivity may raise its tier. Self-hosted brokers' own logs are L05, while Kubernetes/pod and node/runtime events are L07/L08. SIEM pipeline health belongs to X2.
+Classify each source by the producer and log stream, assigning exactly one layer or cross-cutting category. For managed services record both the data-plane/broker source and L09 control-plane source, linked in catalog/paired-sources.yaml. Kafka remains L05 even as a data store; sensitivity may raise its tier. Self-hosted brokers' own logs are L05, while Kubernetes/pod and node/runtime events are L07/L08. SIEM pipeline health belongs to X2. Classify audit from development and delivery workflows in L10; classify distinct dependency, signing, provenance and artifact-verification streams in L11. Registry platform audit belongs in L07 and scanner findings in X3. Classify distinct SaaS and supplier-specific security streams in L12, preserve the functional layers of ordinary SaaS audit streams, and link those source rows to the supplier relationship in the app mapping. A combined stream remains assigned to one producing layer, with the covered event types documented.
 
 ## Consequences
 

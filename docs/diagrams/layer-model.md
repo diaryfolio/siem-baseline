@@ -12,7 +12,8 @@ flowchart LR
     D2["D2 Edge & network"]
     D3["D3 App & data"]
     D4["D4 Platform & infra"]
-    D5["D5 Engineering"]
+    D5["D5 Software delivery"]
+    D6["D6 Supply chain & third parties"]
   end
   subgraph L["Layers"]
     direction TB
@@ -25,14 +26,15 @@ flowchart LR
     L07["L07 Platform & orchestration"]
     L08["L08 Compute & OS"]
     L09["L09 Cloud control plane"]
-    L10["L10 DevSecOps & supply chain"]
+    L10["L10 Development & delivery pipeline"]
+    L11["L11 Dependencies & artifact integrity"]
+    L12["L12 SaaS & third-party services"]
   end
   subgraph X["Cross-cutting band · all layers"]
     direction TB
     X1["X1 Time"]
     X2["X2 Health"]
     X3["X3 Tooling"]
-    X4["X4 External"]
   end
   D1 --> L01
   D2 --> L02
@@ -44,6 +46,8 @@ flowchart LR
   D4 --> L08
   D4 --> L09
   D5 --> L10
+  D6 --> L11
+  D6 --> L12
   L ~~~ X
   style X fill:#e9f3fa,stroke:#43749c
 ```

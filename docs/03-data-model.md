@@ -4,7 +4,7 @@ This is the proposed contract for Phase 2 and later schemas. YAML snippets are f
 
 ## Common rules
 
-Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer IDs registered in the model. Currently L01–L10 are defined. The app joins a product ID, source ID and component ID. A source belongs to exactly one producing layer or cross-cutting category.
+Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer IDs registered in the model. Currently L01–L12 are defined. The app joins a product ID, source ID and component ID. A source belongs to exactly one producing layer or cross-cutting category.
 
 Keep the taxonomy, product and event catalogs, sample manifests, SIEM bindings and validation contracts application-agnostic. Product and source IDs are shared across applications. Each application mapping selects its own components, applicable product sources and collection evidence. Schemas and report tooling accept any valid application mapping and derive results from its registered products and source IDs.
 
@@ -34,9 +34,9 @@ Each log source is associated with exactly one registered layer or one cross-cut
 
 | File | Required fields per entry |
 | --- | --- |
-| model/domains.yaml | id (D1–D5), name, full_name |
-| model/layers.yaml | id (L01–L10), name, domain (domain ID), description |
-| model/crosscutting.yaml | id (X1–X4), name, description |
+| model/domains.yaml | id (D1–D6), name, full_name |
+| model/layers.yaml | id (L01–L12), name, domain (domain ID), description |
+| model/crosscutting.yaml | id (X1–X3), name, description |
 | model/tiers.yaml | id (integer 1–3), name, description |
 
 Illustrative rows for the four files, respectively.
@@ -44,11 +44,16 @@ Illustrative rows for the four files, respectively.
 ```yaml
 domains:
   - {id: D3, name: "App & data", full_name: "Application & data"}
+  - {id: D5, name: Software delivery, full_name: Software delivery}
+  - {id: D6, name: "Supply chain & third parties", full_name: "Supply chain & third parties"}
 ```
 
 ```yaml
 layers:
   - {id: L04, name: Application, domain: D3, description: Application audit and API logs}
+  - {id: L10, name: "Development & delivery pipeline", domain: D5, description: Source control and pipeline audit}
+  - {id: L11, name: "Dependencies & artifact integrity", domain: D6, description: Dependency provenance and artifact trust audit}
+  - {id: L12, name: "SaaS & third-party services", domain: D6, description: Supplier-specific security and integration audit}
 ```
 
 ```yaml
@@ -82,7 +87,7 @@ references: ["https://example.com/product-docs"]
 
 Path: `catalog/products/<vendor>/<product>/baseline.yaml`.
 
-Each source is a row with id (source ID), name, layer (L01–L10 or X1–X4), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings.
+Each source is a row with id (source ID), name, layer (L01–L12 or X1–X3), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings.
 
 ```yaml
 product: example.web-api
@@ -260,7 +265,7 @@ bindings:
 
 ## Application mapping
 
-Path: `apps/<application>.yaml`. Maintain one mapping for each application. Required fields include id, name, owner, components (unique component IDs with product references or explicit discovery placeholders), and target SIEM. Component IDs are scoped to the application; several applications can reference the same neutral product and source IDs. For applicable source evidence, record source, observed_events, collection presence, quality_checks results, evidence date/reference and owner. An approved exclusion needs a reviewer and reason. Derive gap status at reporting time. A component with no product match is an unmapped discovery item.
+Path: `apps/<application>.yaml`. Maintain one mapping for each application. Required fields include id, name, owner, components (unique component IDs with product references or explicit discovery placeholders), and target SIEM. Component IDs are scoped to the application; several applications can reference the same neutral product and source IDs. For an externally supplied component, record third_party=true and a safe supplier identifier in supplier (or null while discovery is unresolved). Associate both its applicable functional-layer streams and supplier-specific L12 streams with that component. The D6 reporting view can link to all of its source coverage, while the domain of each source is still derived from its producing layer. For applicable source evidence, record source, observed_events, collection presence, quality_checks results, evidence date/reference and owner. An approved exclusion needs a reviewer and reason. Derive gap status at reporting time. A component with no product match is an unmapped discovery item.
 
 ```yaml
 id: mortgage-app
@@ -289,6 +294,22 @@ components:
 ```
 
 The mortgage mapping above is a fictional worked example of a partial source and an unresolved product. The full example stack is described in [baseline method](02-baseline-method.md). Other applications can select different products and reuse the same example.web-api baseline, supplying their own evidence and component IDs. Real evidence references must be opaque, safe to share and resolvable by the reviewer through approved channels.
+
+### Third-party and SaaS dependency discovery
+
+An application may rely on an external service whose functional product and supplier-specific audit sources are still being assessed. The following illustrates discovery metadata for such a component; the supplier and product identifiers must be reviewed before real use.
+
+```yaml
+components:
+  - id: external-identity-service
+    product: null
+    discovery_required: true
+    third_party: true
+    supplier: example-provider
+    owner: Identity owner
+```
+
+Once resolved, its identity audit belongs in L01 and any independently available supplier-specific security stream belongs in L12. The application mapping connects both to the supplier relationship.
 
 ### Reuse across applications
 

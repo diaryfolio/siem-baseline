@@ -1,100 +1,147 @@
-# Baseline method
+# Baseline compilation and gap assessment
 
-A baseline is a reusable set of minimum security logging requirements per product. It applies to every relevant application deployment and is measurable independently of the target SIEM. Separate product baseline authoring from application onboarding assessment, so the same product and source IDs can be reused across industries and architectures.
+A security logging baseline is the reviewed set of telemetry requirements applicable to a particular application. MITRE ATT&CK® supplies the primary detection-oriented candidate catalog. Local profiles, mappings, product capabilities and supplemental policy turn those candidates into concrete requirements. Collection evidence determines coverage.
 
-## Authoring process
+## 1. Discover candidates from the full KB
 
-1. Inventory the product's producing streams and identify each applicable layer using the taxonomy. Verify vendor documentation for supported events, versions, editions and required logging configuration. For a cloud-managed service, assess the applicable paired L09 control-plane source. For SaaS, inventory functional and supplier-specific audit streams separately and verify their availability according to the [classification rules](01-taxonomy.md#classifying-saas-and-third-party-vendors).
-2. Define the minimum security events for each source, including outcome, actor, target, timestamp and correlation fields where meaningful. Register the events and document enablement and constraints. Select the tier and accountable owner.
-3. Attach a requirement driver to every baseline item. Cite an applicable MITRE ATT&CK Data Component, technique or Detection Strategy, PCI-DSS control, CIS recommendation or approved internal policy with a version or date and an explanation of relevance. Where an event has reviewed ATT&CK context, record it once in the events registry as described in the [data model](03-data-model.md#mitre-attck-relationships). Treat legal and regulatory applicability as an explicit review item.
-4. Attach the target SIEM binding separately under siem/. Specify source matching, parser, field mapping and validation procedure using the neutral source/event IDs. Multiple SIEMs can implement the same requirement. In Phase 2, capture neutral acceptance criteria and available safe onboarding evidence; new binding files and sample-driven validation are scheduled for Phase 6.
-5. Define quality criteria, including freshness, parsing, timestamp consistency, field completeness, event coverage and evidence requirements. Record tests for a positive event and, where appropriate, a failure or missing event. Make thresholds explicit and obtain owner approval. Use sanitised evidence and, in later phases, samples/scenarios.
-6. Review with the security architect and product/log owner, including the responsible service owner for an external dependency. Record unsupported or unverified event capabilities as gaps requiring investigation.
+Use the pinned Enterprise, Mobile and ICS collections described in [knowledge base](10-attack-knowledge-base.md). Enumerate active strategies, analytics and Data Component log references, including permutations without linked analytics. Preserve their exact source/channel strings, stable IDs, platform scope and originating references.
 
-## Tiers
+Resolve the application's inventory to known products, versions, deployment roles, ATT&CK platforms and relevant supplier relationships. Match the available product mappings to the upstream references. Analytics on relevant platforms, and component-level source permutations matching deployed products, appear as candidates. Keep unmatched or ambiguous references visible as applicable discovery findings. An incomplete inventory or unknown platform produces an unresolved scope finding.
 
-| Tier | Definition | Implication |
-| --- | --- | --- |
-| Tier 1 | Detection-critical | Required for timely security detection and triage. Gaps receive the highest remediation priority. |
-| Tier 2 | Investigation | Required for investigation, incident context or correlation. Prioritise after detection-critical gaps. |
-| Tier 3 | Compliance/retention | Required for an approved compliance, retention or policy purpose. Maintain documented retention and access expectations. |
+Use technique, tactic, group, campaign, software or other available KB context to explore threats that may influence selection. Discovery over the complete KB and selection of mandatory telemetry serve separate purposes.
 
-Assign a single tier per baseline item and record its driver. Where multiple drivers apply, choose the highest required tier and keep all relevant drivers. The tier indicates priority and purpose, and does not change layer classification. Approval of thresholds, retention and target remediation times belongs to the relevant policy owners.
+## 2. Review mappings and product applicability
 
-## Gap calculation
+For each relevant upstream reference, identify the concrete producing stream and product-native events. Prefer existing reviewed mappings and event selectors. A deterministic source-specific parser can propose event codes from unambiguous upstream channel strings. Review product documentation, roles, versions, configuration, and the scope of each input before accepting its mapping. Human review handles free-text hints, partial matches, alternate telemetry and missing product capabilities.
 
-![Illustrative baseline requirements, collection evidence and partial coverage for a source](diagrams/gap-analysis.svg)
+Assign one local source ID using [taxonomy](01-taxonomy.md). For an applicable cloud-managed service, include the distinct data plane and control plane sources. Keep supplier-specific L12 audit and functional-layer coverage separate, linking each through the supplier relationship in the app inventory. Apply the same scope rules for AI model and agent/MCP streams (L13/L14). Preserve source and observable IDs across release updates.
 
-The catalog is the left-hand side (LHS): expected items and event/field requirements. The application mapping is the right-hand side (RHS): inventory, component-to-product linkage, applicable sources and observed collection with evidence. Expand expectations per component and collection target, and join using stable catalog source IDs and component IDs. Run the calculation for the selected application mapping; each application has its own applicability, evidence dates and owner responsibilities. Resolve only the products and relevant shared services used by that application, and record discovery gaps for unresolved components.
+## 3. Select logging requirements and priority
+
+A reviewed logging profile selects threat techniques, detection strategies or platform analytics as requirement drivers and enables local policy groups. A high-level selection expands through the pinned KB to its active analytics. For a selected analytic, evaluate its references against actual component/platform/role scope. Applicable reviewed mapped inputs are required unless an approved, explicit scope or alternative-input decision says otherwise. Required but unresolved inputs remain open findings. Shared inputs across multiple analytics resolve to a single collection requirement with all originating drivers attached.
+
+Record target outcomes, rationale and priority for each selected analytic or local policy requirement. Profiles can be reused across applications, with reviewed application-specific applicability/exclusions when necessary. Candidate status remains visible for relevant analytics and sources awaiting approval.
+
+| Tier | Meaning |
+| --- | --- |
+| Tier 1 | Detection-critical — required for timely detection and response. |
+| Tier 2 | Investigation — required to establish context, scope or incident history. |
+| Tier 3 | Compliance/retention — required for an approved compliance or retention purpose. |
+
+Choose the highest priority among overlapping requirements (Tier 1 before 2 before 3), retaining all requirement drivers. Use the threat context and operational need to justify priority. A mapped technique, strategy or Data Component can be one driver alongside CIS, PCI-DSS and approved internal policy.
+
+## 4. Supplement the KB with local requirements
+
+Product requirements define local event selectors, required fields or quality where the upstream evidence is incomplete. Supplemental requirements address business/security audit, internal controls, compliance/retention, collection health, time quality, supplier and AI-specific controls where applicable.
+
+A supplemental requirement can reference an existing source/event even when that event also supports an ATT&CK selection. Do not maintain a second hand-authored copy of technique-to-event relationships. Product source and event registries contain the reviewed native identities that this assessment uses; the compiler extracts upstream relationships automatically.
+
+## 5. Compile the application baseline
 
 ```mermaid
 flowchart TD
-  Catalog["LHS: product baseline + events"] --> Expand["Resolve requirements for app components"]
-  Inventory["RHS: app inventory and applicability"] --> Expand
-  Expand --> Compare["Compare required versus evidenced source/event coverage"]
-  Evidence["RHS: collection evidence and acceptance results"] --> Compare
-  Compare --> Detail["Gap rows by component, source and tier"]
-  Detail --> Rollup["Domain/layer and cross-cutting summaries"]
-  Inventory --> Suppliers["D6 supplier dependency view"]
-  Detail -->|"Linked source coverage"| Suppliers
+  KB["Pinned KB: active analytics and DC inputs"] --> Discover["Platform/product scoped candidates"]
+  Inventory["Application components and roles"] --> Discover
+  Map["Reviewed source and event mappings"] --> Discover
+  Profile["Approved profile selections and tier"] --> Required["Baseline compiler"]
+  Discover --> Required
+  Local["Local requirement groups and quality criteria"] --> Required
+  Required --> Dedup["Merge by component + source + event + collection target"]
+  Dedup --> Rows["Required collection rows with all drivers"]
+  Discover --> Open["Unreviewed, unmapped, ambiguous or excluded inputs"]
+  Required --> Open
+```
+
+The compiler accepts the verified knowledge release, registered taxonomy, product definitions/mappings, a selected app inventory and its approved profile. A deterministic result includes:
+
+- Required source/event/field/quality expectations and their owner, tier, applicability and traceable input lineage (collection, release, DET/AN/DC references or local driver).
+- Relevant discovery candidates and decisions, including mapped but unselected, unreviewed, unresolved, approved scope exclusions and known unavailable source capabilities.
+- Unresolved required analytic inputs and missing product/scope definitions. These are reported even when no local source ID can yet be assigned.
+- Product references and applicable paired-source rows; the supplier dependency view links assessments to third-party relationships.
+
+Deduplicate by application, component, local source ID, event ID and collection target, retaining all contributing analytic and policy references. Multiple DC/AN links to the same event are additional lineage, not additional collection rows. Keep both data-plane and control-plane streams visible when applicable. Required field and quality rules come from the reviewed product/profile inputs. If they conflict, expose a reviewable conflict instead of selecting an arbitrary value.
+
+A scope exclusion requires documented applicability evidence, reason, approval and review/expiry as specified in the data model. A candidate with an unsupported product event remains a discovery gap. A selected analytic with an unresolved source reference remains an unresolved requirement until it can be assessed.
+
+## 6. Evaluate collection evidence and report gaps
+
+The compiled baseline is the left-hand side; dated, reviewed application evidence is the right-hand side. Evaluate each required source/event against the actual selected collection target.
+
+```mermaid
+flowchart TD
+  Baseline["Compiled mandatory requirements"] --> Compare["Assess collection per component/source/event"]
+  Evidence["Application-specific dated observation and quality checks"] --> Compare
+  Compare --> Gaps["Coverage rows and gaps"]
+  Unresolved["Discovery and unresolved required inputs"] --> Report["Application gap report"]
+  Gaps --> Report
+  Report --> Domains["Local domain/layer/tier view"]
+  Report --> Attack["ATT&CK analytic and telemetry view"]
+  Report --> Suppliers["D6 supplier relationship view"]
 ```
 
 | Status | Rule |
 | --- | --- |
-| onboarded | All required events, fields and agreed acceptance checks have current passing evidence for the collection target. |
-| partial | The source has confirmed collection of at least some required events, but other requirements fail or lack evidence. |
-| missing | The required source or all of its must-have events are confirmed absent from collection. |
-| unknown | No reliable current evidence, catalogue applicability unresolved, or evidence has expired. |
-| not_applicable | Documented approved reason with reviewer; omit from the required coverage denominator. |
+| onboarded | All must-have observations, required fields and applicable quality checks have current passing evidence. |
+| partial | Some required evidence passes, but additional required events/fields/checks are absent, failed or unverified. |
+| missing | Source or all required observations are confirmed absent. |
+| unknown | Evidence is missing, stale, unreliable or scope unresolved. An input awaiting mapping is surfaced separately as an unresolved requirement/candidate. |
+| not_applicable | Documented and approved exclusion from that app/component scope. |
 
-A source with confirmed absence is missing. List missing events within each source row. Evidence gaps without confirmed absence or partial coverage are unknown. A source accompanied by a management-plane pair can be onboarded independently, with the paired gap still visible. Unknown and partial are open gaps. A component without a catalog product/baseline must produce an unmapped finding, never disappear from the report.
+Quality checks evaluate parsing, field completeness, timestamps, freshness, ingestion lag and agreed minimum event coverage. Record event-level evidence where available; do not infer collection of all required events from mere source presence or an existing SIEM parser. Bindings are platform-specific and refer to neutral source IDs. A separate test result is necessary to establish detection effectiveness.
 
-The proposed report includes the app and evidence date, instance/source ID, product, layer or cross-cutting category, derived domain, tier, minimum and observed events, failed checks, status, reason, evidence reference, owner and action. Show counts by domain, layer, tier and status, and a separate cross-cutting band. In D6 include a supplier dependency view with the synthetic or sanitised supplier reference, component, service owner, resolved source statuses, and discovery findings. Link to the existing functional-layer and L12 coverage rows using their component, source and collection-target keys. Count an assessed source once per applicable component and collection target in the producing-domain totals. Supplier-view links do not add rows to the coverage denominator. An unresolved supplier relationship or unavailable supplier-specific stream stays visible as a discovery or collection gap. Use onboarded divided by applicable items for evidenced coverage; expose unknown and unmapped items separately so incomplete discovery is visible. Show counts and an undefined percentage when the denominator is zero. Protect stable source IDs and ensure generation is repeatable from the same reviewed inputs. Where reviewed event-level ATT&CK mappings exist, expose an optional telemetry view of linked Data Components and techniques with required and observed event status. Detection-test results are separate validation evidence.
+A source-level roll-up groups required events by component, source and target. Classify the row as onboarded only when all applicable events and quality rules pass. Exclude approved not-applicable rows from the denominator. Include applicable unknown rows. Calculate evidenced coverage as onboarded source assessments divided by applicable compiled source assessments. If none are assessable, the percentage is undefined. Report counts of pending/unresolved selected inputs, ambiguities and discovery candidates outside that denominator; a high assessable-coverage score is incomplete while required inputs are unresolved.
 
-For example, if a SaaS identity provider has an evidenced L01 authentication source and a required L12 supplier-support audit source with confirmed absence, count one onboarded assessment under D1 and one missing assessment under D6. The supplier dependency view displays both rows, and the overall coverage denominator includes only those two assessments.
+### Required report views
 
-## AI-enabled application examples
+| View | Contents |
+| --- | --- |
+| Baseline | Compiled sources, event selectors, fields, tier, owner, rationale, review and ATT&CK/local lineage. |
+| Application gaps | Observed/required event counts, quality findings, evidence reference/date, status, accountable owner and priority. |
+| Discovery | Relevant candidates, unresolved mandatory inputs, product and applicability gaps, accepted exclusions and selection status. |
+| Coverage summary | Counts by the seven domains, fourteen layers, three cross-cutting categories, tiers and statuses; explicit denominator and unresolved counts. |
+| ATT&CK telemetry | Selected strategies/analytics/techniques and linked input/event status; identify unavailable or unresolved inputs. Keep tested detection results as distinct evidence. |
+| Supplier dependencies (D6) | Safe supplier and component aliases, owner, linked functional and supplier-specific coverage rows. Links never add duplicate source counts. |
 
-For applications that use model inference or AI agents, assess the AI-specific producing streams and their functional dependencies. The examples below are candidate requirements for a separate AI-enabled application, subject to product capabilities and requirement-driver review.
+Reports include selected app/profile, target, UTC generation/evidence timestamps, pinned ATT&CK release/lock hash and versions of reviewed inputs/tooling. Same inputs and fixed as-of date produce the same assessments.
 
-| Layer | Example source candidate | Minimum security-relevant events | Illustrative tier and owner |
+## Worked example — ATT&CK input to application coverage
+
+Verified at v20.1, AN0590 under DET0210 includes Windows Security channel hints for 4624, 4625, 4768 and 4769 and separate Sysmon references. See [knowledge base](10-attack-knowledge-base.md#verified-example-and-practical-implications) and [DET0210](https://attack.mitre.org/detectionstrategies/DET0210/).
+
+Illustrative policy and evidence for a synthetic Windows component:
+
+| Stage | result |
+| --- | --- |
+| Upstream | AN0590 and its exact DC/source/channel references are extracted automatically. |
+| Match/review | Proposed L08 Windows Security source mapping resolves the explicitly reviewed event keys. Applicability of other hinted events and Sysmon sources is assessed by product role. |
+| Policy | Profile selects AN0590 as a Tier 1 requirement with an internal detection driver. Unmapped required inputs are reported for resolution. |
+| Evidence | One reviewed mandatory observable is confirmed with required fields, another lacks verification. |
+| Report | Applicable source is partial; any unresolved Sysmon or role-specific requirement is also shown. ATT&CK view references AN0590 and its input statuses. |
+
+The source IDs, product capabilities and evidence in this example are design placeholders. Actual event selectors and where they are available must be verified with the vendor and product owners.
+
+## Worked example — mortgage application
+
+![Fictional mortgage application stack](diagrams/mortgage-stack.svg)
+
+The initial mortgage application has React, Node.js, Java/Tomcat, MongoDB and Oracle on Kubernetes and AWS. Start with the initial D3 producers, then expand to the rest of the stack. Use the complete KB to discover relevant input hints by reviewed mappings and platform/role context for these products. Where ATT&CK lacks an applicable observable, add a reviewed local supplement with a reason and minimum events.
+
+| Layer | Candidate producer in the example | Proposed required telemetry direction | Initial work |
 | --- | --- | --- | --- |
-| L13 | Model gateway or inference audit | Invocation outcomes, model-policy/guardrail decisions, security-relevant usage or quota events, model selection or policy changes | Tier 1 · AI platform owner |
-| L14 | Agent runtime or MCP/tool gateway audit | Tool/resource invocation and outcome, delegated actor, authorization and approval/denial, tool configuration/permission changes | Tier 1 · Agent platform owner |
-| L01 | Identity or secrets system supporting the AI service | Credential lifecycle changes and authentication/validation outcomes | Tier 1 · Identity owner |
-| L12 | External AI provider security streams, if supplied | Supplier-specific notification, integration changes and vendor support access | Tier 2 · Service/supplier owner |
+| L01 | IdP (discovery) | Authentication, MFA, privilege changes | Discover applicable service and source references |
+| L02–L03 | Edge/network (discovery) | Denied requests and network/security actions | Resolve actual products and relevant analytics |
+| L04 | React via trusted backend, Node.js and Java application audit | Login outcomes, access decisions, significant application workflow audit | Map available ATT&CK inputs and supplement business events |
+| L05 | Tomcat; optional broker (discovery) | Access/runtime and broker security audit | Verify native producer and applicable cloud pair |
+| L06 | MongoDB and Oracle audit | Authentication, privilege changes and sensitive access | Verify product roles, editions, audit capabilities and applicable ATT&CK inputs |
+| L07–L09 | Kubernetes control plane, nodes and AWS | Audit, runtime operations, cloud security APIs and findings | Include data/control-plane scope and verified applicability |
+| L10–L12 | Software delivery, artifact integrity and suppliers (discovery) | CI/CD audit, trust decisions, supplier-specific events | Resolve products, incoming references and supplier links |
+| L13–L14 | AI/MCP (if applicable) | Model-policy/usage decisions, agent/tool authorization | Discover applicability if an AI component exists; product capability is unverified |
+| X1–X3 | Time, collection/tooling health and security tooling | Time quality, source silence/lag, parser outcomes, security-tool findings | Use appropriate upstream guidance and local policies |
 
-Tier values are illustrative and depend on the actual requirement driver. Assess one source per producing stream, record supplier links for externally hosted services, and keep prompts and tool contents out of raw repository data.
+All requirements, tiers, source IDs and app mappings require review in Phase 2. Use synthetic or approved sanitised summary evidence. This example drives the initial reusable product mappings; the compiler also evaluates a second synthetic application using different components, proving that application choices are independent of the knowledge graph.
 
-## Mortgage app worked example
+## Additional application contexts
 
-![Illustrative mortgage application stack with the React, Node.js, Java/Tomcat, MongoDB and Oracle components mapped to layers and AWS/Kubernetes foundations](diagrams/mortgage-stack.svg)
+The complete KB supports Enterprise, Mobile and ICS discovery. AI-assisted services may have model/inference (L13) or MCP/agent/tool (L14) observables that require reviewed native sources or local policy. Assess credential events by their identity producer and hosted AI supplier relationships in D6; related functional telemetry stays in its own layer. AI telemetry is applicable only when such producers are present.
 
-This fictional mortgage stack is one example of the application-agnostic model. The following rows demonstrate candidate product requirements and application-specific coverage statuses. Product-version capabilities, applicable standards, owners and collection thresholds need confirmation in Phase 2. The first catalog increment focuses on D3, with reusable product baselines that can support other applications. This example makes no assumption about deployed AI or MCP components; assess D7 where an application has applicable producers or unresolved AI discovery.
-
-| Layer | Component / source candidate | Minimum security events | Tier | Owner role | Proposed driver | Illustrative RHS status |
-| --- | --- | --- | --- | --- | --- | --- |
-| L01 | Identity provider (discovery) | Sign-in success/failure, MFA and privilege change | 1 | Identity | Internal detection policy | unknown |
-| L02 | Ingress/API edge (discovery) | Denied requests, security-rule actions | 1 | Edge | Internal detection policy | unknown |
-| L03 | Cloud/network flows (discovery) | Flow accept/reject and security-rule actions | 2 | Network | Internal investigation policy | unknown |
-| L04 | React frontend business audit via trusted backend | Authentication and significant customer workflow actions, outcome and correlation ID | 1 | Application | Internal audit policy | unknown |
-| L04 | Node.js API access/security audit | Auth failure/success, denied sensitive actions, privilege or workflow changes | 1 | Application | Internal detection policy | partial |
-| L04 | Java service application audit | Access decisions, account and workflow changes | 1 | Application | Internal detection policy | unknown |
-| L05 | Tomcat container access/runtime | Administrative authentication, access errors, deployment changes | 2 | Middleware | Internal investigation policy | missing |
-| L05 | Message broker placeholder (discovery) | Auth failures, access denials, topic/queue operations | 2 | Middleware | Internal investigation policy | unknown |
-| L06 | MongoDB audit | Authentication, authorisation, role changes and sensitive access | 1 | Database | Internal detection policy | missing |
-| L06 | Oracle audit | Login attempts, privilege changes and sensitive data access | 1 | Database | Internal detection policy | partial |
-| L07 | Kubernetes audit | RBAC changes, exec requests and workload mutations | 1 | Platform | Internal detection policy | unknown |
-| L08 | Kubernetes workers/container runtime | Privileged operations, runtime start/stop, host authentication | 1 | Compute | Internal detection policy | unknown |
-| L09 | AWS CloudTrail | IAM and security-sensitive API/control-plane changes | 1 | Cloud | Internal detection policy | unknown |
-| L09 | AWS Config/GuardDuty findings (Config discovery) | Security-relevant changes and findings | 1 | Cloud security | Internal detection policy | unknown |
-| L10 | Source control and CI/CD (discovery) | Privilege changes, pipeline changes, build and deployment approvals | 2 | Delivery platform | Internal investigation policy | unknown |
-| L11 | Dependency and artifact integrity services (discovery) | Integrity verification failures, signature and attestation decisions, dependency trust-policy actions | 1 | Software supply-chain owner | Internal detection policy | unknown |
-| L12 | SaaS and third-party services (discovery) | Supplier-specific support access, integration trust changes and provider security notifications | 2 | Service / supplier owner | Internal risk policy | unknown |
-| X1 | Time quality | Clock drift and time-sync failure | 1 | Platform | Internal correlation policy | unknown |
-| X2 | AWS CloudWatch collection and pipeline health | Delivery failures, source silence, ingestion lag and parser failures | 1 | SIEM platform | Internal collection policy | unknown |
-| X3 | Security tooling (discovery) | EDR/vulnerability/CSPM finding and coverage change | 2 | Security tooling | Internal investigation policy | unknown |
-
-If a Node.js source has passing authentication events but privilege changes are absent, report partial. If Tomcat has no onboarded access/runtime stream, report missing. With no reliable CloudTrail evidence, report unknown. Resolve unknown discovery items with the application owner before treating the stack as complete.
-
-Phase 2 first resolves reusable D3 product baselines with product owners and verifies requirements, then extends the initial example mapping to its Kubernetes/AWS components and remaining in-scope sources. Review the resulting evidence-based gap report at the Phase 2 gate. Exercise the same report mechanism with another small synthetic application mapping that selects a different subset of the catalog to demonstrate that coverage calculation is application-agnostic.
+Later phases add Splunk bindings, approved fixtures and correlated detection tests. Keep collection evidence review operationally useful before scenario tooling is available.

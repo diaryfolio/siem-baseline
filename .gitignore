@@ -46,3 +46,10 @@ pseudonymization-map*
 # Generated reports (retain the directory placeholder).
 /reports/*
 !/reports/.gitkeep
+
+# Official knowledge bundles and generated indexes belong in an external
+# cache. These defensive rules protect accidental local cache paths.
+/knowledge/cache/
+/knowledge/bundles/
+/.cache/attack/
+/.attack-cache/

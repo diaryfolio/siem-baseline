@@ -1,21 +1,21 @@
-# ADR 0003 — Three security logging tiers
+# ADR 0003 — Approved requirement profiles and tiers
 
 Status: proposed for Phase 1 approval.
 
 ## Context
 
-Collection costs and delivery priorities differ across detection, investigation and retention requirements. Priority must be consistent across products and independent of taxonomy.
+ATT&CK provides relevant telemetry options across many platforms and techniques. Actual mandatory collection depends on selected threat and policy requirements, deployed product scope and collection priority.
 
 ## Decision
 
-Use Tier 1 for detection-critical, Tier 2 for investigation and Tier 3 for compliance/retention. Every baseline row includes one tier, minimum events, owner and documented driver (an ATT&CK Data Component, technique or Detection Strategy, PCI-DSS, CIS or internal policy). Choose the highest required tier when drivers overlap. Determine priority using the security event and documented driver across all layers, including delivery, artifact integrity and third-party services. ATT&CK relationships are optional reviewed metadata in the events registry; baseline rows link to those events and may use an ATT&CK reference as a requirement driver.
+Use Tier 1 detection-critical, Tier 2 investigation and Tier 3 compliance/retention. Approved profiles select ATT&CK techniques/strategies/analytics and local requirement groups with a documented driver and tier. Compile applicable reviewed required events, quality and accountable owner. Review unresolved selections and candidate applicability; exclude only approved scope/alternative decisions. Merge overlapping requirements and choose the highest priority tier.
 
 ## Consequences
 
-Gap reports can prioritise detection-critical findings and retain compliance visibility. Product and security owners must verify applicability, event capabilities and acceptance criteria. Specific retention and response targets require policy approval.
+Required baselines reflect deliberate choices while the broader candidate set remains discoverable. Collection counts do not imply validated detection coverage. Local risk/policy drivers supplement ATT&CK guidance when needed.
 
 ## Alternatives
 
-A binary mandatory/optional model hides differences in priority. A numeric risk score without consistent policy drivers is harder to audit.
+Requiring every upstream analytic would combine different platforms, environments and priorities. A flat binary list would obscure the rationale and relative urgency.
 
 See [baseline method](../02-baseline-method.md).

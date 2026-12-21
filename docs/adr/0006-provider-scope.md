@@ -1,21 +1,21 @@
-# ADR 0006 — Provider scope and replaceable adapters
+# ADR 0006 — Replaceable fixture providers
 
 Status: proposed for Phase 1 approval.
 
 ## Context
 
-The user reported finding OTRF Mordor / Security-Datasets outdated. The finding was supplied in the bootstrap brief and recorded on 2026-12-21; the date of the user's original investigation was unspecified. Independent recency of that excluded provider is UNVERIFIED.
+The user reported finding OTRF Mordor / Security-Datasets outdated, recorded on 2026-12-21. The original assessment date and independent current recency are UNVERIFIED.
 
 ## Decision
 
-Keep OTRF Mordor / Security-Datasets out of scope. Initially target Splunk attack_data and Elastic integrations, subject to approved licensing and relevant baseline items. Design provider adapters behind a shared discovery, manifest normalisation, licensing, byte retrieval and revision interface.
+Keep OTRF out of initial scope. Evaluate Splunk attack_data and Elastic integrations for supplemental approved fixtures. Use a small shared discovery, metadata, licensing, byte-retrieval and revision contract for adapter implementations. Keep the canonical MITRE ATT&CK release acquisition separate.
 
 ## Consequences
 
-The sync pipeline can add or remove a provider without changing neutral IDs, the baseline or scenario execution model. Provider-specific changes stay confined to adapters. Dataset providers are upstream fixture sources, distinct from application supplier relationships in the D6 reporting view. An excluded provider can be reconsidered through an explicit decision and review.
+Fixture providers can be added or removed without altering KB identity, native source IDs, profile selections or scenario semantics. Source-specific issues stay within adapters. Revisit exclusions only through a reviewed decision.
 
 ## Alternatives
 
-A provider-specific monolithic sync increases the cost of changes. Including every available dataset would expand maintenance before the core gap-report model is proven.
+A monolithic provider implementation complicates source evolution. Importing every dataset increases maintenance before coverage reporting is proven.
 
-See [datasets](../04-datasets-and-vendoring.md) and [open questions](../09-open-questions.md).
+See [datasets](../04-datasets-and-vendoring.md).

@@ -1,21 +1,21 @@
-# ADR 0007 — Mandatory fail-closed sanitisation
+# ADR 0007 — Mandatory deterministic sanitisation
 
 Status: proposed for Phase 1 approval.
 
 ## Context
 
-Security logs from any application can expose personal or sector-specific confidential information, credentials and internal infrastructure, including package provenance, SaaS tenant metadata, confidential supplier relationships, live AI prompts/responses, agent memory, tool arguments/results and authentication tokens. Manual review can miss sensitive values and scanner errors can create silent gaps.
+Production audit records, supplier names, AI prompt/tool payloads and credential values can expose confidential or personal information. The full public ATT&CK KB can also contain public threat references that are unsuitable as actual synthetic fixtures.
 
 ## Decision
 
-Require deterministic secrets, entity/PII, network allowlist, organisational term and applicable provenance/policy checks. Fail closed on violation, incomplete coverage or processing errors in strict zones. Use local and pre-commit protection, GitHub push protection, required CI checks, protected main and scheduled rescans. All AI/Copilot review is advisory.
+Keep original public KB bytes in a separate verified external cache. Use deterministic secret, entity/PII, network allowlist, organisational term, provenance and applicable safety checks for owned and scenario content. Require approved safe application evidence and redacted reports. Fail closed on violations and unprocessable gated content. Operate local checks, GitHub push protection, mandatory PR checks, protected main and scheduled rescans. AI-assisted review remains advisory.
 
 ## Consequences
 
-A problematic or unprocessable sample blocks acceptance. The project must maintain policy, detector coverage, scoped exceptions and redacted diagnostics. Security retains approval responsibility, including review of synthetic false positives.
+KB integrity checks and sample sanitisation have different inputs. Public knowledge references never authorise copying sensitive logs. Security owns scanner coverage and narrow expiring exceptions.
 
 ## Alternatives
 
-Manual-only or AI-only review is difficult to reproduce and cannot guarantee a mandatory gate. Fail-open handling risks silent sensitive-data exposure.
+Manual-only or model-only review cannot reliably enforce mandatory reproducible controls. Fail-open processing may expose data.
 
 See [sanitisation](../05-sanitisation.md).

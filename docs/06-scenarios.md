@@ -1,6 +1,6 @@
 # Scenarios
 
-Atomic samples validate individual event formats and parsing. Sequences combine the same reviewed samples or executable tests to validate collection, temporal relationships and detection expectations across producers.
+Atomic samples validate individual native event formats and parsing. Sequences combine reviewed samples or executable tests to validate collection, temporal relationships and detection expectations across producers. Select validation cases from compiled logging requirements and relevant MITRE ATT&CK® analytics, with supplemental cases for local policy.
 
 ## Content types
 
@@ -25,7 +25,7 @@ The following upstream projects and executable definitions were checked from the
 | Atomic Red Team | [a0e3f9b](https://github.com/redcanaryco/atomic-red-team/commit/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6), 2026-11-06 23:36:18Z | ATT&CK-mapped executable tests. T1136.001 includes a Windows local account creation test with GUID 6657864e-0323-4206-9344-ac9cd7265a4f. [Pinned test YAML](https://github.com/redcanaryco/atomic-red-team/blob/a0e3f9bc69fed2fd711bd1f1aa87a40c33482fe6/atomics/T1136.001/T1136.001.yaml) |
 | Stratus Red Team | [2b63bed](https://github.com/DataDog/stratus-red-team/commit/2b63bed6d0d976b03e5124011ac9d53a9e6ecdf2), 2026-12-14 15:39:04Z | Cloud and Kubernetes emulation tests, including `k8s.credential-access.steal-serviceaccount-token`. [Pinned test source](https://github.com/DataDog/stratus-red-team/blob/2b63bed6d0d976b03e5124011ac9d53a9e6ecdf2/v2/internal/attacktechniques/k8s/credential-access/steal-serviceaccount-token/main.go) |
 
-Pin tool releases/revisions and test identifiers during Phase 6, verify prerequisites, expected events, licence obligations and cleanup in an authorised disposable lab. No upstream execution was performed during documentation verification. The project-specific thin YAML format adds the timing and expected observations needed across products.
+Pin tool releases/revisions and test identifiers during Phase 6, verify prerequisites, expected events, licence obligations and cleanup in an authorised disposable lab. No upstream execution was performed during documentation verification. The project-specific thin YAML format adds timing and expected observations across products. Obtain strategy/analytic and technique context from the pinned KB; refer to its IDs/release instead of copying detection descriptions. The compiled baseline already records applicable input lineage. A scenario adds test execution and expected observations independently of whether the relevant telemetry is onboarded.
 
 ## Scenario contract
 
@@ -33,6 +33,7 @@ Pin tool releases/revisions and test identifiers during Phase 6, verify prerequi
 | --- | --- |
 | id, name, type | Stable scenario identifier, title and one of benign, adversarial, cross-layer |
 | attack | Optional ATT&CK technique IDs describing the scenario’s intended behaviour |
+| attack_analytics | Optional references to the relevant analytic IDs and pinned ATT&CK release |
 | attack_flow | Optional pinned URL to an Attack Flow narrative |
 | layers | Registered layer or cross-cutting IDs and relevant security context covered by the narrative. Each actual source retains its single producer-layer or cross-cutting classification. L01–L14 and X1–X3 are the active taxonomy identifiers. |
 | bindings | Typed, synthetic variables reused across relevant steps (e.g., user, source IP, host, session ID, target account). |
@@ -212,6 +213,6 @@ Keep the sample sequence focused on metadata and synthetic policy outcomes. A de
 
 ## Evaluation and lifecycle
 
-Each scenario renderer validates schema, references, binding values, time constraints and expected observations before execution. Map detection labels to the target SIEM's validation binding. The optional ATT&CK relationships in the product events registry describe telemetry relevance; scenario attack tags describe the intended behaviour. Reference an applicable Detection Strategy or Analytic in reviewed acceptance-test metadata when useful. Record actual observation and detection results separately. Report expected and observed event count, required fields, correlation equality, timestamp window, transport delay and detection results (pass, fail or unknown) with redacted evidence. A benign scenario may assert absence of a known unwanted alert within the defined window. Missing observations, unavailable tests and incomplete correlations remain visible.
+Each scenario renderer validates schema, references, binding values, time constraints and expected observations before execution. Map detection labels to the target SIEM's validation binding. ATT&CK input lineage is obtained from the pinned KB through reviewed mappings and the compiled baseline. Scenario attack tags and optional analytic references describe the test’s intended behaviour and prerequisites. Reference an applicable Detection Strategy or Analytic in reviewed acceptance-test metadata when useful. Record actual observation and detection results separately. Report expected and observed event count, required fields, correlation equality, timestamp window, transport delay and detection results (pass, fail or unknown) with redacted evidence. A benign scenario may assert absence of a known unwanted alert within the defined window. Missing observations, unavailable tests and incomplete correlations remain visible.
 
-Review scenario semantics when source samples, schemas, pipeline configuration, or upstream test versions change. Re-run against the approved target and update the dated app evidence and gap report when acceptance checks support it. Reference [baseline method](02-baseline-method.md), [data model](03-data-model.md) and [sanitisation](05-sanitisation.md).
+Review scenario semantics when source mappings, compiled requirements, source samples, schemas, pipeline configuration, ATT&CK release or upstream test versions change. Re-run against the approved target and update the dated app evidence and gap report when acceptance checks support it. Reference [baseline method](02-baseline-method.md), [data model](03-data-model.md) and [sanitisation](05-sanitisation.md).

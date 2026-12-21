@@ -2,71 +2,112 @@
 
 ## Agent do and don't
 
-- Do read [AGENTS.md](../AGENTS.md), the roadmap and relevant ADRs before editing.
-- Do record requirement drivers, stable IDs, review evidence and open questions.
-- Do work in the current approved phase and stop at its gate.
-- Do use synthetic or approved sanitised information.
-- Don't commit raw captures, secrets or real customer or infrastructure identifiers.
-- Don't edit vendored bytes by hand, use them directly in scenarios, or bypass a CI control.
+- Read [AGENTS.md](../AGENTS.md), the approved roadmap and relevant ADRs.
+- Use the complete versioned MITRE ATT&CK® knowledge base for detection and telemetry discovery.
+- Review source mapping, applicability and requirement decisions before making a baseline mandatory.
+- Keep actual collection evidence distinct from upstream detection guidance.
+- Use approved synthetic or sanitised metadata, report unresolved items, and comply with phase and review gates.
 
 ## Purpose
 
-The security blitz needs a repeatable way to assess security logging across any application stack, regardless of industry, product selection, hosting model or SIEM. For each application, establish which security logs must be collected, which are onboarded and what is missing. Operations teams need a product-level checklist; security architects need coverage across layers; management needs a domain-level view of gaps and accountability.
+For any application stack, identify required security telemetry, verified onboarding and outstanding gaps. The project supports security architects, SIEM/platform teams, application owners and management with a reproducible, product-aware assessment.
 
-The first deliverable is a baseline catalog, an application mapping and a gap report. Reviewed atomic log samples and sequenced scenarios later support parsing, detection and collection validation. Splunk is the initial SIEM. Elastic and Sentinel are possible targets, using separate bindings over the same baseline.
+ATT&CK already describes adversary techniques, detection strategies, platform analytics, Data Components and granular log-source references. This repository consumes the complete Enterprise, Mobile and ICS knowledge graph and adds local decisions and operational evidence to determine what must be collected for a particular deployment.
 
-## Scope and non-goals
+## Core architecture
 
-The catalog covers identity, edge/network, application/data, platform/infrastructure, software delivery, supply chain & third parties, and AI & agentic systems domains plus cross-cutting time, health and tooling. Model each deployed component and resolve the sources it produces or relies on. Require minimum event types and evidence of usable collection for each applicable baseline item.
+![ATT&CK-first architecture](diagrams/attack-first-pipeline.svg)
 
-The catalog describes reusable products, producing sources and security events. Software delivery and supply chain & third parties have independent domains and coverage roll-ups. The latter covers dependency/artifact integrity and supplier-specific SaaS and third-party activity; related functional-layer coverage is linked to each external dependency. D7 covers AI-specific model/inference and agent/tool-access audit streams. Conventional authentication, infrastructure, data-access and supplier-specific streams retain their own producing layers. Each application has its own mapping and evidence under apps/. An application can select any combination of registered products, versions and applicable layers. The gap-report mechanism evaluates the selected mapping and handles unresolved products or applicability as discovery findings.
+The complete official KB is retrieved from one pinned release, verified and indexed locally. The source extraction retains upstream log-reference identity, analytic relationships, platform information and provenance. A reviewed local mapping resolves that input to concrete product streams and event selectors under the taxonomy.
 
-The first worked example is a fictional mortgage web application with a React frontend, Node.js and Java/Tomcat services, MongoDB and Oracle databases, hosted on Kubernetes on AWS. Surrounding identity, network, delivery, artifact integrity, SaaS/third-party services and security tooling are discovery items for this example. Its component choices guide the initial catalog increment; subsequent applications can reuse existing product baselines and extend the catalog with other products.
+A logging profile determines which applicable ATT&CK inputs are required. Reusable local product requirements supplement ATT&CK for business audit, supplier security, AI telemetry, collection health, investigation and retention. The compiler combines these with the application's actual component inventory, roles and choices. It emits independent required and candidate/discovery views.
 
-This project does not build a SIEM, detection engine, log shipper, attack-technique-organised dataset collection or general-purpose upstream replay framework. Existing upstream projects supply reusable artifacts and emulation where appropriate.
-
-## How the pieces fit
+The gap report joins compiled mandatory requirements to dated source/event/field evidence for the selected application and SIEM target. It reports collection status, coverage priority, supplier linkage and affected ATT&CK analytics. Detection validation requires separate test evidence.
 
 ```mermaid
 flowchart LR
-  Model["Taxonomy and tiers"] --> Catalog["Product baseline and events"]
-  Catalog --> Gap["Gap report per selected application"]
-  AppA["Application A inventory and evidence"] --> Gap
-  AppB["Application B inventory and evidence"] --> Gap
-  Binding["SIEM bindings"] --> AppA
-  Binding --> AppB
-  Gap --> Decision["Coverage priorities and owners"]
-  Gap --> Suppliers["D6 supplier dependency view"]
-  Catalog --> Curate["Curated samples"]
-  Curate --> Scenario["Scenario expectations"]
-  Scenario -. "Validation evidence" .-> AppA
-  Scenario -. "Validation evidence" .-> AppB
+  KB["Complete pinned ATT&CK KB"] --> Extract["Log-source and context index"]
+  Extract --> Candidate["Discovery candidates"]
+  Mapping["Reviewed product/source mappings"] --> Candidate
+  Profile["Approved logging profile"] --> Compiler["Baseline compiler"]
+  Candidate --> Compiler
+  Local["Local supplemental requirements"] --> Compiler
+  App["Selected application, role and supplier inventory"] --> Compiler
+  Compiler --> Required["Required telemetry"]
+  Compiler --> Review["Unreviewed or unresolved candidates"]
+  Evidence["Dated collection evidence"] --> Gap["Gap report"]
+  Required --> Gap
+  Review --> Gap
+  Gap --> Summary["Domain, layer, D6 and ATT&CK views"]
 ```
 
-The catalog is the left-hand side of the coverage calculation. The right-hand side is the selected application’s component inventory, source applicability and evidence of onboarding. Each application is evaluated independently against the shared catalog. A baseline or binding alone cannot prove collection. The gap report highlights missing, incomplete and unverified items. Samples, ingestion checks and scenario assertions can strengthen the evidence during later phases.
+## Project scope
+
+The complete upstream KB includes tactics, techniques, sub-techniques, detection strategies, analytics, Data Components, groups, software, campaigns, mitigations, relationships and collection metadata. Preserve all of it in the verified knowledge cache. Use detection/log-source relationships for candidate extraction and threat-context relationships for profile selection and explanation. Active objects participate in current views; historical/revoked/deprecated content remains available for traceability.
+
+The local taxonomy has seven management domains, fourteen producing layers and three cross-cutting categories. It covers identity, edge/network, application/data, hosting, software delivery, supply chain/third parties and AI/agent systems. Each source has one producing-layer or cross-cutting ID.
+
+Splunk is the first SIEM binding target. Elastic and Sentinel are possible later bindings. Library products, requirement profiles, application identities and source IDs remain platform-neutral.
+
+The first worked example is a fictional mortgage application with React, Node.js and Java/Tomcat, MongoDB and Oracle, Kubernetes and AWS. Other applications can use different products, including Mobile, ICS or AI/MCP components where applicable. The example guides the initial catalog increment, and the same compiler and gap-report contracts serve any valid app mapping.
+
+The design stays focused on source requirements and verifiable collection. Use existing ATT&CK tools for threat knowledge, Splunk/Elastic fixtures where approved, and existing emulation projects for execution tests.
+
+## Repository structure
+
+```text
+siem-baseline/
+  README.md, AGENTS.md, CLAUDE.md, SECURITY.md, NOTICE, LICENSES/
+  docs/
+  knowledge/
+    attack.lock.yaml
+  model/
+    domains.yaml, layers.yaml, crosscutting.yaml, tiers.yaml, schema/
+  catalog/
+    products/<vendor>/<product>/
+      product.yaml, sources.yaml, events.yaml, requirements.yaml
+    paired-sources.yaml
+  mappings/
+    attack/<vendor>/<product>.yaml
+    fixtures/<provider>.yaml
+  profiles/<profile>.yaml
+  apps/<application>.yaml
+  data/
+    vendor/<provider>/
+    vendor.lock.yaml
+    own/<vendor>/<product>/<log-type>/<format>/
+  scenarios/{benign,adversarial,cross-layer}/
+  siem/{splunk,elastic,sentinel}/
+  policy/
+    sanitisation/
+    freshness.yaml
+  tools/
+    attack-kb/, compile-baseline/, lint/, gap-report/
+    sanitiser/, sync/, scenario-render/, replay/
+  reports/
+  .github/
+```
+
+In Phase 1 these directories are scaffolding. The YAML files and tools land at their roadmap gates. The complete raw ATT&CK bundles and generated index reside in an approved external cache, and generated local reports are ignored by Git. Production captures, sensitive working files and pseudonymisation keys/maps also remain outside the repository.
 
 ## Glossary
 
 | Term | Meaning |
 | --- | --- |
-| Domain | Management grouping of related layers (D1–D7). |
-| Layer | Technical producing system category (L01–L14). |
-| Cross-cutting | Independent category applicable across layers (X1–X3). |
-| Log source | A distinct stream or producer-defined family of logs with a stable ID. |
-| Baseline item | Required source with minimum events, tier, accountable owner and requirement driver. |
-| Event registry | Product-specific definitions of security events, required fields and optional reviewed ATT&CK relationships. |
-| ATT&CK Data Component | A telemetry concept associated with detection context, referenced by DC identifier when an event provides the relevant observable. |
-| Requirement driver | Documented reason for collection, such as an ATT&CK Data Component or detection reference, PCI-DSS control, CIS recommendation or internal policy. |
-| SIEM binding | Platform-specific representation of a neutral source or event with parser and validation details. |
-| Onboarded | Required events are arriving and meet the agreed acceptance checks, supported by dated evidence. |
-| Atomic sample | A small, traceable, sanitised log example representing one event. |
-| Scenario | A time-ordered set of events or emulation actions with expectations and correlated bindings. |
-| Supplier relationship | Application-specific linkage to an external service or dependency, including relevant functional-layer and supplier-specific coverage. |
-| MCP | Model Context Protocol, an interface for accessing tools, resources and prompts. Classify dedicated agent/tool audit under L14. |
-| Model tokens | Numeric model input/output usage units. Credential tokens grant access and are confidential secrets; their lifecycle and validation audit belong with the relevant identity producer. |
-| Vendor zone | Immutable, reviewed snapshots of selected upstream dataset files. |
-| Own zone | Project-controlled synthetic or sanitised samples with provenance. |
+| ATT&CK collection | Enterprise, Mobile or ICS knowledge collection. Separate from local D1–D7 reporting domains. |
+| Detection strategy (DET) | Upstream detection approach linked to a technique; groups relevant platform analytics. |
+| Analytic (AN) | Upstream platform-specific detection description and log-reference metadata. |
+| Data Component (DC) | Upstream telemetry concept and log-source permutations. |
+| Upstream reference | Exact collection, Data Component ID, source name and channel, associated analytic(s) and pinned release. |
+| Source | Local product stream with stable ID and producing layer/category. |
+| Event | Reviewed product-native observable/selector, mapped from upstream or defined as a local supplement. |
+| Discovery candidate | Potentially relevant ATT&CK input awaiting mapping, applicability or requirement review. |
+| Logging profile | Approved ATT&CK selections and local requirement groups with priorities and decisions. |
+| Compiled baseline | Generated set of required source/event/field assessments for one application and collection target. |
+| Collection evidence | Dated safe evidence of source presence, event coverage, accepted fields and quality. |
+| Detection evidence | Results of an actual detection-validation test with its conditions. |
+| Supplier relationship | External service or dependency linked to existing producing-layer coverage, shown in D6. |
 
 ## Design and delivery
 
-Read [taxonomy](01-taxonomy.md), [baseline method](02-baseline-method.md) and [data model](03-data-model.md) for the core design. [Datasets](04-datasets-and-vendoring.md), [sanitisation](05-sanitisation.md) and [scenarios](06-scenarios.md) govern later fixture work. [Governance](07-governance-and-gates.md) establishes repository ownership and required checks. The [roadmap](08-roadmap.md) defines the phase gates, with unresolved decisions in [open questions](09-open-questions.md). See the [architecture decisions](adr/) and [diagram library](diagrams/README.md) for supporting rationale and relationships.
+Start with [the complete ATT&CK KB](10-attack-knowledge-base.md), [taxonomy](01-taxonomy.md), [baseline method](02-baseline-method.md) and [data model](03-data-model.md). [Datasets](04-datasets-and-vendoring.md), [sanitisation](05-sanitisation.md) and [scenarios](06-scenarios.md) describe supplementary validation. [Governance](07-governance-and-gates.md), [roadmap](08-roadmap.md) and [open questions](09-open-questions.md) control delivery and review. See [ADRs](adr/) and the [diagram library](diagrams/README.md).

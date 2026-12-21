@@ -1,6 +1,6 @@
 # Taxonomy
 
-The authoritative taxonomy has three levels, Domain → Layer → Log source, and an independent band of cross-cutting categories. Phase 2 will encode it in model/domains.yaml, model/layers.yaml, model/crosscutting.yaml and model/tiers.yaml.
+The authoritative local taxonomy has three levels, Domain → Layer → Log source, and an independent band of cross-cutting categories. Phase 2 will encode it in model/domains.yaml, model/layers.yaml, model/crosscutting.yaml and model/tiers.yaml. MITRE ATT&CK® Enterprise, Mobile and ICS collections and Data Components are upstream knowledge categories; they are distinct from these management domains. Map reviewed upstream log references to local producing streams without redefining ATT&CK objects.
 
 ## Domains and layers
 
@@ -39,11 +39,11 @@ See the [layer diagram](diagrams/layer-model.md).
 
 Layer IDs use an uppercase L followed by exactly two decimal digits, from L01 to L99. The current layers are L01 through L14, and a future layer is allocated the next ID, such as L15. This preserves ascending order in ordinary text sorting. Current domain IDs are D1–D7, and active cross-cutting IDs are X1–X3. The former X4 External category is retired following the move of supplier-specific telemetry into D6/L12; reserve its identifier against reuse.
 
-A log-source ID uses its full layer or cross-cutting prefix, a dot and a positive sequence number padded to at least two digits, for example L04.03 or X2.01. Allocate IDs centrally in the catalog, unique across all products. A layer ID determines the domain through the model. Cross-cutting IDs determine their independent category. Never encode vendor, SIEM or tier in the ID, and preserve a retired ID against reuse. Logically identical sources across application instances share their catalog ID. Product variants with different required streams have distinct IDs.
+A log-source ID uses its full layer or cross-cutting prefix, a dot and a positive sequence number padded to at least two digits, for example L04.03 or X2.01. Allocate IDs centrally in the local source registry, unique across all products. The same source can participate in multiple ATT&CK analytic relationships; those links derive from reviewed mappings and the pinned knowledge graph rather than the source ID. A layer ID determines the domain through the model. Cross-cutting IDs determine their independent category. Never encode vendor, SIEM or tier in the ID, and preserve a retired ID against reuse. Logically identical sources across application instances share their catalog ID. Product variants with different required streams have distinct IDs.
 
 ## Classification and paired sources
 
-1. Classify by the producing source and the particular log stream. One source maps to exactly one layer or one cross-cutting category, even when its product spans several layers.
+1. Classify by the producing source and the particular log stream. One source maps to exactly one layer or one cross-cutting category, even when its product spans several layers. An ATT&CK Data Component may map to different producers in several layers; resolve the exact upstream log reference and product scope to the appropriate local source.
 2. For a cloud-managed service with a separate cloud control plane, assess the data-plane/broker source plus its L09 cloud management/audit source. Link the two catalog IDs in catalog/paired-sources.yaml; control-plane sources may serve several pairs. The app inventory assesses the applicable pair members individually. For SaaS, assess the available service-management and supplier-specific audit streams according to their actual producers and retain their functional or L12 classifications. Record a gap if an expected management source is unavailable or unverified.
 3. A broker used as a durable data store remains L05. Promote the tier of sensitive or detection-critical events through a documented requirement driver.
 4. For self-hosted brokers on Kubernetes, the broker's own logs are L05, orchestration audit and pod lifecycle are L07, and node/OS/container runtime telemetry is L08.
@@ -198,4 +198,18 @@ The rows below describe design-level source categories. Product-specific availab
 
 For managed logging delivered through a shared cloud service, distinguish the data-plane and management event classes by the activity that generated them. Investigate available event coverage before declaring either class complete. If a service supports an application’s sensitive data path and requires stronger security monitoring, document the increased tier. When it also supports the SIEM pipeline, report collection lag/failures separately under X2.
 
-The decision is recorded in [ADR 0001](adr/0001-taxonomy.md) and [ADR 0002](adr/0002-classification-and-paired-sources.md). Tier rules are defined in [baseline method](02-baseline-method.md).
+## Map upstream knowledge to taxonomy
+
+```mermaid
+flowchart LR
+  DC["ATT&CK Data Component"] --> Ref["Exact name/channel reference"]
+  Ref --> Map["Reviewed product/role mapping"]
+  Map --> Source["Stable local source ID"]
+  Source --> Layer["One producing layer or cross-cutting category"]
+  Source --> Event["Reviewed native event selector"]
+  Layer --> Domain["Local management domain"]
+```
+
+The local layer describes the actual producer. For example, MITRE may reference a logon Data Component across Windows, Linux and SaaS sources; map each concrete stream independently. Store upstream source/channel labels as provenance in mappings/attack/, while operational SIEM bindings remain separate. Unmatched or ambiguous input references are discovery findings. Local supplemental events and ATT&CK-derived requirements use the same taxonomy.
+
+The decision is recorded in [ADR 0001](adr/0001-taxonomy.md), [ADR 0002](adr/0002-classification-and-paired-sources.md) and [ADR 0012](adr/0012-attack-first-knowledge-base.md). Tier rules are defined in [baseline method](02-baseline-method.md).

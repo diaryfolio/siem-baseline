@@ -4,18 +4,18 @@ Status: proposed for Phase 1 approval.
 
 ## Context
 
-Investigation and detection scenarios rely on correlation between events containing shared identifiers, outcomes and timestamps, including shared supplier or integration identifiers across functional and supplier-specific streams. Removing every such field would damage parsing and sequence meaning.
+Parsing, correlation and scenario assertions depend on shared actor, host, session, supplier, tool and run identifiers. Removing all identifiers damages those relationships.
 
 ## Decision
 
-Replace sensitive values with deterministic, typed synthetic substitutes within an approved correlation scope using protected key material or a controlled mapping. Check collision handling, field types and preserved relative timing. Keep source captures, keys and pseudonymisation mapping tables outside the repository in approved storage.
+Replace sensitive values with deterministic, typed, collision-safe synthetic substitutes within approved scope. Preserve required field types, correlations and relative timing. Retain keys, original captures and mapping tables only in approved external storage. Store non-sensitive transform versions and dates with owned provenance.
 
 ## Consequences
 
-Reviewed sequences retain meaningful relationships and parser shape. Correlation scope, mapping access and retention require security approval. Subsequent scans must still catch leaked or incorrectly transformed fields.
+Samples can be correlated without exposing original identities. Security reviews correlation scope, access and retention. Sanitisation and parser checks remain required.
 
 ## Alternatives
 
-Blanking removes a large amount of useful context. Random per-record values break correlation. Unkeyed hashes of predictable inputs can be guessed.
+Blanking or unrelated random replacements damage event correlation. Unkeyed hashing of predictable inputs exposes identifiers to guessing.
 
 See [sanitisation](../05-sanitisation.md).

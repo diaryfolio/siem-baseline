@@ -2,66 +2,72 @@
 
 ## Purpose
 
-Build an application-agnostic, SIEM-neutral catalog of required security log sources for any application stack.
-Use a Domain → Layer → Log source taxonomy and the independent cross-cutting band.
-Map application components and verified collection coverage to the catalog.
-Deliver the catalog, application mapping and gap report first.
-Add curated atomic logs and correlated scenarios in later approved phases.
+Build an application-agnostic, SIEM-neutral security logging assessment.
+Use the complete version-pinned MITRE ATT&CK® KB as the primary detection and telemetry knowledge source.
+Map upstream log references to local producing streams, apply reviewed policy and resolve application scope.
+Compile required telemetry and compare it with verified collection evidence to produce gap reports.
+Add reviewed fixture samples and detection validation in later approved phases.
 
 ## Workflow
 
-- Keep product baselines, schemas, identifiers, reporting and fixture tooling reusable across applications, industries and deployment models. The mortgage application is the first worked example. Record each application’s inventory, applicability and collection evidence under apps/.
-- Read [the roadmap](docs/08-roadmap.md) and the relevant documentation and ADR before any change.
-- Work docs first. Update the affected documentation and ADR in the same PR if an implementation contradicts them, or stop and ask.
-- Start a roadmap phase only after its explicit user approval. Maintain a phase task list, verify deliverables, reread for contradictions and stop at each gate.
-- Propose design changes before implementing them. Record undecided items in [open questions](docs/09-open-questions.md).
-- Verify external facts against primary sources and record the date and URL. Mark unsupported claims UNVERIFIED.
+- Read [the roadmap](docs/08-roadmap.md), [the ATT&CK design](docs/10-attack-knowledge-base.md) and relevant docs/ADRs before editing.
+- Work docs first. Update affected docs and ADRs in the same PR if a change contradicts them, or stop and ask.
+- Start each roadmap phase only after explicit user approval. Keep a phase task list, verify deliverables, reread for consistency, report assumptions/questions, and stop at each gate.
+- Propose significant design changes for review. Record open decisions in [docs/09-open-questions.md](docs/09-open-questions.md).
+- Verify external facts against primary sources with dates and URLs. Mark unsupported facts UNVERIFIED.
+
+## Knowledge and baseline rules
+
+- Preserve all objects and relationships from the pinned Enterprise, Mobile and ICS STIX collections. Use ATT&CK's canonical IDs, relationships, object versions and original log-reference strings. Keep the public KB in an external verified cache; track its lock metadata. Never hand-edit upstream KB content.
+- Extract current detection strategy → analytic → log-source/Data Component relationships automatically. Keep deprecated and revoked objects for history, outside active candidate selection.
+- Use the complete KB for discovery; apply reviewed platform/role/product mappings, profile selections and local policy to establish the required baseline. Never infer a mandatory requirement from an upstream reference alone. Unresolved references or applicability remain visible.
+- Do not recreate ATT&CK technique, tactic, analytic, data-component or threat-group registries by hand. Product events and source identities are the minimal reviewed native selectors needed for local classification, supplements and collection verification.
+- Derive ATT&CK coverage from compiled source/event requirements and observed evidence. Detection coverage requires actual validated detection evidence.
 
 ## Prohibitions
 
-- Never commit real production data, credentials, real hostnames, IPs, usernames, customer data or raw captures.
-- Never paste unsanitised logs into external tools, including AI assistants.
-- Never hand-edit data/vendor/ or reference it directly from a scenario. Use reviewed samples in data/own/.
-- Never put sourcetypes, SIEM query syntax or SIEM-specific bindings in catalog/.
-- Never weaken or bypass a CI gate. Never edit policy/sanitisation/exceptions.yaml without a stated reason and named approver.
-- Keep raw captures, unsanitised working files and pseudonymisation mappings outside the repository.
+- Never commit real production data, credentials, real internal hostnames/IPs/usernames, confidential supplier or tenant values, customer data or raw captures. Keep raw prompts, tool payloads and unsanitised logs outside the checkout.
+- Never paste unsanitised logs into external tools or AI assistants. Keep pseudonymisation maps and keys outside the repository.
+- Never hand-edit data/vendor/ or reference it from scenarios. Scenario replay uses reviewed data/own/ sample IDs.
+- Never put SIEM sourcetypes or query syntax in the neutral catalog. Preserve original upstream log labels as provenance in mappings; platform bindings belong in siem/.
+- Never bypass CI controls or edit policy/sanitisation/exceptions.yaml without a recorded reason and security approver.
 
 ## Conventions
 
-- Domain IDs D1–D7, cross-cutting IDs X1–X3. Layer IDs use a fixed two-digit number (L01–L14 today, L15 onward in sequence). Source IDs inherit the padded layer prefix, for example L04.03 or X2.01. Preserve published IDs and sort by layer ID.
-- Source IDs identify one producing layer or one cross-cutting category. Derive the domain from the layer. Classify delivery pipeline audit (L10), dependency and artifact-integrity audit (L11), and supplier-specific SaaS/third-party audit (L12) independently. Record the third-party relationship in the app inventory, retain the functional layer of its other streams, and link their coverage in D6 without duplicating source counts. X4 External is retired and reserved against reuse. Use the producing-stream and paired-source rules in [ADR 0002](docs/adr/0002-classification-and-paired-sources.md).
-- Classify model and inference security telemetry (L13) independently from agent and tool-access telemetry, including MCP (L14). Preserve the functional layer of credential lifecycle, cloud, data and supplier audit. Record only approved safe audit metadata and synthetic examples; distinguish model token counts from confidential credentials.
-- Optional reviewed ATT&CK event mappings use current Data Components and relevant techniques, with release/date and rationale. Baselines reference events and may cite ATT&CK as a requirement driver. Keep other requirement drivers and actual onboarding/detection evidence independent. Use the [data model](docs/03-data-model.md#mitre-attck-relationships).
-- Sample ID: `<vendor>.<product>.<log-type>.<event>.<format>[.<variant>]`. Use lowercase slugs. Treat published IDs as stable.
-- Use YAML with two-space indentation, UTF-8, explicit keys, quoted date strings, no duplicate keys or aliases, and stable ordering where order has no semantic meaning.
-- Use sentence case and avoid emoji in documentation. Prefer clear descriptions and repository-relative links. Use SVG or Mermaid diagrams for taxonomy, workflows, relationships and examples where they aid understanding; keep diagram labels consistent with the catalog and design docs.
+- Domain IDs D1–D7; producing layers L01–L14 with fixed two-digit numbering; cross-cutting X1–X3. X4 is retired and reserved.
+- Source IDs such as L04.03 and X2.01 inherit one producing layer/category. Stable IDs remain unique and are never reused. Apply the paired-source rule for applicable cloud management streams. Classify L10 delivery, L11 artifact integrity, L12 supplier audit, L13 AI inference and L14 agent/tool access independently.
+- The application inventory records supplier relationships and functional source evidence. D6 views link assessed source rows without duplicating totals. Record AI token counts as numeric usage; credentials are secrets and their lifecycle audit follows the producing identity system.
+- ATT&CK tuple identity comprises collection, Data Component ID, exact source name and channel, plus analytic-specific mapping scope if required. Local source/event keys stay stable when the KB version changes.
+- Sample IDs use `<vendor>.<product>.<log-type>.<event>.<format>[.<variant>]`. Use lowercase slugs.
+- Use UTF-8 YAML, two-space indentation, quoted ISO dates, no duplicate keys or aliases. Use sentence case and no emoji in docs. Keep Mermaid/SVG diagrams consistent with the design.
 
 ## Zones
 
-| Zone | Purpose | Who or what may edit |
+| Zone | Purpose | Editors / review |
 | --- | --- | --- |
-| docs/, AGENTS.md, CLAUDE.md | Design, decisions and instructions | Contributors, subject to designated owner review |
-| model/, catalog/ | Canonical taxonomy and baseline | Contributors with security architecture review |
-| apps/ | Component inventory and collection evidence | App/log owners, including the responsible supplier/service owner where applicable, with security architecture review |
-| data/vendor/, data/vendor.lock.yaml | Pinned upstream snapshots and integrity metadata | Sync tool only, human review required |
-| data/own/, scenarios/ | Sanitised samples and sequences | Contributors with security and CODEOWNERS review |
-| mappings/, siem/ | External IDs and SIEM bindings | Contributors with platform owner review |
-| policy/ | Sanitisation and freshness controls | Security owners only |
-| tools/, .github/ | Automation and governance | Maintainers with security/platform review as applicable |
-| reports/ | Generated coverage output | Gap-report tool only |
-| LICENSES/, NOTICE | Reviewed upstream attribution | Maintainers with legal/OSS review |
-
-See [governance](docs/07-governance-and-gates.md) for required checks.
+| docs/, agent instructions | Design, decisions, conventions | Contributors and designated owners |
+| knowledge/ | Pinned ATT&CK release lock and attribution references | KB sync maintenance and human review |
+| model/, catalog/ | Taxonomy, local product/source/event definitions and supplements | Security architecture review |
+| mappings/attack/ | Reviewed ATT&CK log-reference mappings | Product/log owners and security architecture |
+| profiles/ | Threat/telemetry selections, local policy sets and decisions | Security architecture and applicable policy owners |
+| apps/ | Component inventory, applicability and collection evidence | App/log/supplier owners and security architecture |
+| mappings/fixtures/, siem/ | Sample provenance mappings and SIEM bindings | Platform owner review |
+| data/vendor/, vendor lock | Approved fixture snapshots | Fixture sync tool, human review |
+| data/own/, scenarios/ | Sanitised samples and sequences | CODEOWNERS and security |
+| policy/ | Sanitisation/freshness configuration | Security owners |
+| tools/, .github/ | Automation, validation and governance | Maintainers, platform/security owners |
+| reports/ | Generated baseline, discovery and gap output | Compiler/report tools |
+| LICENSES/, NOTICE | Source attribution | Maintainers and applicable legal/OSS review |
 
 ## Verification
 
 | Check | Command |
 | --- | --- |
-| Lint | Not yet available (Phase 2/3). |
-| JSON Schema validation | Not yet available (Phase 2/3). |
-| Gap report for a selected application | Not yet available (Phase 2). |
-| Strict sanitisation, vendor integrity | Not yet available (Phases 4 and 5). |
+| Resolve and verify ATT&CK release / query the KB | Not yet available (Phase 2). |
+| Lint and schema validation | Not yet available (Phases 2–3). |
+| Compile baseline and run selected application gap report | Not yet available (Phase 2). |
+| Strict sanitisation and fixture integrity | Not yet available (Phases 4–5). |
 
-Update this table with verified commands as tooling lands. Until then, manually review documentation, references, file boundaries and data safety.
+Record real commands here when they land. During Phase 1, check docs, diagrams, links, YAML examples, directory scope and data safety.
 
-When unsure, ask the user and record the question in [docs/09-open-questions.md](docs/09-open-questions.md).
+When unsure, ask and record the question in [open questions](docs/09-open-questions.md).

@@ -1,17 +1,17 @@
-# Datasets and vendoring
+# Supplementary datasets and vendoring
 
-The shared product baseline drives selection of fixture material across all seven domains, fourteen layers and three active cross-cutting categories in the [taxonomy](01-taxonomy.md). Prioritise approved Tier 1 or 2 product requirements lacking validation samples. For software supply-chain, SaaS and AI events, map upstream fixtures to their actual producing streams, including L11–L14 where applicable; use synthetic equivalents for sensitive or unavailable supplier, model and agent telemetry. Verify candidate AI/MCP fixture availability and rights before selection, and exclude unsafe prompt, tool-payload or credential content. The initial fixture selection supports products in the first worked example; additional applications can reuse those fixtures and drive approved additions to the shared catalog. Use small upstream inputs and derive atomic, parser-representative events from them. Consider synthetic equivalents where licence, safety, size or relevance rules prevent copying.
+The full [MITRE ATT&CK® knowledge base](10-attack-knowledge-base.md) supplies detection-oriented telemetry and does not require a separate library of all example payloads. The compiled, reviewed product requirements drive supplementary fixture selection across the [taxonomy](01-taxonomy.md). Prioritise approved Tier 1 or 2 product requirements lacking validation samples. For software supply-chain, SaaS and AI events, map upstream fixtures to their actual producing streams, including L11–L14 where applicable; use synthetic equivalents for sensitive or unavailable supplier, model and agent telemetry. Verify candidate AI/MCP fixture availability and rights before selection, and exclude unsafe prompt, tool-payload or credential content. The initial fixture selection supports products in the first worked example; additional applications can reuse those fixtures and drive approved additions to the shared catalog. Use small upstream inputs and derive atomic, parser-representative events from them. Consider synthetic equivalents where licence, safety, size or relevance rules prevent copying.
 
 ## Data zones
 
-The vendor zone describes upstream fixture ownership and provenance. A dataset provider is distinct from an application supplier relationship, which is recorded in apps/ and shown in the D6 coverage view.
+The vendor zone describes upstream fixture ownership and provenance. A dataset provider is distinct from the canonical ATT&CK knowledge provider and from an application supplier relationship, which is recorded in apps/ and shown in the D6 coverage view. The ATT&CK release is locked under knowledge/ and its whole bundles stay in the verified external cache.
 
 | Zone | Contents and ownership |
 | --- | --- |
 | `data/vendor/<provider>/` | Curated, byte-for-byte copies of explicitly approved upstream files at pinned revisions. Sync tool is the sole writer. |
 | data/vendor.lock.yaml | Generated record of each pinned source path, local path, commit SHA, SHA-256, licence, pull date and reviewer/date. |
 | `data/own/<vendor>/<product>/<log-type>/<format>/` | Reviewable project-owned synthetic or sanitised derivatives, with manifest and atomic/ payloads. |
-| mappings/ | External dataset or integration IDs to catalog source and event IDs. |
+| mappings/fixtures/ | External dataset or integration IDs to reviewed local source and event keys. |
 | scenarios/ | Behaviours expressed with own-zone sample IDs and executable test references. |
 | Outside repository | Raw captures, unapproved upstream candidates, unsanitised working files, mapping tables and keys. |
 
@@ -74,7 +74,7 @@ Verified on 2026-12-21 from the pinned [root and dataset tree](https://github.co
 | references | Upstream references when available, plus pinned manifest and relevant documentation |
 | sourcetypes | datasets[].sourcetype when supplied; preserve upstream source label separately |
 
-The sample schema reuses the requested legacy names and allows an adapter to translate supported upstream variants. Source metadata and log paths do not substitute for neutral source/event classification. Preserve upstream technique tags as provenance or sample context; only reviewed event semantics establish the optional local ATT&CK relationships.
+The sample schema reuses the requested legacy names and allows an adapter to translate supported upstream variants. Source metadata and log paths do not substitute for neutral source/event classification. Preserve upstream technique tags as provenance or sample context. The canonical ATT&CK analytic relationships are resolved from the pinned KB through mappings/attack/; a sample tag alone does not establish an input mapping or validated detection.
 
 ### Elastic integrations
 
@@ -84,15 +84,15 @@ Verified on 2026-12-21 at the pinned revision. Packages are grouped in `packages
 - [MongoDB log manifest](https://github.com/elastic/integrations/blob/9343d4e39e95f09ae93438756253cfae9020eb20/packages/mongodb/data_stream/log/manifest.yml) specifies a logfile stream. Its [fixture directory](https://github.com/elastic/integrations/tree/9343d4e39e95f09ae93438756253cfae9020eb20/packages/mongodb/data_stream/log/_dev/test/pipeline) contains test-mongodb-debian.log, test-mongodb-ubuntu-4-4-4.log and corresponding expected JSON outputs.
 - The [CloudTrail](https://github.com/elastic/integrations/tree/9343d4e39e95f09ae93438756253cfae9020eb20/packages/aws/data_stream/cloudtrail) and [MongoDB](https://github.com/elastic/integrations/tree/9343d4e39e95f09ae93438756253cfae9020eb20/packages/mongodb/data_stream/log) stream directories each include sample_event.json. Recognise sample events as candidate examples and pipeline expected JSON as parser reference outputs; establish which artifacts represent raw producer inputs before selecting them as replay fixtures.
 
-Map package, stream, fixture path and test kind to neutral source/event IDs. Do not assume every integration contains the same layout or a relevant audit sample. Availability, exact fixture content safety and licence of the initial worked-example product subset remain UNVERIFIED until the selection review in Phase 5.
+Map package, stream, fixture path and test kind to reviewed neutral source/event IDs selected by the compiled baseline. Do not assume every integration contains the same layout or a relevant audit sample. Availability, exact fixture content safety and licence of the initial worked-example product subset remain UNVERIFIED until the selection review in Phase 5.
 
 ### Excluded provider
 
 OTRF Mordor / Security-Datasets is out of scope per the user's finding of outdated material, recorded on 2026-12-21. The user's investigation date and independent current recency are UNVERIFIED. Keep the decision and provider abstraction separate, as described in [ADR 0006](adr/0006-provider-scope.md).
 
-## Adapter interface
+## Fixture adapter interface
 
-The Phase 5 sync tool will provide a shared contract. Each provider adapter must:
+The Phase 5 fixture sync tool (separate from the Phase 2 ATT&CK KB acquisition/index process) will provide a shared contract. Each fixture provider adapter must:
 
 1. Resolve a default-branch or chosen revision to a full immutable commit SHA and expose its commit date.
 2. Discover candidate manifest/test paths and interpret provider metadata, with stable upstream keys.
@@ -120,4 +120,4 @@ flowchart TD
 
 The sync job compares current pinned records with upstream candidate revisions on a schedule. It may propose a diff PR but never auto-merge. Reviewers inspect selected paths, original metadata and hashes, applicable licensing, relevance, data safety, deletions and impact on owned derivatives. Do not overwrite a known-good locked snapshot when retrieval or checks fail. The tool writes the approved snapshot and lock metadata together; subsequent CI recomputes every lock digest and rejects unexpected content, stale path references and mismatched bytes. Only the empty Phase 1 directory placeholders are exempt from upstream file accounting, and the sync tool removes them when their directories receive approved imports. Own samples are not regenerated silently; changes to their generator, source or provenance require a separate reviewed update.
 
-Propose a monthly provider freshness review and a 90-day evidence review target pending approval. policy/freshness.yaml will record cadence and thresholds by applicable type and provider. A scheduled freshness check reports stale review dates, new upstream commits, removed sources and unresolved provider availability. Freshness warnings are non-blocking, whereas integrity, licence/provenance and sanitisation failures are blocking. The initial subset comes only after the licence review and required guardrails have passed.
+Propose a monthly provider freshness review and a 90-day evidence review target pending approval. policy/freshness.yaml will record cadence and thresholds by applicable type and provider. A scheduled fixture freshness check reports stale review dates, new upstream commits, removed sources and unresolved provider availability. New ATT&CK releases follow the separate pinned-KB comparison and review in [knowledge base](10-attack-knowledge-base.md#release-updates). Freshness warnings are non-blocking, whereas integrity, licence/provenance and sanitisation failures are blocking. The initial subset comes only after the licence review and required guardrails have passed.

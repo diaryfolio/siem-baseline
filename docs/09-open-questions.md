@@ -1,69 +1,67 @@
-# Open questions and assumptions
+# Open questions, design assumptions and verification record
 
-Phase 1 review record — 2026-12-21. The following questions remain open and are associated with their approval stage. A placeholder or UNVERIFIED item does not establish a fact, requirement capability or completed control.
+The redesign on test is based on the user's direction to leverage the complete MITRE ATT&CK® KB. The user identifies test2 as the backup branch. Phase 1 remains a documentation gate. Unverified local configurations, approvals, implementation choices and product capabilities must stay visible.
 
-## Approval and core catalog
+## Approval and knowledge acquisition
 
-| ID | Question | Needed by |
+| ID | Open question | Needed by |
 | --- | --- | --- |
-| Q01 | Approve the Phase 1 documentation, revised seven-domain/fourteen-layer/three-cross-cutting taxonomy, retired X4, ADRs and proposed schemas/ID allocation conventions. Is the illustrative gap status model adequate for the initial report? | Phase 1 gate |
-| Q02 | Confirm product versions/editions, identity, perimeter, network, delivery, software supply-chain, SaaS/third-party and security-tooling dependencies, role owners and managed vs self-hosted services for the initial fictional stack. Is a message broker deployed, and which one? | Phase 2 |
-| Q03 | Which React/Node.js/Java business and authentication events exist in trusted producers, and which Tomcat, MongoDB and Oracle audit capabilities/configuration are available? Verify native event names and access/licensing constraints. | Phase 2 |
-| Q04 | Confirm internal requirement drivers and applicable ATT&CK, PCI-DSS, CIS and other control versions; confirm the initial optional event-level Data Component/technique mappings and reviewed ATT&CK release; confirm required event fields, evidence windows, ingestion lag and clock drift thresholds, retention obligations and tier escalation. | Phase 2 |
-| Q05 | How will app owners provide sanitised evidence of onboarded sources, quality checks and last verification? Confirm report grouping, target format, D6 supplier view and gap remediation owner/priority expectations. | Phase 2 |
-| Q06 | Approve proposed JSON Schema Draft 2020-12, global source ID allocation/retirement, per-product event IDs, application evidence fields and implementation language/tooling. | Phase 2 |
-| Q07 | Confirm which CloudTrail data/control-plane events, CloudWatch health metrics, GuardDuty findings and Kubernetes audit streams are required and available. Which cloud-managed services need paired-source mappings, and which SaaS/third-party services expose distinct supplier-specific audit streams? | Phase 2 |
-| Q21 | For AI-enabled applications, confirm model gateways/providers, agent or MCP hosts and servers, applicable L13/L14 security streams, identity and supplier relationships, available audit fields, usage/approval policies and sensitive-content constraints. | Phase 2 when applicable |
+| Q01 | Approve the ATT&CK-first redesign, D1–D7/L01–L14/X1–X3 taxonomy, the reviewed-mapping/compiled-baseline model and development roadmap. | Phase 1 gate |
+| Q02 | Approve an external cache location and knowledge licence handling/attribution for all three official ATT&CK collections. Confirm v20.1 as the starting lock or reverify a newer release. | Phase 2A |
+| Q03 | Select implementation language and suitable official STIX/ATT&CK tooling for full collection lookup and relationships. Confirm offline query/index and refresh approach. | Phase 2A |
+| Q04 | Review handling of analytics with no log references, unmatched Data Component permutations and unresolved platforms. Preserve as diagnostics and unresolved requirements where applicable. | Phase 2A–B |
 
-## Governance and sanitisation
+## Requirements, ownership and collection assessment
 
-| ID | Question | Needed by |
+| ID | Open question | Needed by |
 | --- | --- | --- |
-| Q08 | Identify actual GitHub teams, CODEOWNERS, branch protection/ruleset permissions and plan support. Confirm security incident reporting contact and approved review path. | Phase 3 |
-| Q09 | Which repository and CI secret scanners and secure configuration mechanisms are approved? Verify deterministic detector coverage and no-bypass branch protections. | Phases 3–4 |
-| Q10 | Approve network values beyond the documentation IPv4 ranges, including any IPv6, synthetic single-label host patterns and reserved domains. Confirm shared organisation term rules and entity types, including sector-specific sensitive fields required for each approved application context. | Phase 4 |
-| Q11 | Confirm approved external storage, mapping/key access, correlation scope, retention and incident response for pseudonymisation; confirm timestamp transformation and sanitiser formats. | Phase 4 |
-| Q12 | Name the security exception approver(s) and confirm expiry, compensation and red-team acceptance cases for the fail-closed gate. | Phase 4 |
+| Q05 | Confirm risk/profile ownership and the initial approved technique, strategy and analytic selections, including scope decisions and whether useful threat-group/software/campaign context should propose candidates. | Phase 2B |
+| Q06 | Confirm product versions, audit capabilities, ATT&CK platform and deployment-role scope for the worked stack. Establish whether broker, SaaS/supplier, delivery, AI/MCP and other discovery components apply. | Phase 2B |
+| Q07 | Confirm source/event ID allocation, product-native selector mappings, applicable document references, and reviewer handling of partially mapped inputs and legitimate alternatives. | Phase 2B |
+| Q08 | Confirm policy drivers (internal policy, data component/detection reference where relevant, CIS, PCI-DSS or others), required fields, tier priorities, event/ingestion/clock quality thresholds and retention. | Phase 2B |
+| Q09 | Identify required cloud service pairs and available supplier-specific audit streams for SaaS. Confirm D6 links and AI/MCP source ownership when relevant. | Phase 2B–C |
+| Q10 | Confirm redacted evidence workflow, collection target naming, report outputs, owner/priority fields, unmapped selected-input handling and coverage calculation. Validate the first compiled report and second synthetic application. | Phase 2C |
 
-## Provider verification and licensing
+## Governance and knowledge lifecycle
 
-| ID | Question | Needed by |
+| ID | Open question | Needed by |
 | --- | --- | --- |
-| Q13 | UNVERIFIED: selected Splunk data-file licence scope and notices. Legal/OSS must confirm that intended copying, derivatives and distribution align with the existing root GPL v3 project licence. | Phase 5 |
-| Q14 | UNVERIFIED: Elastic integration raw log and expected-output fixture licences, any path-specific notices and third-party rights for the selected sample paths, and compatibility with root GPL v3. Confirm whether to vendor, use approved private internal use with attribution, or use reference-only metadata. | Phase 5 |
-| Q15 | UNVERIFIED: exact fixture availability for the initial worked-example products, selected payload safety, byte size thresholds and relevance for each provider. Confirm the allowlisted Tier 1/2 subset; verify all candidates at the pinned revision. | Phase 5 |
-| Q16 | UNVERIFIED: independent recency of excluded OTRF Mordor / Security-Datasets and the original date of the user's finding. Out of scope per user brief, recorded on 2026-12-21. Confirm the original date only if needed for future review. | On reconsideration |
-| Q17 | Confirm provider folder names, sync schedule, freshness/evidence thresholds and human reviewer ownership. Reverify upstream heads and manifest variants when the adapters are implemented. | Phase 5 |
+| Q11 | Confirm GitHub teams and plan support, required check/approval configuration, security incident contact and no-bypass controls. | Phase 3 |
+| Q12 | Confirm ATT&CK release comparison schedule, reviewer, change impact and revalidation rules for affected mappings/profiles; agree report and lock retention. | Phase 3 |
+| Q13 | Confirm approved secrets/entity/network/org-term rules including sector-specific values and synthetic AI/MCP identifiers, approved external storage, pseudonymisation scope and security exception approvers. | Phase 4 |
 
-## Scenarios and SIEM bindings
+## Supplementary fixtures and scenarios
 
-| ID | Question | Needed by |
+| ID | Open question | Needed by |
 | --- | --- | --- |
-| Q18 | Confirm approved Splunk test environment, ingestion path and field mappings, expected detection labels, parser acceptance fields and sanitised evidence approach. | Phase 6 |
-| Q19 | Confirm Atomic Red Team and Stratus Red Team pinned release compatibility, permitted lab execution targets and credentials/cleanup, plus actual event outcomes for the Windows and cross-layer examples. No emulation has been executed. | Phase 6 |
-| Q20 | Confirm the timing window, allowable repeat overlap, binding syntax, correlation assertions and own sample ID variants needed for each scenario. Establish which linking fields actually exist in different products. | Phase 6 |
+| Q14 | UNVERIFIED: actual Splunk attack_data data-file rights and notices for the selected subset, plus project GPL compatibility and intended derivatives/distribution. | Phase 5 |
+| Q15 | UNVERIFIED: Elastic integration fixture-level rights, subtree terms and exact relevant candidate safety. Confirm vendoring or approved fallback. | Phase 5 |
+| Q16 | UNVERIFIED: exact fixture paths, payload safety, file size and relevant product/event applicability. Select only approved Tier 1/2 requirements. | Phase 5 |
+| Q17 | UNVERIFIED: excluded OTRF Mordor/Security-Datasets independent recency and the user's original investigation date. The exclusion stands by user instruction. Reconsider only on request. | On reconsideration |
+| Q18 | Confirm fixture update cadence/owners, Splunk test target and mappings, executable test versions/cleanup and approved scenarios for actual detections. | Phases 5–6 |
 
-## Recorded assumptions for Phase 1
+## Recorded design decisions and assumptions
 
-- The repository is private as described by the user. Settings and named owner/reviewer teams were not verified. The existing root GPL v3 licence is retained, with separate upstream attribution subject to review.
-- The current gate authorises documentation and scaffolding. Machine-readable model/catalog/app/YAML contracts, actual tools, CODEOWNERS, the PR template and workflows will be created in their respective later phases. Workflow directories are reserved for Phase 3.
-- Directory scaffolding is tracked via .gitkeep, with named provider directories proposed as splunk-attack-data and elastic-integrations. A local .gitignore covers common workspace artifacts and generated reports; sensitive working files must reside outside the checkout.
-- The repository supports any application, as confirmed by the user. The mortgage stack is the initial fictional worked example from the brief. Additional identity, network, CI/CD, supply-chain integrity, compute, Config, security tooling and SaaS entries are discovery candidates, not statements about the estate. D7 applies to applications with relevant AI or agent/tool producers; AI deployment is not asserted for the fictional mortgage stack. Product logs, standards references, tiers, owner roles, statuses and numeric quality thresholds in example tables/YAML are illustrative and require verification/approval.
-- Layer IDs use a fixed two-digit numbering convention from L01 through L99, as confirmed by the user. Catalog source IDs retain the padded layer prefix and use globally unique positive ordinals padded to at least two digits, with no reuse. Event IDs are scoped by product. Published IDs, approved exclusions and pairs require review.
-- Coverage reporting is proposed at component/source/target granularity, with a D6 supplier relationship view referencing the existing source coverage rows independently of their producing-domain counts, with onboarded, partial, missing, unknown and approved not_applicable statuses. Unmapped products and missing/expired evidence remain visible. Proposed coverage uses all applicable catalog rows in the denominator.
-- Proposed contract choices include lowercase slugs, named field/event references, one manifest per format directory with samples entries, Draft 2020-12 schemas, semantic lint, and repository-relative paths. The examples describe design only.
-- Provider snapshots use exact approved whole files; atomic extraction and sanitisation occur in the own zone. The project sample manifest follows the requested names and translates the observed upstream Splunk keys.
-- Proposed timing includes scenario-start-relative offsets, deterministic repeats and named field correlations; illustrative producer capabilities and synthetic hostnames/identities require validation.
-- Monthly provider review and 90-day evidence review targets, plus example lag/clock targets, are provisional. Final thresholds, storage arrangements, reviewer roles, exact scanners and testing tools await owner approval.
-- Licence and provider facts were checked against pinned upstream sources on 2026-12-21. OTRF exclusion is the user's finding. Its original date and independent recency are unverified. No dataset or executable test was imported or executed.
+- The complete KB means all three official Enterprise, Mobile and ICS collections, preserving every upstream object and relationship in a verified release cache. Current discovery uses active objects. Context objects support profile selection and queries; the compiler does not classify every technique as a mandatory collection obligation.
+- The official v20.1 bundles were verified by primary-source release metadata, full in-memory retrieval and SHA-256 comparison. No ATT&CK bundle is committed. Cache design, lock and adapters are implementation contracts awaiting Phase 2 approval.
+- The verified release contains 935 active detection strategies, 2,286 active analytics and 5,268 analytic log-reference occurrences across collections. There are 74 active analytics without log references and six source tuple mismatches. Handle them visibly; do not patch upstream or assume coverage.
+- The taxonomy is generic: seven domains, fourteen padded layers and three cross-cutting categories. X4 is retired. D6 includes supplier/SaaS with functional coverage links; D7 covers AI models and agent/MCP producers only when applicable.
+- Product, source and event definitions describe reviewed native identities. ATT&CK relationships remain in the KB and exact mapping references. Local policy selects requirements and fills genuine gaps rather than copying a parallel technique/analytic database.
+- Profile selection uses technique, detection-strategy and analytic IDs. Broader KB context is queryable and may suggest profile choices. Approved applicability and mapped input decisions determine mandatory requirements; candidate discovery remains broader.
+- Coverage is computed from required event-level assessments grouped by source per component/target. Deduplicate repeated analytic inputs, retain every driver and keep unresolved selected inputs explicit. Detection tests supply distinct evidence.
+- The mortgage application is fictional and drives the first product increment. A second synthetic app demonstrates reuse. No real onboarding status, product version, partner relationships, event configuration, threshold, approval or detection result is asserted by the examples.
+- Proposed defaults are monthly release/fixture review and a 90-day evidence review window, pending owner approval. Source, event and supplier identifiers remain safe synthetic/sanitised values.
+- The root project GPL v3 licence is retained; MITRE's licence is reviewed from the pinned release, and supplementary Splunk/Elastic fixture rights remain file-specific legal/OSS decisions.
+- Raw captures, live credentials, prompt/tool payloads, mapping secrets and the complete upstream KB cache remain outside the versioned checkout. Scaffolding and illustrative documentation examples are the Phase 1 outputs.
 
-## Review log
+## Verified source record
 
-- 2026-12-21 — Phase 1 checked both provider default-branch heads, licence files, real Splunk dataset template and manifest, Elastic package/stream manifests and file layouts, and current Attack Flow, Atomic Red Team and Stratus Red Team sources. Findings and pinned references are in [datasets](04-datasets-and-vendoring.md) and [scenarios](06-scenarios.md). Phase 1 documentation and consistency review complete; pending explicit Phase 1 approval.
-- 2026-12-21 — User confirmed two-digit layer IDs (L01–L10 in the initial taxonomy). Updated source IDs, schema conventions, ADRs and all examples; expanded the linked diagram library and checked rendering. Phase 1 approval remains pending.
-- 2026-12-21 — User clarified application-agnostic scope. The catalog and tooling are shared across applications, with independent application mappings and evidence. The mortgage stack remains the first worked example, and a second synthetic mapping is planned for Phase 2 verification.
-- 2026-12-21 — Proposed D5 Software delivery (L10 Development & delivery pipeline) and a dedicated D6 Software supply chain (L11 Dependencies & artifact integrity), reflecting the user’s requested separation. The revised taxonomy is part of the Phase 1 approval review.
-- 2026-12-21 — Proposed broadening D6 to Supply chain & third parties with L11 for artifact integrity and L12 for supplier-specific SaaS and vendor security activity. The former X4 External category is retired in the proposed model. Functional SaaS sources retain their producing layers and are linked to the third-party relationship in application mappings.
-- 2026-12-21 — Completed the design-wide consistency review after the taxonomy revisions. Aligned all ten design documents, eleven ADRs, agent instructions, supplier metadata, classification and coverage rules, fixture handling, sanitisation, governance and diagrams. Verified active IDs, 24 YAML examples, 16 Mermaid diagrams, three SVGs and local links. Phase 1 remains pending explicit approval.
-- 2026-12-21 — Proposed lightweight optional MITRE ATT&CK event mappings, with baseline requirement drivers and derived telemetry relevance. Verified the v18 Data Sources deprecation, current v20.1 release and DC0002, T1078 and T1110 example references against the primary ATT&CK site. Phase 1 approval remains pending.
-- 2026-12-21 — Proposed D7 AI & agentic systems with L13 AI models & inference and L14 Agent orchestration & tool access. Verified current MCP protocol and model-token terminology from the primary specifications and API documentation. Identity credential audit, supplier relationships and ordinary functional source classifications retain their existing roles.
+| Evidence | Checked |
+| --- | --- |
+| [ATT&CK v20.1 release, three collection hashes, licence and actual graph/reference counts](10-attack-knowledge-base.md#verified-release) | 2026-12-21 |
+| [DET0210/AN0590 upstream example](10-attack-knowledge-base.md#verified-example-and-practical-implications) | 2026-12-21 |
+| [Splunk and Elastic pinned licences, manifests, layouts and commit dates](04-datasets-and-vendoring.md#provider-facts) | 2026-12-21 |
+| [Attack Flow, Atomic Red Team and Stratus Red Team upstream references](06-scenarios.md#reuse-and-verified-upstream-state) | 2026-12-21 |
+| [MCP protocol and model-token terminology](01-taxonomy.md#token-terminology-and-producer-boundaries) | 2026-12-21 |
+
+Review new upstream versions during their implementation phases. Phase 1 does not run emulation tests, import log datasets or implement project tools.

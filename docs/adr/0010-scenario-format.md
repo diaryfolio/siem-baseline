@@ -1,21 +1,21 @@
-# ADR 0010 — Scenario format and existing tooling
+# ADR 0010 — Thin scenario and validation format
 
 Status: proposed for Phase 1 approval.
 
 ## Context
 
-Tests need time-ordered multi-product events, consistent variable bindings and expected observable results. Existing datasets, attack narratives and executable tests already provide much of the content.
+Collection assessments establish available telemetry, while detection tests require behaviour and evaluated results. ATT&CK already publishes detection strategies and platform analytics; existing tools provide emulation primitives.
 
 ## Decision
 
-Reuse upstream manifest concepts, use optional MITRE Attack Flow narrative links, and identify Atomic Red Team and Stratus Red Team tests in emulate steps. Author a thin YAML format for cross-product timing, variable bindings, repeat behaviour and an expect block. Each step chooses exactly one interchangeable backend: replay (only data/own/ samples), emulate (referenced pinned test) or synthetic (approved generator).
+Reference the pinned ATT&CK technique/strategy/analytic IDs when useful. Use approved compiled requirement IDs and owned sample references with a thin sequence YAML for timing, variable bindings and expected observations. Optional Attack Flow narratives and Atomic Red Team/Stratus Red Team test IDs reuse established formats. Backends are owned replay, approved synthetic generation or pinned external emulation.
 
 ## Consequences
 
-Sequences are portable and can validate parse, collection and detection behaviour across all active layers and cross-cutting categories. Supplier-context scenarios link L12 events to functional-layer evidence while source classification remains independent. AI scenarios may correlate L13 inference outcomes with L14 agent/tool-policy outcomes using synthetic metadata and reviewed functional-layer evidence. Execution adapters must normalise correlation and record test versions and results. Emulation requires an authorised test environment and cleanup.
+Test results can validate parsing, correlation and detection behaviour against selected analytic inputs. Maintain actual tested evidence independently of mere collection. Record safe supplier/AI context as needed, preserving functional source classification.
 
 ## Alternatives
 
-A bespoke attack execution language duplicates existing projects. A single-SIEM replay script cannot express interoperable design expectations. A narrative alone cannot specify runtime field or timing checks.
+A bespoke attack language or complete replay engine duplicates other projects. Technique labels alone cannot express expected input quality or detection outcomes.
 
 See [scenarios](../06-scenarios.md).

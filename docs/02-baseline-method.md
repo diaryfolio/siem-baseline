@@ -1,6 +1,6 @@
 # Baseline method
 
-A baseline is a set of minimum security logging requirements per product. It must be measurable in an application deployment and meaningful independently of the target SIEM.
+A baseline is a reusable set of minimum security logging requirements per product. It applies to every relevant application deployment and is measurable independently of the target SIEM. Separate product baseline authoring from application onboarding assessment, so the same product and source IDs can be reused across industries and architectures.
 
 ## Authoring process
 
@@ -25,7 +25,7 @@ Assign a single tier per baseline item and record its driver. Where multiple dri
 
 ![Illustrative baseline requirements, collection evidence and partial coverage for a source](diagrams/gap-analysis.svg)
 
-The catalog is the left-hand side (LHS): expected items and event/field requirements. The application mapping is the right-hand side (RHS): inventory, component-to-product linkage, applicable sources and observed collection with evidence. Expand expectations per component and collection target, and join using stable catalog source IDs and component IDs.
+The catalog is the left-hand side (LHS): expected items and event/field requirements. The application mapping is the right-hand side (RHS): inventory, component-to-product linkage, applicable sources and observed collection with evidence. Expand expectations per component and collection target, and join using stable catalog source IDs and component IDs. Run the calculation for the selected application mapping; each application has its own applicability, evidence dates and owner responsibilities. Resolve only the products and relevant shared services used by that application, and record discovery gaps for unresolved components.
 
 ```mermaid
 flowchart TD
@@ -53,7 +53,7 @@ The proposed report includes the app and evidence date, instance/source ID, prod
 
 ![Illustrative mortgage application stack with the React, Node.js, Java/Tomcat, MongoDB and Oracle components mapped to layers and AWS/Kubernetes foundations](diagrams/mortgage-stack.svg)
 
-The following are proposed baseline requirements for the fictional stack. Statuses illustrate the calculation and are invented for this exercise. Product-version capabilities, applicable standards, owners and collection thresholds need confirmation in Phase 2. The first catalog increment focuses on D3.
+This fictional mortgage stack is one example of the application-agnostic model. The following rows demonstrate candidate product requirements and application-specific coverage statuses. Product-version capabilities, applicable standards, owners and collection thresholds need confirmation in Phase 2. The first catalog increment focuses on D3, with reusable product baselines that can support other applications.
 
 | Layer | Component / source candidate | Minimum security events | Tier | Owner role | Proposed driver | Illustrative RHS status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -79,4 +79,4 @@ The following are proposed baseline requirements for the fictional stack. Status
 
 If a Node.js source has passing authentication events but privilege changes are absent, report partial. If Tomcat has no onboarded access/runtime stream, report missing. With no reliable CloudTrail evidence, report unknown. Resolve unknown discovery items with the application owner before treating the stack as complete.
 
-Phase 2 first resolves D3 with product owners and verifies requirements, then extends the first app mapping to the Kubernetes/AWS components and remaining in-scope sources. Review the resulting evidence-based gap report at the Phase 2 gate.
+Phase 2 first resolves reusable D3 product baselines with product owners and verifies requirements, then extends the initial example mapping to its Kubernetes/AWS components and remaining in-scope sources. Review the resulting evidence-based gap report at the Phase 2 gate. Exercise the same report mechanism with another small synthetic application mapping that selects a different subset of the catalog to demonstrate that coverage calculation is application-agnostic.

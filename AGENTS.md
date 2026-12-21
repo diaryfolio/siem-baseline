@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Build a SIEM-neutral catalog of required security log sources for application stacks.
+Build an application-agnostic, SIEM-neutral catalog of required security log sources for any application stack.
 Use a Domain → Layer → Log source taxonomy and the independent cross-cutting band.
 Map application components and verified collection coverage to the catalog.
 Deliver the catalog, application mapping and gap report first.
@@ -10,6 +10,7 @@ Add curated atomic logs and correlated scenarios in later approved phases.
 
 ## Workflow
 
+- Keep product baselines, schemas, identifiers, reporting and fixture tooling reusable across applications, industries and deployment models. The mortgage application is the first worked example. Record each application’s inventory, applicability and collection evidence under apps/.
 - Read [the roadmap](docs/08-roadmap.md) and the relevant documentation and ADR before any change.
 - Work docs first. Update the affected documentation and ADR in the same PR if an implementation contradicts them, or stop and ask.
 - Start a roadmap phase only after its explicit user approval. Maintain a phase task list, verify deliverables, reread for contradictions and stop at each gate.
@@ -56,7 +57,7 @@ See [governance](docs/07-governance-and-gates.md) for required checks.
 | --- | --- |
 | Lint | Not yet available (Phase 2/3). |
 | JSON Schema validation | Not yet available (Phase 2/3). |
-| Mortgage application gap report | Not yet available (Phase 2). |
+| Gap report for a selected application | Not yet available (Phase 2). |
 | Strict sanitisation, vendor integrity | Not yet available (Phases 4 and 5). |
 
 Update this table with verified commands as tooling lands. Until then, manually review documentation, references, file boundaries and data safety.

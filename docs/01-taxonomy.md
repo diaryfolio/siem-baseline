@@ -78,6 +78,6 @@ The rows below describe design-level source categories. Product-specific availab
 | Azure Event Hubs | L05 producer/consumer access, broker activity | L09 Azure Activity Log for management operations, paired to L05 |
 | AWS SQS | L05 message/queue data-plane activity | L09 CloudTrail management activity for SQS, paired to L05 |
 
-For managed logging delivered through a shared cloud service, distinguish the data-plane and management event classes by the activity that generated them. Investigate available event coverage before declaring either class complete. If a service serves the mortgage data path and requires stronger security monitoring, document the increased tier. When it also supports the SIEM pipeline, report collection lag/failures separately under X2.
+For managed logging delivered through a shared cloud service, distinguish the data-plane and management event classes by the activity that generated them. Investigate available event coverage before declaring either class complete. If a service supports an application’s sensitive data path and requires stronger security monitoring, document the increased tier. When it also supports the SIEM pipeline, report collection lag/failures separately under X2.
 
 The decision is recorded in [ADR 0001](adr/0001-taxonomy.md) and [ADR 0002](adr/0002-classification-and-paired-sources.md). Tier rules are defined in [baseline method](02-baseline-method.md).

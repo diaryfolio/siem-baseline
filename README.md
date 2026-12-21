@@ -1,8 +1,10 @@
 # siem-baseline
 
-A SIEM-neutral security logging baseline and application coverage catalog. For each application stack, establish which security events must be collected, which sources are onboarded with evidence, and where gaps remain.
+An application-agnostic, SIEM-neutral security logging baseline and coverage catalog. For any application, establish which security events must be collected, which sources are onboarded with evidence, and where gaps remain.
 
-The first worked example is a mortgage application using React, Node.js, Java/Tomcat, MongoDB and Oracle on Kubernetes and AWS. Splunk is the first SIEM target. Elastic and Sentinel bindings may follow.
+Reusable product baselines, event definitions and source IDs are shared across application stacks. Each application supplies its own component inventory, applicability decisions and collection evidence.
+
+The initial worked example is a fictional mortgage application using React, Node.js, Java/Tomcat, MongoDB and Oracle on Kubernetes and AWS. It demonstrates the generic model. Splunk is the first SIEM target. Elastic and Sentinel bindings may follow.
 
 ## Security logging taxonomy
 

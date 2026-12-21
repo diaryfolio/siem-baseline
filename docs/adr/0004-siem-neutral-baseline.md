@@ -4,11 +4,11 @@ Status: proposed for Phase 1 approval.
 
 ## Context
 
-Splunk is the initial SIEM and Elastic or Sentinel may be added. Catalog requirements need to survive SIEM or parser changes.
+Splunk is the initial SIEM and Elastic or Sentinel may be added. Catalog requirements need to survive SIEM or parser changes and support different application stacks and deployment models.
 
 ## Decision
 
-Keep the canonical product, sources, events, tiers and quality requirements in catalog/. Store SIEM selectors, sourcetypes, parser and query syntax in `siem/<platform>/` bindings that reference neutral IDs. Application evidence indicates the target collection system and observed coverage.
+Keep the canonical product, sources, events, tiers and quality requirements in catalog/. Store SIEM selectors, sourcetypes, parser and query syntax in `siem/<platform>/` bindings that reference neutral IDs. Keep product baselines and source IDs shared and application-agnostic. Each application mapping is selected independently to resolve its deployed products, applicable sources, target collection system and observed coverage.
 
 ## Consequences
 

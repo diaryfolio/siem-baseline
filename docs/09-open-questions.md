@@ -7,7 +7,7 @@ Phase 1 review record — 2026-12-21. The following questions remain open and ar
 | ID | Question | Needed by |
 | --- | --- | --- |
 | Q01 | Approve the Phase 1 documentation, ADRs and proposed schemas/ID allocation conventions. Is the illustrative gap status model adequate for the initial report? | Phase 1 gate |
-| Q02 | Confirm mortgage stack product versions/editions, identity/perimeter/network/security-tooling dependencies, role owners and managed vs self-hosted services. Is a message broker deployed, and which one? | Phase 2 |
+| Q02 | Confirm product versions/editions, identity/perimeter/network/security-tooling dependencies, role owners and managed vs self-hosted services for the initial fictional stack. Is a message broker deployed, and which one? | Phase 2 |
 | Q03 | Which React/Node.js/Java business and authentication events exist in trusted producers, and which Tomcat, MongoDB and Oracle audit capabilities/configuration are available? Verify native event names and access/licensing constraints. | Phase 2 |
 | Q04 | Confirm internal requirement drivers and applicable ATT&CK, PCI-DSS, CIS and other control versions; confirm required event fields, evidence windows, ingestion lag and clock drift thresholds, retention obligations and tier escalation. | Phase 2 |
 | Q05 | How will app owners provide sanitised evidence of onboarded sources, quality checks and last verification? Confirm report grouping, target format, and gap remediation owner/priority expectations. | Phase 2 |
@@ -20,7 +20,7 @@ Phase 1 review record — 2026-12-21. The following questions remain open and ar
 | --- | --- | --- |
 | Q08 | Identify actual GitHub teams, CODEOWNERS, branch protection/ruleset permissions and plan support. Confirm security incident reporting contact and approved review path. | Phase 3 |
 | Q09 | Which repository and CI secret scanners and secure configuration mechanisms are approved? Verify deterministic detector coverage and no-bypass branch protections. | Phases 3–4 |
-| Q10 | Approve network values beyond the documentation IPv4 ranges, including any IPv6, synthetic single-label host patterns and reserved domains. Confirm organisation term rules and entity types for mortgage context. | Phase 4 |
+| Q10 | Approve network values beyond the documentation IPv4 ranges, including any IPv6, synthetic single-label host patterns and reserved domains. Confirm shared organisation term rules and entity types, including sector-specific sensitive fields required for each approved application context. | Phase 4 |
 | Q11 | Confirm approved external storage, mapping/key access, correlation scope, retention and incident response for pseudonymisation; confirm timestamp transformation and sanitiser formats. | Phase 4 |
 | Q12 | Name the security exception approver(s) and confirm expiry, compensation and red-team acceptance cases for the fail-closed gate. | Phase 4 |
 
@@ -30,7 +30,7 @@ Phase 1 review record — 2026-12-21. The following questions remain open and ar
 | --- | --- | --- |
 | Q13 | UNVERIFIED: selected Splunk data-file licence scope and notices. Legal/OSS must confirm that intended copying, derivatives and distribution align with the existing root GPL v3 project licence. | Phase 5 |
 | Q14 | UNVERIFIED: Elastic integration raw log and expected-output fixture licences, any path-specific notices and third-party rights for the selected sample paths, and compatibility with root GPL v3. Confirm whether to vendor, use approved private internal use with attribution, or use reference-only metadata. | Phase 5 |
-| Q15 | UNVERIFIED: exact mortgage-stack fixture availability, selected payload safety, byte size thresholds and relevance for each provider. Confirm the allowlisted Tier 1/2 subset; verify all candidates at the pinned revision. | Phase 5 |
+| Q15 | UNVERIFIED: exact fixture availability for the initial worked-example products, selected payload safety, byte size thresholds and relevance for each provider. Confirm the allowlisted Tier 1/2 subset; verify all candidates at the pinned revision. | Phase 5 |
 | Q16 | UNVERIFIED: independent recency of excluded OTRF Mordor / Security-Datasets and the original date of the user's finding. Out of scope per user brief, recorded on 2026-12-21. Confirm the original date only if needed for future review. | On reconsideration |
 | Q17 | Confirm provider folder names, sync schedule, freshness/evidence thresholds and human reviewer ownership. Reverify upstream heads and manifest variants when the adapters are implemented. | Phase 5 |
 
@@ -47,7 +47,7 @@ Phase 1 review record — 2026-12-21. The following questions remain open and ar
 - The repository is private as described by the user. Settings and named owner/reviewer teams were not verified. The existing root GPL v3 licence is retained, with separate upstream attribution subject to review.
 - The current gate authorises documentation and scaffolding. Machine-readable model/catalog/app/YAML contracts, actual tools, CODEOWNERS, the PR template and workflows will be created in their respective later phases. Workflow directories are reserved for Phase 3.
 - Directory scaffolding is tracked via .gitkeep, with named provider directories proposed as splunk-attack-data and elastic-integrations. A local .gitignore covers common workspace artifacts and generated reports; sensitive working files must reside outside the checkout.
-- The mortgage stack is the fictional architecture from the brief. Additional identity, network, CI/CD, compute, Config, security tooling and SaaS entries are discovery candidates, not statements about the estate. Product logs, standards references, tiers, owner roles, statuses and numeric quality thresholds in example tables/YAML are illustrative and require verification/approval.
+- The repository supports any application, as confirmed by the user. The mortgage stack is the initial fictional worked example from the brief. Additional identity, network, CI/CD, compute, Config, security tooling and SaaS entries are discovery candidates, not statements about the estate. Product logs, standards references, tiers, owner roles, statuses and numeric quality thresholds in example tables/YAML are illustrative and require verification/approval.
 - Layer IDs use a fixed two-digit numbering convention from L01 through L99, as confirmed by the user. Catalog source IDs retain the padded layer prefix and use globally unique positive ordinals padded to at least two digits, with no reuse. Event IDs are scoped by product. Published IDs, approved exclusions and pairs require review.
 - Coverage reporting is proposed at component/source/target granularity, with onboarded, partial, missing, unknown and approved not_applicable statuses. Unmapped products and missing/expired evidence remain visible. Proposed coverage uses all applicable catalog rows in the denominator.
 - Proposed contract choices include lowercase slugs, named field/event references, one manifest per format directory with samples entries, Draft 2020-12 schemas, semantic lint, and repository-relative paths. The examples describe design only.
@@ -60,3 +60,4 @@ Phase 1 review record — 2026-12-21. The following questions remain open and ar
 
 - 2026-12-21 — Phase 1 checked both provider default-branch heads, licence files, real Splunk dataset template and manifest, Elastic package/stream manifests and file layouts, and current Attack Flow, Atomic Red Team and Stratus Red Team sources. Findings and pinned references are in [datasets](04-datasets-and-vendoring.md) and [scenarios](06-scenarios.md). Phase 1 documentation and consistency review complete; pending explicit Phase 1 approval.
 - 2026-12-21 — User confirmed two-digit layer IDs (L01–L10 for current layers). Updated source IDs, schema conventions, ADRs and all examples; expanded the linked diagram library and checked rendering. Phase 1 approval remains pending.
+- 2026-12-21 — User clarified application-agnostic scope. The catalog and tooling are shared across applications, with independent application mappings and evidence. The mortgage stack remains the first worked example, and a second synthetic mapping is planned for Phase 2 verification.

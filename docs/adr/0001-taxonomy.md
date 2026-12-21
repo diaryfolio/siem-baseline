@@ -8,7 +8,7 @@ Management needs grouped coverage reporting while architects and log owners requ
 
 ## Decision
 
-Use Domain → Layer → Log source for D1–D5 and L01–L10, with a separate X1–X4 cross-cutting band. Derive the domain from a layer and report cross-cutting categories independently. Allocate layer IDs in fixed two-digit form (L01–L99), preserving ascending lexical order for future layers. Use stable source IDs such as L04.03 and X2.01, with the complete layer or cross-cutting prefix. Encode the authoritative assignments in model/ after approval.
+Use Domain → Layer → Log source for D1–D5 and L01–L10, with a separate X1–X4 cross-cutting band. Derive the domain from a layer and report cross-cutting categories independently. Allocate layer IDs in fixed two-digit form (L01–L99), preserving ascending lexical order for future layers. Use stable source IDs such as L04.03 and X2.01, with the complete layer or cross-cutting prefix. The taxonomy applies to arbitrary application stacks; applicability and evidence are established per application. Encode the authoritative assignments in model/ after approval.
 
 ## Consequences
 

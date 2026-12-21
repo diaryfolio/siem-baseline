@@ -5,7 +5,7 @@ These diagrams describe the planned model and workflows. Illustrative stack and 
 | Diagram | Purpose | Location |
 | --- | --- | --- |
 | Layer model (SVG and Mermaid) | Domains, L01–L10 and the cross-cutting band | [Layer model](layer-model.md) |
-| Mortgage application stack (SVG) | Reference components and producing layers | [Baseline method](../02-baseline-method.md#mortgage-app-worked-example) |
+| Mortgage application worked example (SVG) | Example component-to-layer mapping for one application | [Baseline method](../02-baseline-method.md#mortgage-app-worked-example) |
 | Gap analysis (SVG) | Compare required events with verified observations | [Baseline method](../02-baseline-method.md#gap-calculation) |
 | Project overview (Mermaid) | Catalog, application mapping and validation | [Overview](../00-overview.md#how-the-pieces-fit) |
 | Managed and self-hosted brokers (Mermaid) | Data/control-plane sources and producer classification | [Taxonomy](../01-taxonomy.md#kafka-event-hubs-and-sqs-worked-example) |

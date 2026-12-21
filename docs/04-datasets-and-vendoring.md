@@ -1,6 +1,6 @@
 # Datasets and vendoring
 
-The baseline drives selection of fixture material. Focus on the mortgage stack and on Tier 1 or 2 requirements lacking validation samples. Use small upstream inputs and derive atomic, parser-representative events from them. Consider synthetic equivalents where licence, safety, size or relevance rules prevent copying.
+The shared product baseline drives selection of fixture material. Prioritise approved Tier 1 or 2 product requirements lacking validation samples. The initial fixture selection supports products in the first worked example; additional applications can reuse those fixtures and drive approved additions to the shared catalog. Use small upstream inputs and derive atomic, parser-representative events from them. Consider synthetic equivalents where licence, safety, size or relevance rules prevent copying.
 
 ## Data zones
 
@@ -82,7 +82,7 @@ Verified on 2026-12-21 at the pinned revision. Packages are grouped in `packages
 - [MongoDB log manifest](https://github.com/elastic/integrations/blob/9343d4e39e95f09ae93438756253cfae9020eb20/packages/mongodb/data_stream/log/manifest.yml) specifies a logfile stream. Its [fixture directory](https://github.com/elastic/integrations/tree/9343d4e39e95f09ae93438756253cfae9020eb20/packages/mongodb/data_stream/log/_dev/test/pipeline) contains test-mongodb-debian.log, test-mongodb-ubuntu-4-4-4.log and corresponding expected JSON outputs.
 - The [CloudTrail](https://github.com/elastic/integrations/tree/9343d4e39e95f09ae93438756253cfae9020eb20/packages/aws/data_stream/cloudtrail) and [MongoDB](https://github.com/elastic/integrations/tree/9343d4e39e95f09ae93438756253cfae9020eb20/packages/mongodb/data_stream/log) stream directories each include sample_event.json. Recognise sample events as candidate examples and pipeline expected JSON as parser reference outputs; establish which artifacts represent raw producer inputs before selecting them as replay fixtures.
 
-Map package, stream, fixture path and test kind to neutral source/event IDs. Do not assume every integration contains the same layout or a relevant audit sample. Availability, exact fixture content safety and licence of the mortgage subset remain UNVERIFIED until the selection review in Phase 5.
+Map package, stream, fixture path and test kind to neutral source/event IDs. Do not assume every integration contains the same layout or a relevant audit sample. Availability, exact fixture content safety and licence of the initial worked-example product subset remain UNVERIFIED until the selection review in Phase 5.
 
 ### Excluded provider
 
@@ -106,7 +106,7 @@ Shared selection, security, hash verification, mapping and lockfile logic belong
 ```mermaid
 flowchart TD
   Schedule["Scheduled or approved manual run"] --> Discover["Discover pinned provider changes"]
-  Discover --> Select["Filter for mortgage Tier 1/2 baseline sources"]
+  Discover --> Select["Filter for approved Tier 1/2 product sources"]
   Select --> Test["External review: licence, actual file bytes, sensitive-data scan"]
   Test -->|rejected| Skip["Exclude and report redacted reason"]
   Test -->|eligible| Snapshot["Stage exact files and lockfile diff"]

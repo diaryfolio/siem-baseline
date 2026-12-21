@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860" role="img" aria-labelledby="title desc">
-  <title id="title">Mortgage application reference stack</title>
+  <title id="title">Mortgage application worked example</title>
   <desc id="desc">Fictional mortgage stack showing React, Node.js and Java services in layer L04; Tomcat in L05; MongoDB and Oracle in L06; Kubernetes, compute and AWS control plane in L07 through L09. Surrounding identity, network, engineering and cross-cutting sources are discovery items.</desc>
   <g font-family="Arial, Helvetica, sans-serif">
     <rect width="1240" height="860" rx="18" fill="#191b20"/>
-    <text x="36" y="48" font-size="34" font-weight="700" fill="#f3f4f7" text-anchor="start">Mortgage application reference stack</text>
-    <text x="36" y="78" font-size="19" font-weight="400" fill="#b6bbc7" text-anchor="start">Illustrative component placement. Deployment and onboarding evidence require confirmation.</text>
+    <text x="36" y="48" font-size="34" font-weight="700" fill="#f3f4f7" text-anchor="start">Mortgage application worked example</text>
+    <text x="36" y="78" font-size="19" font-weight="400" fill="#b6bbc7" text-anchor="start">Illustrative application mapping. Component selection and evidence are specific to each application.</text>
     <text x="36" y="115" font-size="17" font-weight="700" fill="#b6bbc7" text-anchor="start">D3 · APPLICATION AND DATA</text>
     <rect x="36" y="130" width="814" height="112" rx="10" fill="#23242e" stroke="#494765" stroke-width="1.4"/>
     <text x="51" y="163" font-size="23" font-weight="700" fill="#ddd9ff" text-anchor="start">L04</text>
@@ -72,6 +72,6 @@
     <text x="1004" y="696" font-size="15" font-weight="400" fill="#b6bbc7" text-anchor="start">EDR, vuln, CSPM</text>
     <text x="886" y="739" font-size="18" font-weight="700" fill="#f3f4f7" text-anchor="start">X4 External</text>
     <text x="1004" y="739" font-size="15" font-weight="400" fill="#b6bbc7" text-anchor="start">Third parties</text>
-    <text x="36" y="827" font-size="21" font-weight="400" fill="#b6bbc7" text-anchor="start">Start the catalog with D3 (L04–L06), then assess the platform and surrounding sources.</text>
+    <text x="36" y="827" font-size="21" font-weight="400" fill="#b6bbc7" text-anchor="start">Initial worked example: start with D3 (L04–L06), then assess applicable supporting sources.</text>
   </g>
 </svg>

@@ -11,7 +11,7 @@
 
 ## Purpose
 
-The security blitz needs a repeatable way to answer which security logs an application stack must collect, which are onboarded and what is missing. Operations teams need a product-level checklist; security architects need coverage across layers; management needs a domain-level view of gaps and accountability.
+The security blitz needs a repeatable way to assess security logging across any application stack, regardless of industry, product selection, hosting model or SIEM. For each application, establish which security logs must be collected, which are onboarded and what is missing. Operations teams need a product-level checklist; security architects need coverage across layers; management needs a domain-level view of gaps and accountability.
 
 The first deliverable is a baseline catalog, an application mapping and a gap report. Reviewed atomic log samples and sequenced scenarios later support parsing, detection and collection validation. Splunk is the initial SIEM. Elastic and Sentinel are possible targets, using separate bindings over the same baseline.
 
@@ -19,7 +19,9 @@ The first deliverable is a baseline catalog, an application mapping and a gap re
 
 The catalog covers identity, edge/network, application/data, platform/infrastructure and engineering domains plus cross-cutting time, health, tooling and external sources. Model each deployed component and resolve the sources it produces or relies on. Require minimum event types and evidence of usable collection for each applicable baseline item.
 
-The reference stack is a mortgage web application with a React frontend, Node.js and Java/Tomcat services, MongoDB and Oracle databases, hosted on Kubernetes on AWS. Surrounding identity, network, delivery and security tooling are discovery items for the worked example.
+The catalog describes reusable products, producing sources and security events. Each application has its own mapping and evidence under apps/. An application can select any combination of registered products, versions and applicable layers. The gap-report mechanism evaluates the selected mapping and handles unresolved products or applicability as discovery findings.
+
+The first worked example is a fictional mortgage web application with a React frontend, Node.js and Java/Tomcat services, MongoDB and Oracle databases, hosted on Kubernetes on AWS. Surrounding identity, network, delivery and security tooling are discovery items for this example. Its component choices guide the initial catalog increment; subsequent applications can reuse existing product baselines and extend the catalog with other products.
 
 This project does not build a SIEM, detection engine, log shipper, attack-technique-organised dataset collection or general-purpose upstream replay framework. Existing upstream projects supply reusable artifacts and emulation where appropriate.
 
@@ -28,16 +30,19 @@ This project does not build a SIEM, detection engine, log shipper, attack-techni
 ```mermaid
 flowchart LR
   Model["Taxonomy and tiers"] --> Catalog["Product baseline and events"]
-  Catalog --> Gap["Gap report"]
-  App["Application stack and collection evidence"] --> Gap
-  Binding["SIEM bindings"] --> App
+  Catalog --> Gap["Gap report per selected application"]
+  AppA["Application A inventory and evidence"] --> Gap
+  AppB["Application B inventory and evidence"] --> Gap
+  Binding["SIEM bindings"] --> AppA
+  Binding --> AppB
   Gap --> Decision["Coverage priorities and owners"]
   Catalog --> Curate["Curated samples"]
   Curate --> Scenario["Scenario expectations"]
-  Scenario -. "Validation evidence" .-> App
+  Scenario -. "Validation evidence" .-> AppA
+  Scenario -. "Validation evidence" .-> AppB
 ```
 
-The catalog is the left-hand side of the coverage calculation. The right-hand side is an application's component inventory, source applicability and evidence of onboarding. A baseline or binding alone cannot prove collection. The gap report highlights missing, incomplete and unverified items. Samples, ingestion checks and scenario assertions can strengthen the evidence during later phases.
+The catalog is the left-hand side of the coverage calculation. The right-hand side is the selected application’s component inventory, source applicability and evidence of onboarding. Each application is evaluated independently against the shared catalog. A baseline or binding alone cannot prove collection. The gap report highlights missing, incomplete and unverified items. Samples, ingestion checks and scenario assertions can strengthen the evidence during later phases.
 
 ## Glossary
 

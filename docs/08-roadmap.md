@@ -41,12 +41,12 @@ Definition of done: the design, decisions and repository skeleton are ready to r
 Status: pending approval.
 
 - [ ] Finalise schemas and model/domains.yaml, layers.yaml, crosscutting.yaml and tiers.yaml.
-- [ ] Start with D3 (L04–L06). Verify product versions, documentation sources, event availability, drivers and owner roles. Author baseline and event registries for Node.js, React/Java service application audit as appropriate, Tomcat, MongoDB and Oracle.
-- [ ] Extend the first mortgage catalog increment to Kubernetes audit, AWS CloudTrail, CloudWatch and GuardDuty and the message-broker placeholder, including applicable paired sources. Record unsupported or unresolved sources.
-- [ ] Create apps/mortgage-app.yaml, with evidence or explicit unknown/unmapped statuses for all relevant components.
-- [ ] Implement schema validation and the gap-report tool. Produce the first report in reports/ and validate classification, tier, paired sources and coverage calculations.
+- [ ] Start with D3 (L04–L06). Verify product versions, documentation sources, event availability, drivers and owner roles. Author reusable product baselines and event registries for Node.js, React/Java service application audit as appropriate, Tomcat, MongoDB and Oracle, using the first worked example to select the initial products.
+- [ ] Extend the initial reusable product catalog to Kubernetes audit, AWS CloudTrail, CloudWatch and GuardDuty and the message-broker placeholder, including applicable paired sources. Record unsupported or unresolved sources.
+- [ ] Create apps/mortgage-app.yaml as the initial worked-example mapping, with evidence or explicit unknown/unmapped statuses for all relevant components. Support application-specific mappings under apps/ using the same generic schema.
+- [ ] Implement generic schema validation and the gap-report tool accepting a selected application mapping. Produce the first report in reports/ and validate classification, tier, paired sources and coverage calculations. Exercise the same tooling against a second small synthetic mapping with a different component set to confirm reusable baseline resolution.
 
-Definition of done: the approved taxonomy is machine-readable; required baseline events and app evidence resolve; the gap report surfaces missing, partial, unknown and unresolved applicability with owner and priority. Gate: user reviews and approves the first gap report before Phase 3.
+Definition of done: the approved taxonomy is machine-readable, reusable baseline events resolve against application-specific evidence, and the same report tool evaluates different valid application mappings. The report surfaces missing, partial, unknown and unresolved applicability with owner and priority. Gate: user reviews and approves the first gap report before Phase 3.
 
 ## Phase 3 — Governance guardrails
 
@@ -75,7 +75,7 @@ Definition of done: fail-closed strict controls are operational and the document
 Status: pending approval and licence review.
 
 - [ ] Obtain legal/OSS approval of pinned licence scope, compatibility and any fallback in docs/04.
-- [ ] Implement provider adapters and approved mortgage-stack allowlist for Tier 1 and 2 items.
+- [ ] Implement reusable provider adapters and an approved product-source allowlist for Tier 1 and 2 items. Seed it with the initial worked-example products and extend it when additional catalog requirements are approved.
 - [ ] Add vendor.lock.yaml, immutable retained upstream bytes, mapped source IDs and attribution/licence files.
 - [ ] Implement scheduled diff PR and reviewed changes, integrity checks, provenance and non-blocking freshness policy.
 
@@ -89,6 +89,6 @@ Status: pending approval.
 - [ ] Create Splunk bindings first, with parser and field acceptance checks.
 - [ ] Implement thin scenario renderer/replay adapters and benign, adversarial and cross-layer scenarios, reusing external tools as appropriate.
 - [ ] Validate sanitisation, own-only sample references, stable correlation, timing and expected outcomes.
-- [ ] Use validated SIEM evidence to update the mortgage app gap report; document findings. Add Elastic or Sentinel bindings only when approved and needed.
+- [ ] Use validated SIEM evidence to update the selected application’s gap report, starting with the worked example, and document findings. Add Elastic or Sentinel bindings only when approved and needed.
 
-Definition of done: representative Tier 1/2 mortgage sources have safe fixture and validation coverage; the team can reproduce parsing, collection and scenario expectations in an authorised test environment. Gate: user reviews the completed validation results and approves any further expansion.
+Definition of done: approved representative Tier 1/2 product sources have safe reusable fixture and validation coverage; the team can reproduce parsing, collection and scenario expectations in an authorised test environment. Gate: user reviews the completed validation results and approves any further expansion.

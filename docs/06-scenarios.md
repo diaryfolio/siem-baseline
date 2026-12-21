@@ -11,7 +11,7 @@ Atomic samples validate individual event formats and parsing. Sequences combine 
 | Adversarial | An ordered security behaviour, such as multiple failed logons followed by success and account creation. |
 | Cross-layer | A sequence involving distinct producer layers, such as cloud credential misuse, Kubernetes exec and database access. |
 
-A scenario lives in `scenarios/<type>/`. It references reviewed atomic sample IDs only from data/own/, and may reference existing executable test IDs or approved synthetic generators. Definitions describe expected behaviour and observations in SIEM-neutral terms. Platform-specific field/alert matching is implemented separately in siem/.
+A scenario lives in `scenarios/<type>/`. Define reusable behaviour independently of any one application estate, using product/source events and synthetic bindings to describe the selected validation context. It references reviewed atomic sample IDs only from data/own/, and may reference existing executable test IDs or approved synthetic generators. Definitions describe expected behaviour and observations in SIEM-neutral terms. Platform-specific field/alert matching is implemented separately in siem/.
 
 ## Reuse and verified upstream state
 
@@ -134,7 +134,7 @@ The host label is a fictional placeholder from the requested sketch; actual pers
 The goal is to observe a suspicious cloud identity action, an associated exec request into Kubernetes and access to sensitive database resources. Use synthetic identity and session bindings across cloud and platform events, with application-level or database correlation when supported. The example demonstrates expected observables, not a technique for exploiting a real environment.
 
 ```yaml
-id: SCN-MORTGAGE-001
+id: SCN-CLOUD-001
 type: cross-layer
 name: Cloud credential misuse to Kubernetes exec to database access
 attack: [T1078, T1609]
@@ -143,7 +143,7 @@ bindings:
   user: demo-cloud-actor
   src_ip: 198.51.100.24
   session_id: demo-session-01
-  namespace: demo-mortgage
+  namespace: demo-app
   workload: demo-api
   db_actor: demo-db-actor
 steps:

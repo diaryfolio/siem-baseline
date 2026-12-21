@@ -6,6 +6,8 @@ This is the proposed contract for Phase 2 and later schemas. YAML snippets are f
 
 Use UTF-8 YAML with two spaces per indent, no aliases or duplicate keys, and quoted ISO 8601 dates and UTC timestamps. Use lowercase hyphenated slugs for vendors/products/components and dot-delimited sample IDs. Use stable globally unique source IDs allocated by the catalog and unique event IDs scoped to a product. Require a two-digit positive layer ID matching `^L(0[1-9]|[1-9][0-9])$` and use that complete prefix in every layer-based source ID. Accept only layer IDs registered in the model. Currently L01–L10 are defined. The app joins a product ID, source ID and component ID. A source belongs to exactly one producing layer or cross-cutting category.
 
+Keep the taxonomy, product and event catalogs, sample manifests, SIEM bindings and validation contracts application-agnostic. Product and source IDs are shared across applications. Each application mapping selects its own components, applicable product sources and collection evidence. Schemas and report tooling accept any valid application mapping and derive results from its registered products and source IDs.
+
 Persist only canonical inputs and reviewed evidence summaries. Keep generated reports outside versioned data. Relative paths use forward slashes within the repository, and all referenced artifacts need to exist when the relevant content phase is implemented. IDs in the examples are placeholders for the eventual allocation.
 
 ## Entity relationships
@@ -258,7 +260,7 @@ bindings:
 
 ## Application mapping
 
-Path: `apps/<application>.yaml`. Required fields include id, name, owner, components (unique component IDs with product references or explicit discovery placeholders), and target SIEM. For applicable source evidence, record source, observed_events, collection presence, quality_checks results, evidence date/reference and owner. An approved exclusion needs a reviewer and reason. Derive gap status at reporting time. A component with no product match is an unmapped discovery item.
+Path: `apps/<application>.yaml`. Maintain one mapping for each application. Required fields include id, name, owner, components (unique component IDs with product references or explicit discovery placeholders), and target SIEM. Component IDs are scoped to the application; several applications can reference the same neutral product and source IDs. For applicable source evidence, record source, observed_events, collection presence, quality_checks results, evidence date/reference and owner. An approved exclusion needs a reviewer and reason. Derive gap status at reporting time. A component with no product match is an unmapped discovery item.
 
 ```yaml
 id: mortgage-app
@@ -286,7 +288,35 @@ components:
     owner: Middleware owner
 ```
 
-This app example deliberately shows only the shape of a partial source and an unresolved product. The complete mortgage architecture is described in [baseline method](02-baseline-method.md). Real evidence references must be opaque, safe to share and resolvable by the reviewer through approved channels.
+The mortgage mapping above is a fictional worked example of a partial source and an unresolved product. The full example stack is described in [baseline method](02-baseline-method.md). Other applications can select different products and reuse the same example.web-api baseline, supplying their own evidence and component IDs. Real evidence references must be opaque, safe to share and resolvable by the reviewer through approved channels.
+
+### Reuse across applications
+
+The example below is an independent application mapping for a fictional internal inventory service. It uses the same product and source ID as the mortgage example, with its own component and evidence. The common baseline defines both required authentication events. The first application demonstrates partial coverage; the inventory example has confirmed absence of the source and therefore a missing status.
+
+```yaml
+id: inventory-service
+name: Internal inventory service
+owner: Inventory application owner
+target_siem: splunk
+components:
+  - id: inventory-api
+    product: example.web-api
+    owner: Application log owner
+    sources:
+      - source: L04.03
+        collection: absent
+        observed_events: []
+        quality_checks:
+          observe-success: unknown
+          observe-failure: unknown
+          parse-required-fields: unknown
+        evidence:
+          date: "2026-12-21"
+          reference: synthetic-inventory-review
+```
+
+Both mappings can be evaluated with the same report mechanism. The examples are illustrative, and each real application supplies independently verified evidence.
 
 ## Scenario
 

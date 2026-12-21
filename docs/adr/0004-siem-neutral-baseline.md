@@ -8,7 +8,7 @@ Splunk is the initial SIEM and Elastic or Sentinel may be added. Catalog require
 
 ## Decision
 
-Keep the canonical product, sources, events, tiers and quality requirements in catalog/. Store SIEM selectors, sourcetypes, parser and query syntax in `siem/<platform>/` bindings that reference neutral IDs. Keep product baselines and source IDs shared and application-agnostic. Each application mapping is selected independently to resolve its deployed products, applicable sources, supplier relationships, target collection system and observed coverage. D6 supplier views reference existing functional-layer coverage using neutral IDs.
+Keep the canonical product, sources, events, tiers and quality requirements in catalog/. Store SIEM selectors, sourcetypes, parser and query syntax in `siem/<platform>/` bindings that reference neutral IDs. Keep product baselines and source IDs shared and application-agnostic. Each application mapping is selected independently to resolve its deployed products, applicable sources, supplier relationships, target collection system and observed coverage. D6 supplier views reference existing functional-layer coverage using neutral IDs. Optional ATT&CK relationships are derived through source/event IDs; confirmed SIEM detection results require their own acceptance evidence.
 
 ## Consequences
 

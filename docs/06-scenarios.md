@@ -32,7 +32,7 @@ Pin tool releases/revisions and test identifiers during Phase 6, verify prerequi
 | Field | Meaning |
 | --- | --- |
 | id, name, type | Stable scenario identifier, title and one of benign, adversarial, cross-layer |
-| attack | Optional ATT&CK technique IDs |
+| attack | Optional ATT&CK technique IDs describing the scenario’s intended behaviour |
 | attack_flow | Optional pinned URL to an Attack Flow narrative |
 | layers | Registered layer or cross-cutting IDs and relevant security context covered by the narrative. Each actual source retains its single producer-layer or cross-cutting classification. L01–L12 and X1–X3 are the active taxonomy identifiers. |
 | bindings | Typed, synthetic variables reused across relevant steps (e.g., user, source IP, host, session ID, target account). |
@@ -200,6 +200,6 @@ A supplier relationship links the application's relevant streams for D6 reportin
 
 ## Evaluation and lifecycle
 
-Each scenario renderer validates schema, references, binding values, time constraints and expected observations before execution. Map detection labels to the target SIEM's validation binding. Report expected and observed event count, required fields, correlation equality, timestamp window, transport delay and detection results (pass, fail or unknown) with redacted evidence. A benign scenario may assert absence of a known unwanted alert within the defined window. Missing observations, unavailable tests and incomplete correlations remain visible.
+Each scenario renderer validates schema, references, binding values, time constraints and expected observations before execution. Map detection labels to the target SIEM's validation binding. The optional ATT&CK relationships in the product events registry describe telemetry relevance; scenario attack tags describe the intended behaviour. Reference an applicable Detection Strategy or Analytic in reviewed acceptance-test metadata when useful. Record actual observation and detection results separately. Report expected and observed event count, required fields, correlation equality, timestamp window, transport delay and detection results (pass, fail or unknown) with redacted evidence. A benign scenario may assert absence of a known unwanted alert within the defined window. Missing observations, unavailable tests and incomplete correlations remain visible.
 
 Review scenario semantics when source samples, schemas, pipeline configuration, or upstream test versions change. Re-run against the approved target and update the dated app evidence and gap report when acceptance checks support it. Reference [baseline method](02-baseline-method.md), [data model](03-data-model.md) and [sanitisation](05-sanitisation.md).

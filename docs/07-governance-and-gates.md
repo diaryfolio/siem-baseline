@@ -23,7 +23,7 @@ The public project licence already exists at root. Foreign licence texts, notice
 
 Enforce checks when their phase delivers the corresponding control (schema and secrets in Phase 3, strict sanitisation in Phase 4, vendor integrity and freshness in Phase 5). Provenance enforcement is required for each active data zone. All blocking checks must report successfully. Use narrow path-sensitive inputs while ensuring each required check reports a success/failure on every PR, including an explicit verified empty-zone result where applicable.
 
-1. **Schema and lint.** Validate YAML/JSON shape, unique IDs, valid references, prefix-layer agreement against the active taxonomy (retired X4 is invalid), cloud-control-plane pair constraints, supplier relationship and source-link consistency, absence of SIEM-specific syntax in catalog and scenario references only to samples under data/own/.
+1. **Schema and lint.** Validate YAML/JSON shape, unique IDs, valid references, prefix-layer agreement against the active taxonomy (retired X4 is invalid), cloud-control-plane pair constraints, supplier relationship and source-link consistency, optional ATT&CK mapping shape and identifier format, absence of SIEM-specific syntax in catalog and scenario references only to samples under data/own/.
 2. **Secrets.** Deterministic whole-repository secret scanning, with private pattern configuration supplied securely where needed.
 3. **Strict sanitisation.** Deterministic PII/entity, IP/hostname allowlist and org-term checks on data/own/ and scenarios/, including metadata, fail closed on errors.
 4. **Vendor integrity.** Compare retained bytes and metadata against data/vendor.lock.yaml, require valid entries and reviewed sync provenance, reject manual or unexpected changes.

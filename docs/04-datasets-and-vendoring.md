@@ -74,7 +74,7 @@ Verified on 2026-12-21 from the pinned [root and dataset tree](https://github.co
 | references | Upstream references when available, plus pinned manifest and relevant documentation |
 | sourcetypes | datasets[].sourcetype when supplied; preserve upstream source label separately |
 
-The sample schema reuses the requested legacy names and allows an adapter to translate supported upstream variants. Source metadata and log paths do not substitute for neutral source/event classification.
+The sample schema reuses the requested legacy names and allows an adapter to translate supported upstream variants. Source metadata and log paths do not substitute for neutral source/event classification. Preserve upstream technique tags as provenance or sample context; only reviewed event semantics establish the optional local ATT&CK relationships.
 
 ### Elastic integrations
 

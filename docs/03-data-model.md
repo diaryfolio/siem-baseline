@@ -88,7 +88,7 @@ references: ["https://example.com/product-docs"]
 
 Path: `catalog/products/<vendor>/<product>/baseline.yaml`.
 
-Each source is a row with id (source ID), name, layer (L01–L12 or X1–X3), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings.
+Each source is a row with id (source ID), name, layer (L01–L12 or X1–X3), tier (1–3), owner (role), must_have_events (nonempty event ID list), requirement_drivers (nonempty list of framework/policy, reference, rationale and version or review date), quality (expected fields, lag, timestamp quality and acceptance tests), and applicability (version, edition or enabling conditions when needed). The top-level product references product.yaml. Domain is derived. A dated source-capability reference is included once product support is verified. SIEM settings live in separate bindings. MITRE ATT&CK may be one requirement driver (for example a reviewed Data Component ID, technique ID or Detection Strategy ID). The baseline already links to the relevant event registry entries through must_have_events, so it can derive their event-level mappings.
 
 ```yaml
 product: example.web-api
@@ -102,7 +102,13 @@ sources:
     requirement_drivers:
       - framework: internal-policy
         reference: pending-policy-review
+        version: pending-review
         rationale: Detect unauthorised authentication attempts
+      - framework: mitre-attack
+        reference: DC0002
+        version: "20.1"
+        reviewed_on: "2026-12-21"
+        rationale: Collect both successful and failed authentication outcomes for account-abuse analysis
     quality:
       required_fields: [timestamp, actor, outcome, request_id]
       max_ingestion_lag_seconds: 300
@@ -117,7 +123,7 @@ The numeric thresholds and policy reference are illustrative and require approva
 
 Path: `catalog/products/<vendor>/<product>/events.yaml`.
 
-The top-level product ID is required. Each event has id, source (source ID), name, description, required_fields (logical name and semantics), optional native_event_ids (product-defined, string-valued), and references. A source's must-have event references must resolve to events for that source and product. A native identifier is a product property; parser transformations and SIEM field names belong in the binding.
+The top-level product ID is required. Each event has id, source (source ID), name, description, required_fields (logical name and semantics), optional native_event_ids (product-defined, string-valued), optional attack_mapping (reviewed ATT&CK relationships), and references. A source's must-have event references must resolve to events for that source and product. A native identifier is a product property; parser transformations and SIEM field names belong in the binding.
 
 ```yaml
 product: example.web-api
@@ -131,7 +137,16 @@ events:
       actor: Synthetic identity identifier
       outcome: Authentication decision
       request_id: Correlation identifier
-    references: ["https://example.com/product-docs"]
+    attack_mapping:
+      data_components: [DC0002]
+      techniques: [T1078]
+      release: "20.1"
+      reviewed_on: "2026-12-21"
+      rationale: Authentication success can support valid-account abuse analysis with additional behavioral context
+    references:
+      - "https://example.com/product-docs"
+      - "https://attack.mitre.org/datacomponents/DC0002/"
+      - "https://attack.mitre.org/techniques/T1078/"
   - id: login-failure
     source: L04.03
     name: Failed authentication
@@ -141,8 +156,57 @@ events:
       actor: Synthetic identity identifier
       outcome: Authentication decision
       request_id: Correlation identifier
-    references: ["https://example.com/product-docs"]
+    attack_mapping:
+      data_components: [DC0002]
+      techniques: [T1110]
+      release: "20.1"
+      reviewed_on: "2026-12-21"
+      rationale: Repeated authentication failures can contribute to brute-force analysis
+    references:
+      - "https://example.com/product-docs"
+      - "https://attack.mitre.org/datacomponents/DC0002/"
+      - "https://attack.mitre.org/techniques/T1110/"
 ```
+
+## MITRE ATT&CK relationships
+
+Use ATT&CK as optional, reviewed context over the existing event registry and as a possible baseline requirement driver. Keep product event definitions and the application's evidence as the canonical coverage inputs. An event can provide relevant telemetry for multiple techniques, and a technique can need several events, sources and additional correlation context.
+
+| Model element | ATT&CK relationship | Required? |
+| --- | --- | --- |
+| Product | Identifies the producer and supported version/edition; its events carry any applicable mapping | No direct ATT&CK field |
+| Event registry | Optional attack_mapping associates the observable with relevant Data Components and, where justified, techniques/sub-techniques | Optional |
+| Baseline | Uses must_have_events to reference the mapped event IDs. An ATT&CK reference may justify a baseline requirement alongside internal policy, CIS, PCI-DSS or other drivers | Requirement driver required; ATT&CK optional |
+| Application mapping and gap report | Resolves event-level relationships through the baseline and applies actual collection evidence. Can expose linked Data Components and techniques with required and observed event status | Optional reporting context |
+| Own samples and scenarios | A sample may carry the technique context of its observed/generated behaviour. Scenarios may describe techniques and later reference Detection Strategies/Analytics where applicable | Optional |
+
+ATT&CK v18 (October 2025) deprecated the legacy Data Sources, updated Data Components and introduced Detection Strategies and Analytics into its defensive model. The current release checked on 2026-12-21 is v20.1. Use active Data Component IDs (DC numbers), technique/sub-technique IDs (T numbers) and, when a requirement or validation case needs one, a Detection Strategy/Analytic reference. Preserve legacy DS identifiers only as historical references where relevant. Primary sources: [v18 release notes](https://attack.mitre.org/resources/updates/updates-october-2025/), [Data Sources deprecation](https://attack.mitre.org/datasources/), [version history](https://attack.mitre.org/resources/versions/).
+
+The illustrative successful and failed authentication events above share [DC0002 (User Account Authentication)](https://attack.mitre.org/datacomponents/DC0002/). They provide potentially relevant observables for [T1078 (Valid Accounts)](https://attack.mitre.org/techniques/T1078/) and [T1110 (Brute Force)](https://attack.mitre.org/techniques/T1110/) respectively. These IDs and names were checked against MITRE's pages on 2026-12-21; the illustrative application itself makes no product-specific capability or detection claim. An authentication outcome alone cannot establish either attack behaviour; meaningful analysis may require additional context, fields, repeated attempts and other sources.
+
+### Optional event mapping contract
+
+- data_components: list of reviewed active DC identifiers, when applicable.
+- techniques: optional list of T identifiers, including sub-techniques, when the event contributes to their analysis.
+- release, reviewed_on and rationale: ATT&CK release, review date and concise evidence-based explanation of relevance; include supporting primary-source links in references.
+
+When an attack_mapping is provided, include at least one Data Component or technique ID. Prefer Data Components for observable-level mappings. Reuse the event registry relationships through must_have_events, without duplicating entire technique lists in baseline or application records. A requirement driver can separately reference an ATT&CK object when it directly explains why collection is required. Leave attack_mapping absent for events with no reviewed or meaningful ATT&CK relationship, including many time, health, retention or policy observables.
+
+```mermaid
+flowchart LR
+  Model["ATT&CK Data Components and techniques"] -. "Optional reviewed links" .-> Event["Events registry"]
+  Driver["Requirement drivers"] --> Baseline["Product baseline"]
+  Baseline -->|"must-have event IDs"| Event
+  Baseline --> Report["Application gap report"]
+  Event --> Report
+  Evidence["Application collection evidence"] --> Report
+  Report --> View["Optional ATT&CK telemetry view"]
+  Scenario["Scenario and SIEM acceptance tests"] --> Validation["Detection validation evidence"]
+```
+
+Phase 2 retains the core source/event gap calculation. When mappings exist, reports may derive an informative telemetry view showing which mapped required events are onboarded, partial, missing or unknown. Detection Strategy and Analytic references can be added in requirement or test metadata when designing validation. A detection-coverage statement requires reviewed detection tests and their supporting evidence. A full ATT&CK mirror, automated technique mapping or detection engine is outside the initial model.
+
+Lint checks identifier format, unique entries, a supported mapping shape, release/date and references. Semantic applicability and current object status are verified by human review against the recorded release. Phase 2 schema and gap-report generation can operate on the committed metadata offline, including products with no ATT&CK mappings.
 
 ## Paired sources
 
@@ -416,4 +480,4 @@ The cadence and thresholds are proposals for owner review. The eventual policy m
 
 Phase 2 introduces versioned JSON Schemas under model/schema/ (proposed JSON Schema Draft 2020-12). Validate taxonomy, tiers, product, baseline, events, pairs and application first; expand schemas as each later-phase type becomes active. Use explicit required keys, enum/range/pattern checks and closed objects where appropriate. Enforce oneOf for step backends. Reject duplicate YAML keys before schema validation. Preserve ordered steps and deterministic output.
 
-JSON Schema verifies document shape; a repository linter verifies references spanning files, ID uniqueness and prefix/layer agreement, source-to-event and product ownership consistency, cloud-control-plane pairs, applicable source coverage, third-party component metadata and supplier/source linkage, SIEM-binding references, own-zone-only scenario sample resolution, stable path constraints and required provenance. Reject retired category IDs and ensure supplier-view references resolve to existing assessment rows rather than creating duplicate coverage entries. Enforce file/schema correspondence, timezone-aware dates, repeat timing and relative paths. Validate lock hashes and security policy through their own deterministic controls. Review schema evolution with existing inputs and require compatibility or a documented migration in the same PR.
+JSON Schema verifies document shape; a repository linter verifies references spanning files, ID uniqueness and prefix/layer agreement, source-to-event and product ownership consistency, cloud-control-plane pairs, applicable source coverage, third-party component metadata and supplier/source linkage, SIEM-binding references, own-zone-only scenario sample resolution, stable path constraints and required provenance. Reject retired category IDs and ensure supplier-view references resolve to existing assessment rows rather than creating duplicate coverage entries. Enforce file/schema correspondence, timezone-aware dates, repeat timing and relative paths. For optional ATT&CK event mappings, check the mapping shape and ID patterns (DC identifiers and T identifiers including sub-techniques), release, review date and references. Maintain the baseline and event relationships even when ATT&CK mappings are absent. Validate lock hashes and security policy through their own deterministic controls. Review schema evolution with existing inputs and require compatibility or a documented migration in the same PR.

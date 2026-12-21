@@ -54,8 +54,9 @@ The catalog is the left-hand side of the coverage calculation. The right-hand si
 | Cross-cutting | Independent category applicable across layers (X1–X3). |
 | Log source | A distinct stream or producer-defined family of logs with a stable ID. |
 | Baseline item | Required source with minimum events, tier, accountable owner and requirement driver. |
-| Event registry | Product-specific definitions of security events and required fields. |
-| Requirement driver | Documented reason for collection, such as an ATT&CK data source, PCI-DSS control, CIS recommendation or internal policy. |
+| Event registry | Product-specific definitions of security events, required fields and optional reviewed ATT&CK relationships. |
+| ATT&CK Data Component | A telemetry concept associated with detection context, referenced by DC identifier when an event provides the relevant observable. |
+| Requirement driver | Documented reason for collection, such as an ATT&CK Data Component or detection reference, PCI-DSS control, CIS recommendation or internal policy. |
 | SIEM binding | Platform-specific representation of a neutral source or event with parser and validation details. |
 | Onboarded | Required events are arriving and meet the agreed acceptance checks, supported by dated evidence. |
 | Atomic sample | A small, traceable, sanitised log example representing one event. |
